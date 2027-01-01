@@ -3,6 +3,9 @@ import bpy, bmesh, math, os, random, json
 import numpy as np
 from mathutils import Vector, Matrix, Euler
 PH='/home/claude/ph/'
+# STORY_DRAFT=1 lays a set out without its scans: flat colors and grey boxes where a
+# Poly Haven file is missing, for checking places and camera shots. Never bake a draft.
+DRAFT=os.environ.get('STORY_DRAFT')=='1'
 def P(x,y,z): return Vector((-x,-z,y))                      # game -> Blender
 def clean():
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -28,6 +31,9 @@ def mat(name,color=(.8,.8,.8),rough=.5,metal=0,emit=None,power=0,tex=None,scale=
     if emit is not None:
         if isinstance(emit,str): emit=tuple(int(emit.lstrip('#')[i:i+2],16)/255 for i in (0,2,4))
         b.inputs['Emission Color'].default_value=(*lin(emit),1); b.inputs['Emission Strength'].default_value=power
+    if (tex or texpath) and DRAFT and not os.path.exists((texpath or PH+'textures/'+tex+'/')+'color.jpg'):
+        if tint: b.inputs['Base Color'].default_value=(*lin(tint if not isinstance(tint,str) else tuple(int(tint.lstrip('#')[i:i+2],16)/255 for i in (0,2,4))),1)
+        tex=texpath=None
     if tex or texpath:
         base=texpath or PH+'textures/'+tex+'/'
         co=nt.nodes.new('ShaderNodeTexCoord'); mp=nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1/scale,)*3; mp.inputs['Rotation'].default_value=(0,0,math.radians(rot)) if box else (0,0,0)
@@ -87,7 +93,10 @@ def lathe(name,m,x,y,z,profile,sides=48,smooth=40):
     me.set_sharp_from_angle(angle=math.radians(smooth)); o=obj(name,me,m); o.location=P(x,y,z); return o
 def prop(name,x,y,z,yaw=0,scale=1.0,pick=None,drop=(),tilt=0,pitch=0,tint=None):
     """A scanned thing from Poly Haven, standing on its own base."""
-    before=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=name if name.startswith('/') else f'{PH}models/{name}/{name}.gltf'); new=[o for o in bpy.data.objects if o not in before]
+    path=name if name.startswith('/') else f'{PH}models/{name}/{name}.gltf'
+    if DRAFT and not os.path.exists(path):
+        w,h,d=STAND_IN.get(name.split('/')[-1].split('.')[0],(.4,.4,.4)); return [box(name.split('/')[-1],mat('standin','#9a9a9a',.8),x,y+h*scale/2,z,w*scale,h*scale,d*scale,yaw=yaw,bevel=0)]
+    before=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=path); new=[o for o in bpy.data.objects if o not in before]
     keep=[]
     for o in new:
         if o.type!='MESH': continue
@@ -116,6 +125,11 @@ def prop(name,x,y,z,yaw=0,scale=1.0,pick=None,drop=(),tilt=0,pitch=0,tint=None):
                 if l and not s.material.get('tinted'):
                     src=l[0].from_socket; mx=nt.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs['Factor'].default_value=1; nt.links.new(src,mx.inputs['A']); mx.inputs['B'].default_value=(*tint,1); nt.links.new(mx.outputs['Result'],b.inputs['Base Color']); s.material['tinted']=1
     return keep
+# Rough sizes (width, height, depth in metres) for a draft's stand-ins.
+STAND_IN=dict(cardboard_box_01=(.42,.34,.52),dining_chair_02=(.46,.92,.5),side_table_01=(.5,.5,.5),wicker_basket_01=(.4,.3,.3),football=(.22,.2,.22),
+    rubber_duck_toy=(.1,.1,.1),wall_clock=(.3,.3,.05),hanging_picture_frame_02=(.5,.6,.03),potted_plant_01=(.5,1.0,.5),potted_plant_02=(.5,.7,.5),lod0=(2.1,.85,.95),
+    wooden_display_shelves_01=(1.1,1.45,.38),throw_pillows_01=(.9,.4,.3),modern_coffee_table_01=(1.2,.4,.6),Chandelier_02=(.8,.9,.8),wooden_bowl_01=(.3,.1,.3),
+    gamepad=(.16,.05,.1),baseball_01=(.08,.08,.08),american_football=(.28,.17,.17),small_wooden_table_01=(.9,.5,.6),painted_wooden_chair_01=(.4,.85,.42))
 _house=None
 def house(names,paints,mats):
     """Pieces of the family's house as the game draws it, given real materials."""
@@ -159,7 +173,9 @@ def point(x,y,z,color,power,r=.03,name='point'):
 def sun(x,y,z,color,power,angle=1.5,name='moon'):
     l=bpy.data.lights.new(name,'SUN'); l.energy=power; l.color=color; l.angle=math.radians(angle); o=bpy.data.objects.new(name,l); bpy.context.scene.collection.objects.link(o); o.rotation_euler=P(x,y,z).to_track_quat('-Z','Y').to_euler(); return o
 def sky(path,power,rot=0,tint=(1,1,1)):
-    w=bpy.context.scene.world; nt=w.node_tree; nt.nodes.clear(); t=nt.nodes.new('ShaderNodeTexEnvironment'); t.image=bpy.data.images.load(path); c=nt.nodes.new('ShaderNodeTexCoord'); m=nt.nodes.new('ShaderNodeMapping'); m.inputs['Rotation'].default_value=(0,0,math.radians(rot)); b=nt.nodes.new('ShaderNodeBackground'); b.inputs['Strength'].default_value=power; o=nt.nodes.new('ShaderNodeOutputWorld')
+    w=bpy.context.scene.world; nt=w.node_tree
+    if DRAFT and not os.path.exists(path): nt.nodes['Background'].inputs['Strength'].default_value=power*.3; return
+    nt.nodes.clear(); t=nt.nodes.new('ShaderNodeTexEnvironment'); t.image=bpy.data.images.load(path); c=nt.nodes.new('ShaderNodeTexCoord'); m=nt.nodes.new('ShaderNodeMapping'); m.inputs['Rotation'].default_value=(0,0,math.radians(rot)); b=nt.nodes.new('ShaderNodeBackground'); b.inputs['Strength'].default_value=power; o=nt.nodes.new('ShaderNodeOutputWorld')
     x=nt.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='MULTIPLY'; x.inputs['Factor'].default_value=1; x.inputs['B'].default_value=(*tint,1)
     nt.links.new(c.outputs['Generated'],m.inputs['Vector']); nt.links.new(m.outputs['Vector'],t.inputs['Vector']); nt.links.new(t.outputs['Color'],x.inputs['A']); nt.links.new(x.outputs['Result'],b.inputs['Color']); nt.links.new(b.outputs['Background'],o.inputs['Surface'])
 def shoot(path,eye,look,fov=50,w=960,h=540,spp=32,exposure=0):

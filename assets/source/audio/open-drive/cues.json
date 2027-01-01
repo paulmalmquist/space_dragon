@@ -1,0 +1,497 @@
+{
+ "made_with": "ffmpeg 6.1.1-3ubuntu5, with air-loop and tires-loop rebuilt using ffmpeg 9.1 full (Gyan, SoXR)",
+ "rate": 48000,
+ "peak": 0.5,
+ "loop_rms_db": -19.0,
+ "cues": [
+  {
+   "id": "step-tile",
+   "file": "step-tile.bytes",
+   "sha256": "d26bd44f075515c38bd4b7ba54091e664d4c36fc963e99de869711e9decc4868",
+   "bytes": 28812,
+   "loop": false,
+   "why": "A step on the hall's tile floor: a hard heel on stone.",
+   "layers": [
+    {
+     "src": "oga-different-steps--stone01.ogg",
+     "at": 0.03,
+     "len": 0.27,
+     "read_from": "assets/source/audio/open-drive/raw/oga-different-steps--stone01.ogg"
+    },
+    {
+     "src": "oga-different-steps--wood03.ogg",
+     "at": 0.01,
+     "len": 0.2,
+     "gain": -12,
+     "af": "lowpass=f=900",
+     "read_from": "assets/source/audio/open-drive/raw/oga-different-steps--wood03.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.3,
+    "channels": 1,
+    "peak": 0.8,
+    "rms_db": -26.42,
+    "loudest_50ms_db": -19.94,
+    "energy_low_mid_high": [
+     0.479,
+     0.52,
+     0.0
+    ],
+    "onset_ms": 17.4
+   }
+  },
+  {
+   "id": "step-path",
+   "file": "step-path.bytes",
+   "sha256": "97d9d9437c67a5fc85b84a7a24d3ec7b477ac5b36b8e940a580da5d5a7828a80",
+   "bytes": 31692,
+   "loop": false,
+   "why": "A step on the front path: a shoe on concrete with a little grit.",
+   "layers": [
+    {
+     "src": "../../open-play/raw/oga-footsteps-0-3.ogg",
+     "len": 0.3,
+     "read_from": "assets/source/audio/open-play/raw/oga-footsteps-0-3.ogg"
+    },
+    {
+     "src": "oga-different-steps--gravel.ogg",
+     "at": 0.01,
+     "len": 0.25,
+     "gain": -10,
+     "read_from": "assets/source/audio/open-drive/raw/oga-different-steps--gravel.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.33,
+    "channels": 1,
+    "peak": 0.7,
+    "rms_db": -21.41,
+    "loudest_50ms_db": -15.46,
+    "energy_low_mid_high": [
+     0.598,
+     0.345,
+     0.058
+    ],
+    "onset_ms": 1.8
+   }
+  },
+  {
+   "id": "door-latch",
+   "file": "door-latch.bytes",
+   "sha256": "0d3649f982cf62ad651680efc559cd303a2f59f6341c9ea24b0733e557ed6aac",
+   "bytes": 43212,
+   "loop": false,
+   "why": "A door handle pulled and the latch letting go.",
+   "layers": [
+    {
+     "src": "oga-cardoorsfx-opening.wav",
+     "at": 0.07,
+     "len": 0.45,
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-cardoorsfx-opening.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.45,
+    "channels": 1,
+    "peak": 0.48,
+    "rms_db": -25.28,
+    "loudest_50ms_db": -17.23,
+    "energy_low_mid_high": [
+     0.586,
+     0.409,
+     0.005
+    ],
+    "onset_ms": 16.7
+   }
+  },
+  {
+   "id": "door-close",
+   "file": "door-close.bytes",
+   "sha256": "9846562fb5b69b7e15bd33083905f559154c83627ea38a56daed584866681a05",
+   "bytes": 52812,
+   "loop": false,
+   "why": "A car door shutting: a solid thump and the latch catching.",
+   "layers": [
+    {
+     "src": "oga-cardoorsfx-closing.wav",
+     "at": 0.07,
+     "len": 0.55,
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-cardoorsfx-closing.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.55,
+    "channels": 1,
+    "peak": 0.8,
+    "rms_db": -19.77,
+    "loudest_50ms_db": -11.46,
+    "energy_low_mid_high": [
+     0.729,
+     0.256,
+     0.016
+    ],
+    "onset_ms": 19.3
+   }
+  },
+  {
+   "id": "belt",
+   "file": "belt.bytes",
+   "sha256": "8854832e4eda169e5e3d33d18552151b05898ad7fb814b92cbcb5e3da8b3a251",
+   "bytes": 48012,
+   "loop": false,
+   "why": "The seat belt pulled across and clicked home.",
+   "layers": [
+    {
+     "src": "../../open-play/raw/oga-rpg-sound-pack--cloth.wav",
+     "at": 0.02,
+     "len": 0.28,
+     "rate": 1.15,
+     "gain": -2,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--cloth.ogg"
+    },
+    {
+     "src": "../../open-play/raw/oga-rpg-sound-pack--metal-small2.wav",
+     "len": 0.2,
+     "rate": 1.35,
+     "delay": 0.3,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--metal-small2.ogg"
+    },
+    {
+     "src": "../../open-play/raw/oga-mechanical-sounds-1.wav",
+     "at": 0.06,
+     "len": 0.12,
+     "rate": 1.5,
+     "delay": 0.3,
+     "gain": -6,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-mechanical-sounds-1.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.5,
+    "channels": 1,
+    "peak": 0.6,
+    "rms_db": -26.19,
+    "loudest_50ms_db": -21.53,
+    "energy_low_mid_high": [
+     0.028,
+     0.736,
+     0.236
+    ],
+    "onset_ms": 9.7
+   }
+  },
+  {
+   "id": "engine-start",
+   "file": "engine-start.bytes",
+   "sha256": "5942fcf35744683410f6ebfe10c945dd9cb44d0a05d239baeb25397cd288ee76",
+   "bytes": 144012,
+   "loop": false,
+   "why": "The minivan starting: the starter turning over and the engine catching to idle.",
+   "layers": [
+    {
+     "src": "oga-car-engine-start-01-a.wav",
+     "at": 0.05,
+     "len": 1.5,
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-car-engine-start-01-a.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.5,
+    "channels": 1,
+    "peak": 0.48,
+    "rms_db": -22.26,
+    "loudest_50ms_db": -16.41,
+    "energy_low_mid_high": [
+     0.011,
+     0.922,
+     0.066
+    ],
+    "onset_ms": 34.9
+   }
+  },
+  {
+   "id": "motor-loop",
+   "file": "motor-loop.bytes",
+   "sha256": "3edf0f08e81dcbdfbb7e1d9990417fb2dfe71bc84d316cfb0a945efcf98b912d",
+   "bytes": 153612,
+   "loop": true,
+   "why": "The engine at idle; the game raises its pitch up to about three times with the revs.",
+   "layers": [
+    {
+     "src": "oga-enginemechanic-loop.flac",
+     "len": 1.9,
+     "rate": 0.8,
+     "af": "lowpass=f=3200",
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-enginemechanic-loop.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.6,
+    "channels": 1,
+    "peak": 0.3862,
+    "rms_db": -17.7,
+    "loudest_50ms_db": -13.72,
+    "energy_low_mid_high": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "onset_ms": 0.0,
+    "seam_step": 3e-05,
+    "seam_level_jump_db": 0.5
+   }
+  },
+  {
+   "id": "breeze-loop",
+   "file": "breeze-loop.bytes",
+   "sha256": "779de3f49f7daa7c76c7cf1ffdac7505bf5ec27bbfba420ff896f96efd35a2e6",
+   "bytes": 576012,
+   "loop": true,
+   "why": "The palm breeze outside the van: a steady stretch of real wind, softened so it sits behind the steps and the guide.",
+   "layers": [
+    {
+     "src": "../../open-flight/raw/oga-strong-wind.mp3",
+     "at": 11.0,
+     "len": 7.0,
+     "af": "highpass=f=90,lowpass=f=2600",
+     "read_from": "assets/source/audio/open-flight/raw/oga-strong-wind.mp3"
+    }
+   ],
+   "measured": {
+    "seconds": 6.0,
+    "channels": 1,
+    "peak": 0.2171,
+    "rms_db": -26.6,
+    "loudest_50ms_db": -24.62,
+    "energy_low_mid_high": [
+     0.172,
+     0.827,
+     0.001
+    ],
+    "onset_ms": 0.5,
+    "seam_step": 0.00137,
+    "seam_level_jump_db": 1.4
+   }
+  },
+  {
+   "id": "air-loop",
+   "file": "air-loop.bytes",
+   "sha256": "9638ab503d79eef3d7c784171419a39d81db818381e5268eb4863787455abc2f",
+   "bytes": 384012,
+   "loop": true,
+   "why": "Overlapping wind recordings keep the air steady. Speed and cabin position set the level.",
+   "layers": [
+    {
+     "src": "../../open-flight/raw/oga-strong-wind.mp3",
+     "at": 20.6,
+     "len": 4.7,
+     "af": "highpass=f=120,lowpass=f=3200",
+     "read_from": "assets/source/audio/open-flight/raw/oga-strong-wind.mp3"
+    },
+    {
+     "src": "../../open-flight/raw/oga-strong-wind.mp3",
+     "at": 6.0,
+     "len": 4.7,
+     "af": "highpass=f=120,lowpass=f=3200",
+     "read_from": "assets/source/audio/open-flight/raw/oga-strong-wind.mp3"
+    },
+    {
+     "src": "../../open-flight/raw/oga-strong-wind.mp3",
+     "at": 12.5,
+     "len": 4.7,
+     "af": "highpass=f=120,lowpass=f=3200",
+     "read_from": "assets/source/audio/open-flight/raw/oga-strong-wind.mp3"
+    }
+   ],
+   "measured": {
+    "seconds": 4.0,
+    "channels": 1,
+    "peak": 0.3048,
+    "rms_db": -23.2,
+    "loudest_50ms_db": -22.07,
+    "energy_low_mid_high": [
+     0.133,
+     0.865,
+     0.002
+    ],
+    "onset_ms": 0.0,
+    "seam_step": 0.00467,
+    "seam_level_jump_db": 0.6
+   }
+  },
+  {
+   "id": "tires-loop",
+   "file": "tires-loop.bytes",
+   "sha256": "f9278f985f615955ef7cf471e237d6827109e2ea26145969413a8461a91d531b",
+   "bytes": 384012,
+   "loop": true,
+   "why": "Tyres rolling on asphalt. Offset three stretches of road noise so a passing car cannot pulse on every repeat.",
+   "layers": [
+    {
+     "src": "oga-high-traffic-road-sounds.ogg",
+     "at": 18.6,
+     "len": 4.6,
+     "af": "highpass=f=135,lowpass=f=2200",
+     "read_from": "assets/source/audio/open-drive/raw/oga-high-traffic-road-sounds.ogg"
+    },
+    {
+     "src": "oga-high-traffic-road-sounds.ogg",
+     "at": 4.5,
+     "len": 4.6,
+     "af": "highpass=f=135,lowpass=f=2200",
+     "read_from": "assets/source/audio/open-drive/raw/oga-high-traffic-road-sounds.ogg"
+    },
+    {
+     "src": "oga-high-traffic-road-sounds.ogg",
+     "at": 43.1,
+     "len": 4.6,
+     "af": "highpass=f=135,lowpass=f=2200",
+     "read_from": "assets/source/audio/open-drive/raw/oga-high-traffic-road-sounds.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 4.0,
+    "channels": 1,
+    "peak": 0.37,
+    "rms_db": -20.1,
+    "loudest_50ms_db": -18.92,
+    "energy_low_mid_high": [
+     0.289,
+     0.711,
+     0.0
+    ],
+    "onset_ms": 0.0,
+    "seam_step": 0.00793,
+    "seam_level_jump_db": 0.05
+   }
+  },
+  {
+   "id": "passing-loop",
+   "file": "passing-loop.bytes",
+   "sha256": "41b60eeaadecb1bf22ad3ad230f998714ce589b6fcd3c1cab51e74e44a0588f0",
+   "bytes": 384012,
+   "loop": true,
+   "why": "One car going by on the street, steady so the game can move and filter it as the car passes.",
+   "layers": [
+    {
+     "src": "oga-high-traffic-road-sounds.ogg",
+     "at": 38.0,
+     "len": 4.6,
+     "af": "highpass=f=70,lowpass=f=6000",
+     "read_from": "assets/source/audio/open-drive/raw/oga-high-traffic-road-sounds.ogg"
+    },
+    {
+     "src": "oga-racing-car-engine-sound-loops-4.wav",
+     "len": 0.66,
+     "rate": 0.7,
+     "gain": -14,
+     "fade": [
+      0.03,
+      0.03
+     ],
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-racing-car-engine-sound-loops-4.ogg"
+    },
+    {
+     "src": "oga-racing-car-engine-sound-loops-4.wav",
+     "len": 0.66,
+     "rate": 0.7,
+     "gain": -14,
+     "fade": [
+      0.03,
+      0.03
+     ],
+     "delay": 0.6,
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-racing-car-engine-sound-loops-4.ogg"
+    },
+    {
+     "src": "oga-racing-car-engine-sound-loops-4.wav",
+     "len": 0.66,
+     "rate": 0.7,
+     "gain": -14,
+     "fade": [
+      0.03,
+      0.03
+     ],
+     "delay": 1.2,
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-racing-car-engine-sound-loops-4.ogg"
+    },
+    {
+     "src": "oga-racing-car-engine-sound-loops-4.wav",
+     "len": 0.66,
+     "rate": 0.7,
+     "gain": -14,
+     "fade": [
+      0.03,
+      0.03
+     ],
+     "delay": 1.8,
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-racing-car-engine-sound-loops-4.ogg"
+    },
+    {
+     "src": "oga-racing-car-engine-sound-loops-4.wav",
+     "len": 0.66,
+     "rate": 0.7,
+     "gain": -14,
+     "fade": [
+      0.03,
+      0.03
+     ],
+     "delay": 2.4,
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-racing-car-engine-sound-loops-4.ogg"
+    },
+    {
+     "src": "oga-racing-car-engine-sound-loops-4.wav",
+     "len": 0.66,
+     "rate": 0.7,
+     "gain": -14,
+     "fade": [
+      0.03,
+      0.03
+     ],
+     "delay": 3.0,
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-racing-car-engine-sound-loops-4.ogg"
+    },
+    {
+     "src": "oga-racing-car-engine-sound-loops-4.wav",
+     "len": 0.66,
+     "rate": 0.7,
+     "gain": -14,
+     "fade": [
+      0.03,
+      0.03
+     ],
+     "delay": 3.6,
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-racing-car-engine-sound-loops-4.ogg"
+    },
+    {
+     "src": "oga-racing-car-engine-sound-loops-4.wav",
+     "len": 0.66,
+     "rate": 0.7,
+     "gain": -14,
+     "fade": [
+      0.03,
+      0.03
+     ],
+     "delay": 4.2,
+     "read_from": "assets/source/audio/open-drive/raw/listen/oga-racing-car-engine-sound-loops-4.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 4.0,
+    "channels": 1,
+    "peak": 0.3931,
+    "rms_db": -18.0,
+    "loudest_50ms_db": -15.46,
+    "energy_low_mid_high": [
+     0.9,
+     0.099,
+     0.0
+    ],
+    "onset_ms": 0.0,
+    "seam_step": 0.00333,
+    "seam_level_jump_db": 0.75
+   }
+  }
+ ]
+}

@@ -119,6 +119,8 @@ The living-room computer becomes a planning station connected to the Core. The C
 
 ### Scene A1-04: Recover the scattered components
 
+**First, the race (SD-183, December 28).** Paul: "First mission of getting the dragon parts needs to be a time race to get all of them before discovered by mechanical aliens or government". PROPOSED: a race across town in the minivan to claim every landing site before Morrow's gold scouts or a fictional government van reach it; it can't be lost, and its result sets how each recovery mission below starts ([decision](../decisions/2026-12-28-the-parts-race.md)).
+
 **Mission pattern:** choose a signal, visit a familiar place, investigate, complete a short adventure, retrieve the component, return home, and learn something new.
 
 The following is a **proposed six-component treatment**, not a locked level count, traversal order, or production scope. The first playable can use fewer missions. School and workplace environments must be fictionalized; this public document intentionally omits school names, precise layouts, and restricted workplace details.

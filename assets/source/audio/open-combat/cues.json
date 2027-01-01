@@ -1,0 +1,1540 @@
+{
+ "made_with": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "rate": 48000,
+ "peak": 0.5,
+ "loop_rms_db": -19.0,
+ "cues": [
+  {
+   "id": "laser-left",
+   "file": "laser-left.bytes",
+   "sha256": "0e17df0629f3a59aee38bc3b26f0c0ed00905b6af920c28f19f6159afd398a2e",
+   "bytes": 46092,
+   "loop": false,
+   "why": "A bright snap over a falling zap with a short low body, from the left wing. Under a quarter second so rapid fire stays clean.",
+   "layers": [
+    {
+     "src": "oga-sci-fi-sounds--laserSmall_003.ogg",
+     "len": 0.24,
+     "af": "highpass=f=90",
+     "pan": -0.35,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--laserSmall_003.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--laserSmall_001.ogg",
+     "len": 0.1,
+     "af": "highpass=f=1500",
+     "gain": -8,
+     "pan": -0.5,
+     "fade": [
+      0.001,
+      0.05
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--laserSmall_001.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--laserLarge_002.ogg",
+     "len": 0.14,
+     "rate": 0.82,
+     "af": "lowpass=f=2400",
+     "gain": -10,
+     "pan": -0.25,
+     "fade": [
+      0.002,
+      0.08
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--laserLarge_002.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.24,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -23.89,
+    "loudest_50ms_db": -18.8,
+    "energy_low_mid_high": [
+     0.242,
+     0.663,
+     0.096
+    ],
+    "onset_ms": 0.4
+   }
+  },
+  {
+   "id": "laser-right",
+   "file": "laser-right.bytes",
+   "sha256": "4b47b94da6f8a053342b62b7c4ed7b89376d4cd323f521e9f349c343e2c4efce",
+   "bytes": 46092,
+   "loop": false,
+   "why": "The same cannon from the right wing, from a different body take and a little higher, so a pair never sounds copied.",
+   "layers": [
+    {
+     "src": "oga-sci-fi-sounds--laserSmall_003.ogg",
+     "len": 0.24,
+     "rate": 1.03,
+     "af": "highpass=f=90",
+     "pan": 0.35,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--laserSmall_003.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--laserSmall_001.ogg",
+     "len": 0.1,
+     "rate": 0.97,
+     "af": "highpass=f=1500",
+     "gain": -8,
+     "pan": 0.5,
+     "fade": [
+      0.001,
+      0.05
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--laserSmall_001.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--laserLarge_004.ogg",
+     "len": 0.14,
+     "rate": 0.82,
+     "af": "lowpass=f=2400",
+     "gain": -10,
+     "pan": 0.25,
+     "fade": [
+      0.002,
+      0.08
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--laserLarge_004.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.24,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -24.7,
+    "loudest_50ms_db": -19.64,
+    "energy_low_mid_high": [
+     0.254,
+     0.645,
+     0.1
+    ],
+    "onset_ms": 0.4
+   }
+  },
+  {
+   "id": "laser-impact",
+   "file": "laser-impact.bytes",
+   "sha256": "cbd4ee8102fa688002ffb66fa4b252c06f4264bbdcc59187d58aabae33050dfe",
+   "bytes": 30732,
+   "loop": false,
+   "why": "A bolt striking hull plate: a short metal knock with an electric sizzle on top.",
+   "layers": [
+    {
+     "src": "oga-sci-fi-sounds--impactMetal_004.ogg",
+     "len": 0.32,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--impactMetal_004.ogg"
+    },
+    {
+     "src": "oga-electricity-game-sound-pack-5.wav",
+     "len": 0.3,
+     "af": "highpass=f=1800",
+     "gain": -9,
+     "fade": [
+      0.001,
+      0.2
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-electricity-game-sound-pack-5.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.32,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -25.88,
+    "loudest_50ms_db": -18.08,
+    "energy_low_mid_high": [
+     0.687,
+     0.284,
+     0.029
+    ],
+    "onset_ms": 0.2
+   }
+  },
+  {
+   "id": "shield-impact",
+   "file": "shield-impact.bytes",
+   "sha256": "fd00137132a4fbc855939e309c6c573386335aa24650a1c064af07672330c6bb",
+   "bytes": 48012,
+   "loop": false,
+   "why": "A bolt splashing on an enemy shield: a glassy ring and a soft pulse, so the player hears that the shot didn't get through.",
+   "layers": [
+    {
+     "src": "oga-10-impactshield-blocks--impact.2.ogg",
+     "at": 0.14,
+     "len": 0.5,
+     "read_from": "assets/source/audio/open-combat/raw/oga-10-impactshield-blocks--impact.2.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--forceField_002.ogg",
+     "at": 0.02,
+     "len": 0.45,
+     "rate": 1.3,
+     "gain": -7,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--forceField_002.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.5,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -32.47,
+    "loudest_50ms_db": -25.32,
+    "energy_low_mid_high": [
+     0.073,
+     0.816,
+     0.112
+    ],
+    "onset_ms": 13.1
+   }
+  },
+  {
+   "id": "shield-up",
+   "file": "shield-up.bytes",
+   "sha256": "cb420954b955d22802749ac212b7930c74b903cee327c3d4e1863b526ea571b3",
+   "bytes": 249612,
+   "loop": false,
+   "why": "Maria raises the shield: an electric power-up swelling into a deep force-field pulse.",
+   "layers": [
+    {
+     "src": "oga-electricity-game-sound-pack-7.wav",
+     "len": 1.3,
+     "pan": -0.15,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-electricity-game-sound-pack-7.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--forceField_000.ogg",
+     "len": 0.95,
+     "delay": 0.3,
+     "gain": -3,
+     "pan": 0.15,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--forceField_000.ogg"
+    },
+    {
+     "src": "oga-space-ship-shield-sounds--space_shield_sounds_-_4.wav",
+     "len": 1.3,
+     "gain": -6,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-space-ship-shield-sounds--space_shield_sounds_-_4.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.3,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -23.62,
+    "loudest_50ms_db": -15.45,
+    "energy_low_mid_high": [
+     0.744,
+     0.251,
+     0.005
+    ],
+    "onset_ms": 126.0
+   }
+  },
+  {
+   "id": "shield-hum-loop",
+   "file": "shield-hum-loop.bytes",
+   "sha256": "b681cb6d3ed5b84853b68686569976e75b5ef33f3800f7d15d52adc194d1cace",
+   "bytes": 768012,
+   "loop": true,
+   "why": "The shield while it holds: a steady energy hum with a faint crackle, wider than the dragon's engine so it reads as a field around you.",
+   "layers": [
+    {
+     "src": "oga-seamless-energy-emission-loop.ogg",
+     "at": 0.3,
+     "len": 4.6,
+     "pan": -0.25,
+     "read_from": "assets/source/audio/open-combat/raw/oga-seamless-energy-emission-loop.ogg"
+    },
+    {
+     "src": "oga-seamless-energy-emission-loop.ogg",
+     "at": 0.9,
+     "len": 4.6,
+     "rate": 1.01,
+     "gain": -2,
+     "pan": 0.25,
+     "read_from": "assets/source/audio/open-combat/raw/oga-seamless-energy-emission-loop.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--spaceEngineLow_002.ogg",
+     "at": 0.2,
+     "len": 4.6,
+     "af": "lowpass=f=400",
+     "gain": -12,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--spaceEngineLow_002.ogg"
+    },
+    {
+     "src": "oga-seamless-energy-emission-loop.ogg",
+     "at": 1.5,
+     "len": 4.6,
+     "af": "bandpass=f=900:width_type=o:w=2",
+     "gain": -4,
+     "read_from": "assets/source/audio/open-combat/raw/oga-seamless-energy-emission-loop.ogg"
+    },
+    {
+     "src": "oga-electricity-game-sound-pack-11.wav",
+     "len": 4.6,
+     "af": "highpass=f=2500",
+     "gain": -10,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-electricity-game-sound-pack-11.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 4.0,
+    "channels": 2,
+    "peak": 0.388,
+    "rms_db": -19.07,
+    "loudest_50ms_db": -16.62,
+    "energy_low_mid_high": [
+     0.955,
+     0.04,
+     0.005
+    ],
+    "onset_ms": 0.0,
+    "seam_step": 0.00159,
+    "seam_level_jump_db": 0.43
+   }
+  },
+  {
+   "id": "shield-hit",
+   "file": "shield-hit.bytes",
+   "sha256": "84ee33c223be906c3a954ff579068753ffbffc9e36d75aa5d520ff93212adfbd",
+   "bytes": 57612,
+   "loop": false,
+   "why": "An enemy shot landing on Maria's shield: a bright electric crack and a short pulse, not a hull hit.",
+   "layers": [
+    {
+     "src": "oga-electricity-game-sound-pack-9.wav",
+     "at": 0.04,
+     "len": 0.6,
+     "af": "highpass=f=120",
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-electricity-game-sound-pack-9.ogg"
+    },
+    {
+     "src": "oga-electricity-game-sound-pack-4.wav",
+     "len": 0.28,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-electricity-game-sound-pack-4.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--forceField_003.ogg",
+     "at": 0.02,
+     "len": 0.5,
+     "rate": 1.15,
+     "gain": -8,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--forceField_003.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.6,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -20.47,
+    "loudest_50ms_db": -13.88,
+    "energy_low_mid_high": [
+     0.66,
+     0.313,
+     0.027
+    ],
+    "onset_ms": 6.8
+   }
+  },
+  {
+   "id": "shield-down",
+   "file": "shield-down.bytes",
+   "sha256": "bbd7439d35d717e3456f25a1a5bed0f9b78317bbe8153576bc74b9569f9c3021",
+   "bytes": 144012,
+   "loop": false,
+   "why": "The shield fails: power winding down with a falling force-field groan.",
+   "layers": [
+    {
+     "src": "oga-electricity-game-sound-pack-6.wav",
+     "len": 1.5,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-electricity-game-sound-pack-6.ogg"
+    },
+    {
+     "src": "oga-machine-shutting-down.ogg",
+     "at": 0.12,
+     "len": 1.4,
+     "gain": 10,
+     "read_from": "assets/source/audio/open-combat/raw/oga-machine-shutting-down.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--forceField_001.ogg",
+     "len": 0.95,
+     "rate": 0.7,
+     "gain": -6,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--forceField_001.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.5,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -21.87,
+    "loudest_50ms_db": -17.67,
+    "energy_low_mid_high": [
+     0.432,
+     0.474,
+     0.094
+    ],
+    "onset_ms": 17.1
+   }
+  },
+  {
+   "id": "countermeasure",
+   "file": "countermeasure.bytes",
+   "sha256": "f8b31fcfbc5ce4d3c2fee86780aed5e10de5deca5232251d7587d1ee9dda853f",
+   "bytes": 230412,
+   "loop": false,
+   "why": "Three flares leaving the hull, left, right and centre, a tenth of a second apart: each a launcher knock and a short ignition burst, then one hiss.",
+   "layers": [
+    {
+     "src": "oga-sci-fi-sounds--impactMetal_000.ogg",
+     "len": 0.2,
+     "pan": -0.4,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--impactMetal_000.ogg"
+    },
+    {
+     "src": "oga-flare-ignition.flac",
+     "at": 0.3,
+     "len": 0.45,
+     "rate": 1.08,
+     "pan": -0.4,
+     "fade": [
+      0.004,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-flare-ignition.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--impactMetal_000.ogg",
+     "len": 0.2,
+     "rate": 1.06,
+     "gain": -1,
+     "delay": 0.1,
+     "pan": 0.4,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--impactMetal_000.ogg"
+    },
+    {
+     "src": "oga-flare-ignition.flac",
+     "at": 0.3,
+     "len": 0.45,
+     "delay": 0.1,
+     "pan": 0.4,
+     "fade": [
+      0.004,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-flare-ignition.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--impactMetal_000.ogg",
+     "len": 0.2,
+     "rate": 0.94,
+     "gain": -1,
+     "delay": 0.2,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--impactMetal_000.ogg"
+    },
+    {
+     "src": "oga-flare-ignition.flac",
+     "at": 0.3,
+     "len": 0.45,
+     "rate": 0.93,
+     "delay": 0.2,
+     "fade": [
+      0.004,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-flare-ignition.ogg"
+    },
+    {
+     "src": "oga-steam-release-sounds--steam_hisses_-_Marker_#2.wav",
+     "len": 0.8,
+     "delay": 0.25,
+     "gain": -2,
+     "fade": [
+      0.05,
+      0.5
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-steam-release-sounds--steam_hisses_-_Marker_#2.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.2,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -26.27,
+    "loudest_50ms_db": -18.81,
+    "energy_low_mid_high": [
+     0.424,
+     0.438,
+     0.138
+    ],
+    "onset_ms": 0.3
+   }
+  },
+  {
+   "id": "repair-click",
+   "file": "repair-click.bytes",
+   "sha256": "e7ee4ed1ddacee45218991f857364c8be44ad95cb86ac707e4d7c7c0f61dd4cb",
+   "bytes": 21132,
+   "loop": false,
+   "why": "One right move in a repair: a small ratchet click with a tight interface tick.",
+   "layers": [
+    {
+     "src": "oga-mechanical-sounds-7.wav",
+     "at": 0.085,
+     "len": 0.22,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-mechanical-sounds-7.ogg"
+    },
+    {
+     "src": "oga-interface-sounds--click_003.ogg",
+     "len": 0.05,
+     "gain": -5,
+     "read_from": "assets/source/audio/open-combat/raw/oga-interface-sounds--click_003.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.22,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -25.88,
+    "loudest_50ms_db": -23.21,
+    "energy_low_mid_high": [
+     0.005,
+     0.814,
+     0.181
+    ],
+    "onset_ms": 0.3
+   }
+  },
+  {
+   "id": "repair-wrong",
+   "file": "repair-wrong.bytes",
+   "sha256": "e7ba6c037fcf9bdd1bdcf9cf5ae2277e964e475b38c6dd2152e2bf56bc004821",
+   "bytes": 43212,
+   "loop": false,
+   "why": "A wrong move: a dull, lower clank and a soft low buzz; no harsh error beep, because nothing is lost.",
+   "layers": [
+    {
+     "src": "oga-mechanical-sounds-1.wav",
+     "at": 0.06,
+     "len": 0.45,
+     "rate": 0.85,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-mechanical-sounds-1.ogg"
+    },
+    {
+     "src": "oga-interface-sounds--error_006.ogg",
+     "at": 0.01,
+     "len": 0.3,
+     "gain": -6,
+     "read_from": "assets/source/audio/open-combat/raw/oga-interface-sounds--error_006.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.45,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -24.0,
+    "loudest_50ms_db": -19.23,
+    "energy_low_mid_high": [
+     0.247,
+     0.638,
+     0.115
+    ],
+    "onset_ms": 9.4
+   }
+  },
+  {
+   "id": "repair-done",
+   "file": "repair-done.bytes",
+   "sha256": "36f2cf33a2d00664eb82c337a9778f2f6ce40c983bc32fca5f89036631119d5c",
+   "bytes": 96012,
+   "loop": false,
+   "why": "The part is fixed: a solid latch, a connector seating and a rising confirmation.",
+   "layers": [
+    {
+     "src": "oga-mechanical-sounds-7.wav",
+     "at": 0.092,
+     "len": 0.182,
+     "rate": 1.11,
+     "gain": 8,
+     "fade": [
+      0.003,
+      0.037
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-mechanical-sounds-7.wav"
+    },
+    {
+     "src": "oga-mechanical-sounds-1.wav",
+     "at": 0.15,
+     "len": 0.205,
+     "delay": 0.14,
+     "rate": 0.86,
+     "fade": [
+      0.004,
+      0.05
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-mechanical-sounds-1.wav"
+    },
+    {
+     "src": "oga-mechanical-sounds-3.wav",
+     "at": 0.065,
+     "len": 0.2,
+     "delay": 0.18,
+     "gain": 14,
+     "fade": [
+      0.002,
+      0.055
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-mechanical-sounds-3.wav"
+    },
+    {
+     "src": "oga-sfx-plug-in-plug-out--Plug-in.wav",
+     "len": 0.44,
+     "delay": 0.344,
+     "gain": -12,
+     "fade": [
+      0.006,
+      0.1
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-sfx-plug-in-plug-out--Plug-in.wav"
+    },
+    {
+     "src": "oga-interface-sounds--confirmation_002.ogg",
+     "len": 0.43,
+     "delay": 0.445,
+     "gain": -19,
+     "fade": [
+      0.045,
+      0.14
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-interface-sounds--confirmation_002.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.0,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -26.32,
+    "loudest_50ms_db": -18.05,
+    "energy_low_mid_high": [
+     0.123,
+     0.744,
+     0.133
+    ],
+    "onset_ms": 2.5
+   },
+   "made_with": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  {
+   "id": "missile-warning",
+   "file": "missile-warning.bytes",
+   "sha256": "6841667f148e46631adbe28d07ad690e28d6ca6dc40b74a6e2459311d9133f6a",
+   "bytes": 23052,
+   "loop": false,
+   "why": "One chirp of the missile warning, two quick tones; the game repeats it faster as the missile closes.",
+   "layers": [
+    {
+     "src": "oga-50-cc0-sci-fi-sfx--beep_01.ogg",
+     "at": 0.015,
+     "len": 0.14,
+     "fade": [
+      0.001,
+      0.03
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-50-cc0-sci-fi-sfx--beep_01.ogg"
+    },
+    {
+     "src": "oga-50-cc0-sci-fi-sfx--beep_03.ogg",
+     "at": 0.005,
+     "len": 0.14,
+     "delay": 0.085,
+     "rate": 1.19,
+     "gain": -1,
+     "fade": [
+      0.001,
+      0.05
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-50-cc0-sci-fi-sfx--beep_03.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.24,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -18.53,
+    "loudest_50ms_db": -15.73,
+    "energy_low_mid_high": [
+     0.0,
+     0.745,
+     0.254
+    ],
+    "onset_ms": 2.0
+   }
+  },
+  {
+   "id": "swarm-tick",
+   "file": "swarm-tick.bytes",
+   "sha256": "5dbc2b425a1a5262b58cc29e75f36627eb0a935caf000dcf586267638b30fc7d",
+   "bytes": 7692,
+   "loop": false,
+   "why": "The swarm clock while someone is outside: a short, dry tick that speeds up.",
+   "layers": [
+    {
+     "src": "oga-interface-sounds--tick_002.ogg",
+     "len": 0.03,
+     "read_from": "assets/source/audio/open-combat/raw/oga-interface-sounds--tick_002.ogg"
+    },
+    {
+     "src": "oga-interface-sounds--click_005.ogg",
+     "len": 0.02,
+     "gain": -8,
+     "read_from": "assets/source/audio/open-combat/raw/oga-interface-sounds--click_005.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.08,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -30.52,
+    "loudest_50ms_db": -28.48,
+    "energy_low_mid_high": [
+     0.074,
+     0.337,
+     0.59
+    ],
+    "onset_ms": 0.2
+   }
+  },
+  {
+   "id": "flyer-thrust-loop",
+   "file": "flyer-thrust-loop.bytes",
+   "sha256": "1b5bf8fe3e15eb8aba738501464e5afbf4a7be0a116bb198be6731f30ec2c58a",
+   "bytes": 576012,
+   "loop": true,
+   "why": "The flyer's suit jets: a close, tight thruster roar, two takes left and right so it feels worn on the back.",
+   "layers": [
+    {
+     "src": "oga-sci-fi-sounds--thrusterFire_002.ogg",
+     "at": 1.2,
+     "len": 3.5,
+     "pan": -0.2,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--thrusterFire_002.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--thrusterFire_004.ogg",
+     "at": 1.4,
+     "len": 3.5,
+     "gain": -3,
+     "pan": 0.2,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--thrusterFire_004.ogg"
+    },
+    {
+     "src": "oga-thruster.ogg",
+     "at": 1.0,
+     "len": 3.5,
+     "af": "lowpass=f=6000",
+     "gain": -6,
+     "read_from": "assets/source/audio/open-combat/raw/oga-thruster.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 3.0,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -20.8,
+    "loudest_50ms_db": -19.3,
+    "energy_low_mid_high": [
+     0.594,
+     0.257,
+     0.149
+    ],
+    "onset_ms": 0.0,
+    "seam_step": 0.03699,
+    "seam_level_jump_db": 0.74
+   }
+  },
+  {
+   "id": "flyer-dash",
+   "file": "flyer-dash.bytes",
+   "sha256": "723a9711124b6819a34495e37989f59e4749020b5bbe8c4a60e142db4e8725fd",
+   "bytes": 134412,
+   "loop": false,
+   "why": "A dodge: a sharp jet burst that dies away quickly.",
+   "layers": [
+    {
+     "src": "oga-boost-or-launch-or-thruster-sound-ef.mp3",
+     "len": 0.34,
+     "read_from": "assets/source/audio/open-combat/raw/oga-boost-or-launch-or-thruster-sound-ef.mp3"
+    },
+    {
+     "src": "oga-sci-fi-sounds--thrusterFire_000.ogg",
+     "at": 1.14,
+     "len": 0.6,
+     "gain": -4,
+     "fade": [
+      0.005,
+      0.35
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--thrusterFire_000.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.7,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -24.79,
+    "loudest_50ms_db": -17.71,
+    "energy_low_mid_high": [
+     0.121,
+     0.522,
+     0.357
+    ],
+    "onset_ms": 2.3
+   }
+  },
+  {
+   "id": "cabin-tone-loop",
+   "file": "cabin-tone-loop.bytes",
+   "sha256": "552559b26a4223029e98b9892cf346b20be582c32fbf499cc6d1caa7c4e3c3e8",
+   "bytes": 1536012,
+   "loop": true,
+   "why": "Room tone inside the dragon: a deep ship rumble and a faint machine hum, two stretches of one recording for width.",
+   "layers": [
+    {
+     "src": "oga-underwater-or-space-engine-rumble.ogg",
+     "at": 20,
+     "len": 9,
+     "af": "lowpass=f=900",
+     "pan": -0.3,
+     "read_from": "assets/source/audio/open-combat/raw/oga-underwater-or-space-engine-rumble.ogg"
+    },
+    {
+     "src": "oga-underwater-or-space-engine-rumble.ogg",
+     "at": 47,
+     "len": 9,
+     "af": "lowpass=f=900",
+     "gain": -1,
+     "pan": 0.3,
+     "read_from": "assets/source/audio/open-combat/raw/oga-underwater-or-space-engine-rumble.ogg"
+    },
+    {
+     "src": "oga-50-cc0-sci-fi-sfx--loop_machine_02.ogg",
+     "len": 3.2,
+     "af": "lowpass=f=2500",
+     "gain": -10,
+     "read_from": "assets/source/audio/open-combat/raw/oga-50-cc0-sci-fi-sfx--loop_machine_02.ogg"
+    },
+    {
+     "src": "oga-50-cc0-sci-fi-sfx--loop_machine_02.ogg",
+     "len": 3.2,
+     "af": "lowpass=f=2500",
+     "gain": -10,
+     "delay": 3.1,
+     "read_from": "assets/source/audio/open-combat/raw/oga-50-cc0-sci-fi-sfx--loop_machine_02.ogg"
+    },
+    {
+     "src": "oga-50-cc0-sci-fi-sfx--loop_machine_02.ogg",
+     "len": 3.2,
+     "af": "lowpass=f=2500",
+     "gain": -10,
+     "delay": 6.2,
+     "read_from": "assets/source/audio/open-combat/raw/oga-50-cc0-sci-fi-sfx--loop_machine_02.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 8.0,
+    "channels": 2,
+    "peak": 0.4919,
+    "rms_db": -19.23,
+    "loudest_50ms_db": -15.47,
+    "energy_low_mid_high": [
+     0.971,
+     0.029,
+     0.0
+    ],
+    "onset_ms": 0.0,
+    "seam_step": 0.00223,
+    "seam_level_jump_db": 1.01
+   }
+  },
+  {
+   "id": "hyperspace-spool",
+   "file": "hyperspace-spool.bytes",
+   "sha256": "5abdd11124cd8033206b4aa1ced9bd2a87637a8ca222df5478f5eaa682977c09",
+   "bytes": 460812,
+   "loop": false,
+   "why": "Hyperspace spooling up: a deep warp-engine build with a rising electric charge.",
+   "layers": [
+    {
+     "src": "oga-warp-engine-engage-sound.wav",
+     "at": 0.6,
+     "len": 2.4,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-warp-engine-engage-sound.ogg"
+    },
+    {
+     "src": "oga-electricity-game-sound-pack-2.wav",
+     "at": 0.2,
+     "len": 2.4,
+     "gain": -8,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-electricity-game-sound-pack-2.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 2.4,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -20.55,
+    "loudest_50ms_db": -16.9,
+    "energy_low_mid_high": [
+     0.873,
+     0.065,
+     0.061
+    ],
+    "onset_ms": 155.9
+   }
+  },
+  {
+   "id": "hyperspace-jump",
+   "file": "hyperspace-jump.bytes",
+   "sha256": "731f6c4901c3463db6036de6e4c28b380ead0924d44d644b26dec84f472f866c",
+   "bytes": 422412,
+   "loop": false,
+   "why": "The jump: a deep boom and a falling rush as the stars stretch.",
+   "layers": [
+    {
+     "src": "oga-sci-fi-sounds--lowFrequency_explosion_000.ogg",
+     "at": 0.05,
+     "len": 1.6,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--lowFrequency_explosion_000.ogg"
+    },
+    {
+     "src": "oga-space-sound-effects--warpout.ogg",
+     "at": 0.9,
+     "len": 2.2,
+     "gain": -2,
+     "read_from": "assets/source/audio/open-combat/raw/oga-space-sound-effects--warpout.ogg"
+    },
+    {
+     "src": "oga-warp-engine-engage-sound.wav",
+     "at": 4.2,
+     "len": 2.2,
+     "gain": -4,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-warp-engine-engage-sound.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 2.2,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -23.43,
+    "loudest_50ms_db": -13.82,
+    "energy_low_mid_high": [
+     0.91,
+     0.05,
+     0.039
+    ],
+    "onset_ms": 1.9
+   }
+  },
+  {
+   "id": "laser-overheat",
+   "file": "laser-overheat.bytes",
+   "sha256": "4b07335c4c1d811d225e8026591a49ba5eb21f2560c5927ba334856cd15f3b95",
+   "bytes": 192012,
+   "loop": false,
+   "why": "The wing cannons lock from heat: a sharp vent hiss over a sagging power drop.",
+   "layers": [
+    {
+     "src": "oga-steam-release-sounds--steam_hisses_-_Marker_#2.wav",
+     "at": 0.015,
+     "len": 0.74,
+     "rate": 1.38,
+     "pan": -0.44,
+     "af": "lowpass=f=6800",
+     "fade": [
+      0.003,
+      0.15
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-steam-release-sounds--steam_hisses_-_Marker_#2.wav"
+    },
+    {
+     "src": "oga-steam-release-sounds--steam_hisses_-_Marker_#2.wav",
+     "at": 0.01,
+     "len": 0.85,
+     "rate": 0.81,
+     "delay": 0.145,
+     "pan": 0.44,
+     "gain": -1,
+     "af": "lowpass=f=5600",
+     "fade": [
+      0.004,
+      0.12
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-steam-release-sounds--steam_hisses_-_Marker_#2.wav"
+    },
+    {
+     "src": "oga-electricity-game-sound-pack-6.wav",
+     "len": 0.9,
+     "rate": 1.4,
+     "gain": -20,
+     "af": "lowpass=f=420",
+     "fade": [
+      0.015,
+      0.2
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-electricity-game-sound-pack-6.wav"
+    }
+   ],
+   "measured": {
+    "seconds": 1.0,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -22.66,
+    "loudest_50ms_db": -18.42,
+    "energy_low_mid_high": [
+     0.178,
+     0.428,
+     0.394
+    ],
+    "onset_ms": 1.8
+   },
+   "made_with": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  {
+   "id": "repulsor-blast",
+   "file": "repulsor-blast.bytes",
+   "sha256": "b6e338a54aaa1c39e80b10090156761adbfa6cff9514f85fb8b2f939383c8005",
+   "bytes": 105612,
+   "loop": false,
+   "why": "The flyer's palm blast: a deep pulse with a short bright crack, heavier than a laser bolt and lighter than a missile.",
+   "layers": [
+    {
+     "src": "oga-sci-fi-sounds--forceField_000.ogg",
+     "at": 0.02,
+     "len": 0.5,
+     "rate": 1.2,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--forceField_000.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--laserLarge_002.ogg",
+     "len": 0.4,
+     "rate": 0.72,
+     "gain": -4,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--laserLarge_002.ogg"
+    },
+    {
+     "src": "oga-boost-or-launch-or-thruster-sound-ef.mp3",
+     "len": 0.3,
+     "gain": -8,
+     "read_from": "assets/source/audio/open-combat/raw/oga-boost-or-launch-or-thruster-sound-ef.mp3"
+    }
+   ],
+   "measured": {
+    "seconds": 0.55,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -17.42,
+    "loudest_50ms_db": -12.27,
+    "energy_low_mid_high": [
+     0.875,
+     0.096,
+     0.029
+    ],
+    "onset_ms": 0.8
+   }
+  },
+  {
+   "id": "missile-lock",
+   "file": "missile-lock.bytes",
+   "sha256": "c3dc55f7fe690003980539ac7e3d03d86836047ac9c769780b58b21b1723fca0",
+   "bytes": 15372,
+   "loop": false,
+   "why": "One step of an enemy lock building on the dragon; the game plays it three times, each higher, before the missile warning.",
+   "layers": [
+    {
+     "src": "oga-50-cc0-sci-fi-sfx--beep_03.ogg",
+     "at": 0.005,
+     "len": 0.14,
+     "fade": [
+      0.001,
+      0.05
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-50-cc0-sci-fi-sfx--beep_03.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.16,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -19.95,
+    "loudest_50ms_db": -17.85,
+    "energy_low_mid_high": [
+     0.0,
+     0.898,
+     0.102
+    ],
+    "onset_ms": 7.1
+   }
+  },
+  {
+   "id": "cockpit-caution",
+   "file": "cockpit-caution.bytes",
+   "sha256": "24d780198eea568dc13d63385c34822167a4f671a9cfa00d0102b9095cc13add",
+   "bytes": 59532,
+   "loop": false,
+   "why": "One master caution: a clean two-note fall from the panel speaker, heard once.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--question_002.ogg",
+     "len": 0.3,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--question_002.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--question_004.ogg",
+     "len": 0.33,
+     "delay": 0.17,
+     "gain": -1,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--question_004.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.62,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -16.74,
+    "loudest_50ms_db": -10.77,
+    "energy_low_mid_high": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "onset_ms": 4.6
+   }
+  },
+  {
+   "id": "cockpit-critical",
+   "file": "cockpit-critical.bytes",
+   "sha256": "f571facdbd0b554fc7ad9c9e8ad72c0f2f61c6c424823154e82cd27ff5a9bd2d",
+   "bytes": 91212,
+   "loop": false,
+   "why": "A system is critical: two low firm strikes over a soft alarm tone, every 2.4 seconds.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--question_004.ogg",
+     "len": 0.33,
+     "rate": 0.89,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--question_004.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--question_004.ogg",
+     "len": 0.33,
+     "rate": 0.89,
+     "delay": 0.3,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--question_004.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-alarm-1.ogg",
+     "len": 0.9,
+     "gain": -10,
+     "af": "highpass=f=250,lowpass=f=3000",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-alarm-1.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.95,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -16.72,
+    "loudest_50ms_db": -10.5,
+    "energy_low_mid_high": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "onset_ms": 2.8
+   }
+  },
+  {
+   "id": "cockpit-incoming",
+   "file": "cockpit-incoming.bytes",
+   "sha256": "0e6ede37935dd138be1ba4d372f011165750c0a9986c7fd57113e47b3f9c57b4",
+   "bytes": 34572,
+   "loop": false,
+   "why": "A missile is inbound: a bright, fast double pip that repeats every 0.48 seconds and cuts through the fight.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--glass_002.ogg",
+     "len": 0.12,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--glass_002.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--glass_002.ogg",
+     "len": 0.12,
+     "delay": 0.14,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--glass_002.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-50-cc0-sci-fi-sfx--beep_03.ogg",
+     "at": 0.01,
+     "len": 0.2,
+     "gain": -12,
+     "af": "highpass=f=600",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-50-cc0-sci-fi-sfx--beep_03.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.36,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -22.47,
+    "loudest_50ms_db": -17.04,
+    "energy_low_mid_high": [
+     0.0,
+     0.972,
+     0.027
+    ],
+    "onset_ms": 0.3
+   }
+  },
+  {
+   "id": "cockpit-hull",
+   "file": "cockpit-hull.bytes",
+   "sha256": "61a140c41af3086c687996ef6b6e5542227c62ba2a4d3683b482fe1604d24c4c",
+   "bytes": 57612,
+   "loop": false,
+   "why": "Hull emergency: a low rising warble with an edge, every 0.78 seconds, unlike any other warning.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-alarm-2.wav",
+     "len": 0.58,
+     "rate": 0.62,
+     "af": "lowpass=f=4000",
+     "read_from": "assets/source/audio/open-cockpit/raw/listen/oga-alarm-2.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--error_003.ogg",
+     "len": 0.5,
+     "gain": -6,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--error_003.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.6,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -20.27,
+    "loudest_50ms_db": -17.79,
+    "energy_low_mid_high": [
+     0.329,
+     0.663,
+     0.008
+    ],
+    "onset_ms": 0.3
+   }
+  },
+  {
+   "id": "lock-tone",
+   "file": "lock-tone.bytes",
+   "sha256": "5f25190ee7931b526a173540204a34ce8f5d46ffa20f5eea13841c85ed1656d2",
+   "bytes": 15372,
+   "loop": false,
+   "why": "The targeting starts to track: one short, soft tick from the panel.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--pluck_001.ogg",
+     "len": 0.1,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--pluck_001.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--glass_003.ogg",
+     "at": 0.025,
+     "len": 0.1,
+     "gain": -10,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--glass_003.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.16,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -25.21,
+    "loudest_50ms_db": -20.19,
+    "energy_low_mid_high": [
+     0.0,
+     0.882,
+     0.117
+    ],
+    "onset_ms": 0.5
+   }
+  },
+  {
+   "id": "lock-confirmed",
+   "file": "lock-confirmed.bytes",
+   "sha256": "26ca90db59d7a875c8379f84eed17443e5f0075de76d3345b09a15e05d33f1fc",
+   "bytes": 34572,
+   "loop": false,
+   "why": "The lock is made: a rising pair that says it's ready to fire.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--confirmation_004.ogg",
+     "at": 0.015,
+     "len": 0.34,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--confirmation_004.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--glass_002.ogg",
+     "len": 0.12,
+     "rate": 1.33,
+     "delay": 0.16,
+     "gain": -8,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--glass_002.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.36,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -17.37,
+    "loudest_50ms_db": -12.2,
+    "energy_low_mid_high": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "onset_ms": 16.3
+   }
+  },
+  {
+   "id": "arrive-fighter",
+   "file": "arrive-fighter.bytes",
+   "sha256": "63826596cceb8687fc2b91cf7565115ed268dcaa4d3dec8b10654bc4d6e1d759",
+   "bytes": 211212,
+   "loop": false,
+   "why": "A fighter streaks in: a small engine passing from left to right with a rush of air.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg",
+     "at": 0.5,
+     "len": 0.7,
+     "rate": 1.3,
+     "pan": -0.6,
+     "fade": [
+      0.25,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg",
+     "at": 1.4,
+     "len": 0.8,
+     "rate": 1.18,
+     "pan": 0.6,
+     "delay": 0.3,
+     "fade": [
+      0.2,
+      0.45
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg"
+    },
+    {
+     "src": "../../open-play/raw/oga-swishes-sound-pack--swish-9.wav",
+     "len": 0.25,
+     "rate": 0.8,
+     "delay": 0.22,
+     "gain": -4,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-swishes-sound-pack--swish-9.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.1,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -20.35,
+    "loudest_50ms_db": -15.45,
+    "energy_low_mid_high": [
+     0.853,
+     0.147,
+     0.0
+    ],
+    "onset_ms": 74.2
+   }
+  },
+  {
+   "id": "arrive-racer",
+   "file": "arrive-racer.bytes",
+   "sha256": "063236d4a3c42236c291bbfde87c9cad2fc53d491f8704d6d6735532b30e4467",
+   "bytes": 172812,
+   "loop": false,
+   "why": "A racer darts in: a high, whining spin-up and a quick zip.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--engineCircular_000.ogg",
+     "at": 0.2,
+     "len": 0.8,
+     "rate": 1.45,
+     "af": "highpass=f=400",
+     "fade": [
+      0.15,
+      0.35
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--engineCircular_000.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg",
+     "at": 2,
+     "len": 0.8,
+     "rate": 1.9,
+     "af": "highpass=f=300",
+     "gain": -2,
+     "fade": [
+      0.2,
+      0.35
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-60-cc0-sci-fi-sfx--sfx_07c.ogg",
+     "len": 0.22,
+     "delay": 0.12,
+     "gain": -11,
+     "pan": 0.3,
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-60-cc0-sci-fi-sfx--sfx_07c.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.9,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -27.04,
+    "loudest_50ms_db": -23.73,
+    "energy_low_mid_high": [
+     0.233,
+     0.566,
+     0.201
+    ],
+    "onset_ms": 34.2
+   }
+  },
+  {
+   "id": "arrive-grappler",
+   "file": "arrive-grappler.bytes",
+   "sha256": "375e5641cc2b437a15f99a0c5da5fd95558b021ad80801b7c0cf46436ac1816b",
+   "bytes": 230412,
+   "loop": false,
+   "why": "A grappler closes: a magnetic hum swelling, then a heavy clamp locking into place.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--forceField_002.ogg",
+     "len": 0.96,
+     "rate": 0.7,
+     "fade": [
+      0.3,
+      0.25
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--forceField_002.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--impactMetal_002.ogg",
+     "len": 0.45,
+     "rate": 0.78,
+     "delay": 0.55,
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--impactMetal_002.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-60-cc0-sci-fi-sfx--sfx_15b.ogg",
+     "at": 0.04,
+     "len": 0.4,
+     "delay": 0.52,
+     "gain": -6,
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-60-cc0-sci-fi-sfx--sfx_15b.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.2,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -20.13,
+    "loudest_50ms_db": -13.04,
+    "energy_low_mid_high": [
+     0.934,
+     0.065,
+     0.0
+    ],
+    "onset_ms": 95.3
+   }
+  },
+  {
+   "id": "arrive-gunship",
+   "file": "arrive-gunship.bytes",
+   "sha256": "6ab0ec137ef75137fd15609077dca2533ad0419d98e882452a4b4c1bcb729dff",
+   "bytes": 345612,
+   "loop": false,
+   "why": "A gunship looms: a slow, heavy engine rising out of a deep boom.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-warp-engine-engage-sound.wav",
+     "at": 0.3,
+     "len": 1.8,
+     "rate": 0.85,
+     "fade": [
+      0.3,
+      0.6
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/listen/oga-warp-engine-engage-sound.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--lowFrequency_explosion_000.ogg",
+     "len": 1.5,
+     "rate": 0.8,
+     "gain": -4,
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--lowFrequency_explosion_000.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineLarge_000.ogg",
+     "at": 1,
+     "len": 1.6,
+     "rate": 0.7,
+     "gain": -8,
+     "delay": 0.2,
+     "fade": [
+      0.4,
+      0.6
+     ],
+     "pan": 0.2,
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--spaceEngineLarge_000.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.8,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -17.66,
+    "loudest_50ms_db": -13.1,
+    "energy_low_mid_high": [
+     0.98,
+     0.019,
+     0.001
+    ],
+    "onset_ms": 96.2
+   }
+  }
+ ]
+}

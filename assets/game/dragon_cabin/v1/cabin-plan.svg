@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="628" height="720" font-family="sans-serif" font-size="11">
+<rect width="100%" height="100%" fill="#14161a"/>
+<rect x="40.0" y="40" width="288.0" height="640.0" fill="#2b2e33" stroke="#8a8f99"/>
+<rect x="56.0" y="36" width="256.0" height="4" fill="#8cb4d9"/>
+<text x="184.0" y="30" fill="#8cb4d9" text-anchor="middle">brow window</text>
+<rect x="148.0" y="40" width="72.0" height="640.0" fill="#33373d"/>
+<rect x="144.0" y="60.0" width="80.0" height="80.0" fill="none" stroke="#e69926" stroke-dasharray="4 3"/><text x="184.0" y="104.0" fill="#e69926" text-anchor="middle">hatch</text>
+<rect x="160.0" y="160.0" width="48.0" height="48.0" fill="#8c6b40"/>
+<text x="184.0" y="220.0" fill="#d9cbb3" text-anchor="middle">Pilot (Paul)</text>
+<rect x="76.0" y="328.0" width="48.0" height="48.0" fill="#8c6b40"/>
+<text x="100.0" y="388.0" fill="#d9cbb3" text-anchor="middle">Row 1 left</text>
+<rect x="244.0" y="328.0" width="48.0" height="48.0" fill="#8c6b40"/>
+<text x="268.0" y="388.0" fill="#d9cbb3" text-anchor="middle">Row 1 right</text>
+<rect x="76.0" y="496.0" width="48.0" height="48.0" fill="#8c6b40"/>
+<text x="100.0" y="556.0" fill="#d9cbb3" text-anchor="middle">Row 2 left</text>
+<rect x="244.0" y="496.0" width="48.0" height="48.0" fill="#8c6b40"/>
+<text x="268.0" y="556.0" fill="#d9cbb3" text-anchor="middle">Row 2 right</text>
+<circle cx="272.0" cy="184.0" r="24.0" fill="#59bff2"/><text x="300.0" y="188.0" fill="#59bff2">Core</text>
+<rect x="312.0" y="224.00000000000003" width="16.0" height="48.0" fill="#338c66"/>
+<text x="330.0" y="252.0" fill="#5cbf8f">panel</text>
+<rect x="40.0" y="632.0" width="288.0" height="47.99999999999997" fill="#b3b3a8"/><text x="184.0" y="662.0" text-anchor="middle">galley</text>
+<polygon points="184.0,64.0 -129.86767688856816,680.0 497.8676768885681,680.0" fill="#ffffff10" stroke="#ffffff55"/>
+<text x="358.0" y="50" fill="#d0d3d9">Dragon cabin blockout (DR-02)</text>
+<text x="358.0" y="66" fill="#d0d3d9">8.00 × 3.60 m floor</text>
+<text x="358.0" y="82" fill="#d0d3d9">headroom 2.70 m centre,</text>
+<text x="358.0" y="98" fill="#d0d3d9">2.40 m at the walls</text>
+<text x="358.0" y="114" fill="#d0d3d9">5 seats, Core, panel, galley</text>
+<text x="358.0" y="130" fill="#d0d3d9">pale wedge: the wide shot</text>
+<text x="358.0" y="146" fill="#d0d3d9">grid 1 square = 1 m</text>
+<line x1="34.0" y1="40" x2="40.0" y2="40" stroke="#8a8f99"/>
+<line x1="34.0" y1="120" x2="40.0" y2="120" stroke="#8a8f99"/>
+<line x1="34.0" y1="200" x2="40.0" y2="200" stroke="#8a8f99"/>
+<line x1="34.0" y1="280" x2="40.0" y2="280" stroke="#8a8f99"/>
+<line x1="34.0" y1="360" x2="40.0" y2="360" stroke="#8a8f99"/>
+<line x1="34.0" y1="440" x2="40.0" y2="440" stroke="#8a8f99"/>
+<line x1="34.0" y1="520" x2="40.0" y2="520" stroke="#8a8f99"/>
+<line x1="34.0" y1="600" x2="40.0" y2="600" stroke="#8a8f99"/>
+<line x1="34.0" y1="680" x2="40.0" y2="680" stroke="#8a8f99"/>
+</svg>

@@ -21,8 +21,10 @@ namespace SpaceDragon.Dogfight
     {
         public Vector2 Steer, Aim;
         public float Throttle;
+        public int CockpitCycle;
         public int RollDirection, BankDirection, RepairChoice, MenuAction;
         public bool Fire, Zoom, Boost, Break, CenterAim, Missile, Breath, Assist, Wingman;
+        public bool SwitchView, OscarTalk, OscarCancel;
         public bool RepairSelector, TogglePause, RequestPause, Activity, ConnectionChanged;
         public static ControllerActions None => new ControllerActions { RepairChoice = -1, MenuAction = -1 };
     }
@@ -36,10 +38,15 @@ namespace SpaceDragon.Dogfight
         ControllerSample previous;
         ControllerContext context;
         bool contextKnown, repairConsumed, repairLeftHeld, repairRightHeld;
+        bool radioPress, radioCanceled, radioBreakHeld;
+        float radioHeld;
         float repairHeld;
         int deviceId;
         public bool Connected { get; private set; }
         public bool Armed { get; private set; }
+        /// <summary>Resume, sound, reduced motion, repair bonus, restart, rumble (SD-185).</summary>
+        public const int MenuRows = 6;
+        const float RadioHoldSeconds = .22f;
         public int MenuIndex { get; private set; }
 
         public ControllerInputState(float stickDeadzone, float triggerThreshold, float repairHoldSeconds)
@@ -52,13 +59,23 @@ namespace SpaceDragon.Dogfight
         }
 
         public void RequireRelease()
-        { Armed = false; repairHeld = 0; repairConsumed = repairLeftHeld = repairRightHeld = false; previous = default; }
+        {
+            Armed = false; repairHeld = radioHeld = 0;
+            repairConsumed = repairLeftHeld = repairRightHeld = radioPress = radioCanceled = radioBreakHeld = false;
+            previous = default;
+        }
 
         // An encounter restart must not pretend the still-connected device disconnected.
         public void Reset()
         { RequireRelease(); MenuIndex = 0; contextKnown = false; }
 
-        public ControllerActions Read(ControllerSample sample, float dt, ControllerContext current, bool repairing = false, bool independentBank = true)
+        public void CancelOscarGesture()
+        {
+            if (radioPress) radioCanceled = true;
+        }
+
+        public ControllerActions Read(ControllerSample sample, float dt, ControllerContext current, bool repairing = false,
+            bool independentBank = true, bool oscarRadio = false)
         {
             var result = ControllerActions.None;
             sample.LeftStick = Filter(sample.LeftStick); sample.RightStick = Filter(sample.RightStick);
@@ -98,7 +115,7 @@ namespace SpaceDragon.Dogfight
             else if (start) result.TogglePause = true;
             else if (current == ControllerContext.Paused)
             {
-                if (up != down) MenuIndex = (MenuIndex + (down ? 1 : 4)) % 5;
+                if (up != down) MenuIndex = (MenuIndex + (down ? 1 : MenuRows - 1)) % MenuRows;
                 if (south) result.MenuAction = MenuIndex;
                 else if (east) result.MenuAction = 0;
             }
@@ -111,9 +128,9 @@ namespace SpaceDragon.Dogfight
             else
             {
                 result.Steer = sample.LeftStick; result.Aim = sample.RightStick;
-                result.CenterAim = sample.RightStickPress && !previous.RightStickPress;
                 result.Zoom = sample.LeftTrigger >= triggerThreshold;
-                result.Boost = sample.South; result.Break = sample.East;
+                result.Boost = sample.South;
+                ReadRightStick(sample, dt, oscarRadio, east, ref result);
                 // A direction pressed for repair stays reserved until that button is released,
                 // even if Share/Create comes up first. Steering stays live throughout.
                 repairLeftHeld = sample.Left && (repairLeftHeld || (sample.Select && left));
@@ -142,6 +159,11 @@ namespace SpaceDragon.Dogfight
                     result.Missile = sample.West && !previous.West;
                     result.Breath = sample.North && !previous.North;
                 }
+                if (result.Zoom && sample.LeftShoulder != sample.RightShoulder)
+                {
+                    if (sample.LeftShoulder && !previous.LeftShoulder) result.CockpitCycle = -1;
+                    if (sample.RightShoulder && !previous.RightShoulder) result.CockpitCycle = 1;
+                }
                 if (result.Zoom && independentBank)
                     result.BankDirection = (sample.LeftShoulder ? 1 : 0) - (sample.RightShoulder ? 1 : 0);
                 else if (sample.LeftShoulder != sample.RightShoulder)
@@ -152,6 +174,42 @@ namespace SpaceDragon.Dogfight
             }
             previous = sample;
             return result;
+        }
+
+        void ReadRightStick(ControllerSample sample, float dt, bool oscarRadio, bool east, ref ControllerActions result)
+        {
+            // A zoomed click still centers aim. A cockpit click owns the entire
+            // gesture until release, even if the pilot switches views or opens a menu.
+            if (sample.RightStickPress && !previous.RightStickPress)
+            {
+                radioPress = oscarRadio && !result.Zoom;
+                radioCanceled = false;
+                radioHeld = 0;
+                result.CenterAim = result.Zoom;
+                result.SwitchView = !result.Zoom && !radioPress;
+            }
+            if (radioPress)
+            {
+                if (!oscarRadio) radioCanceled = true;
+                if (sample.RightStickPress)
+                {
+                    if (east && !radioCanceled)
+                    {
+                        radioBreakHeld = radioCanceled = true;
+                        result.OscarCancel = true;
+                    }
+                    if (previous.RightStickPress && Finite(dt) && dt > 0) radioHeld += dt;
+                    result.OscarTalk = !radioCanceled && radioHeld >= RadioHoldSeconds;
+                }
+                else
+                {
+                    result.SwitchView = !radioCanceled && radioHeld < RadioHoldSeconds;
+                    radioPress = false;
+                }
+            }
+            // If the cancel button is released last, it still cannot become a break turn.
+            radioBreakHeld &= sample.East;
+            result.Break = sample.East && !radioBreakHeld;
         }
 
         Vector2 Filter(Vector2 value)

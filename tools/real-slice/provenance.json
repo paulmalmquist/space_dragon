@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "retrieved": "2026-12-31",
+  "assets": [
+    {
+      "id": "kloofendal_48d_partly_cloudy_puresky",
+      "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "authors": {
+        "Greg Zaal": "Original",
+        "Jarod Guest": "Sky edits"
+      },
+      "polycount": null
+    },
+    {
+      "id": "leafy_grass",
+      "url": "https://polyhaven.com/a/leafy_grass",
+      "name": "Leafy Grass",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "polycount": null
+    },
+    {
+      "id": "asphalt_02",
+      "url": "https://polyhaven.com/a/asphalt_02",
+      "name": "Asphalt 02",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "polycount": null
+    },
+    {
+      "id": "brushed_concrete",
+      "url": "https://polyhaven.com/a/brushed_concrete",
+      "name": "Brushed Concrete ",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "polycount": null
+    },
+    {
+      "id": "concrete_pavement",
+      "url": "https://polyhaven.com/a/concrete_pavement",
+      "name": "Concrete Pavement",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "polycount": null
+    },
+    {
+      "id": "plastered_wall_02",
+      "url": "https://polyhaven.com/a/plastered_wall_02",
+      "name": "Plastered Wall 02",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "polycount": null
+    },
+    {
+      "id": "clay_roof_tiles_02",
+      "url": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "name": "Clay Roof Tiles 02",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "polycount": null
+    },
+    {
+      "id": "brown_mud_leaves_01",
+      "url": "https://polyhaven.com/a/brown_mud_leaves_01",
+      "name": "Brown Mud Leaves 01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "polycount": null
+    },
+    {
+      "id": "fern_02",
+      "url": "https://polyhaven.com/a/fern_02",
+      "name": "Fern 02",
+      "authors": {
+        "Rob Tuytel": "scanning",
+        "Rico Cilliers": "modeling"
+      },
+      "polycount": 6232
+    },
+    {
+      "id": "pachira_aquatica_01",
+      "url": "https://polyhaven.com/a/pachira_aquatica_01",
+      "name": "Pachira Aquatica 01",
+      "authors": {
+        "Rob Tuytel": "scanning",
+        "Rico Cilliers": "modeling"
+      },
+      "polycount": 76914
+    },
+    {
+      "id": "shrub_04",
+      "url": "https://polyhaven.com/a/shrub_04",
+      "name": "Shrub 04",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "polycount": 47813
+    },
+    {
+      "id": "shrub_sorrel_01",
+      "url": "https://polyhaven.com/a/shrub_sorrel_01",
+      "name": "Shrub Sorrel 01",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "polycount": 3319
+    },
+    {
+      "id": "weed_plant_02",
+      "url": "https://polyhaven.com/a/weed_plant_02",
+      "name": "Weed Plant 02",
+      "authors": {
+        "Rob Tuytel": "Photography",
+        "Rico Cilliers": "Modeling"
+      },
+      "polycount": 17062
+    },
+    {
+      "id": "potted_plant_02",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "name": "Potted Plant 02",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "polycount": 69806
+    },
+    {
+      "id": "planter_pot_clay",
+      "url": "https://polyhaven.com/a/planter_pot_clay",
+      "name": "Planter Pot Clay",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "polycount": 3080
+    },
+    {
+      "id": "fire_hydrant",
+      "url": "https://polyhaven.com/a/fire_hydrant",
+      "name": "Fire Hydrant",
+      "authors": {
+        "Gon\u00e7alo Fel\u00edcio": "All"
+      },
+      "polycount": 86316
+    },
+    {
+      "id": "metal_trash_can",
+      "url": "https://polyhaven.com/a/metal_trash_can",
+      "name": "Metal Trash Can",
+      "authors": {
+        "GurJas Studios": "All"
+      },
+      "polycount": 13960
+    },
+    {
+      "id": "utility_box_01",
+      "url": "https://polyhaven.com/a/utility_box_01",
+      "name": "Utility Box 01",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "polycount": 4404
+    },
+    {
+      "id": "exterior_aircon_unit",
+      "url": "https://polyhaven.com/a/exterior_aircon_unit",
+      "name": "Exterior Aircon Unit",
+      "authors": {
+        "Monsta3D": "All"
+      },
+      "polycount": 18986
+    },
+    {
+      "id": "water_manhole_cover",
+      "url": "https://polyhaven.com/a/water_manhole_cover",
+      "name": "Water Manhole Cover",
+      "authors": {
+        "Raunox": "All"
+      },
+      "polycount": 6301
+    },
+    {
+      "id": "garden_hose_wall_mounted_01",
+      "url": "https://polyhaven.com/a/garden_hose_wall_mounted_01",
+      "name": "Garden Hose Wall Mounted 01",
+      "authors": {
+        "Kuutti Siitonen": "All"
+      },
+      "polycount": 11684
+    },
+    {
+      "id": "outdoor_table_chair_set_01",
+      "url": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+      "name": "Outdoor Table Chair Set 01",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "polycount": 9828
+    },
+    {
+      "id": "propane_tank",
+      "url": "https://polyhaven.com/a/propane_tank",
+      "name": "Propane Tank",
+      "authors": {
+        "Slinc": "All"
+      },
+      "polycount": 5238
+    },
+    {
+      "id": "covered_car",
+      "url": "https://polyhaven.com/a/covered_car",
+      "name": "Covered Car",
+      "authors": {
+        "MP": "All"
+      },
+      "polycount": 12592
+    },
+    {
+      "id": "security_light",
+      "url": "https://polyhaven.com/a/security_light",
+      "name": "Security Light",
+      "authors": {
+        "Maximilian Schuster": "All"
+      },
+      "polycount": 4668
+    },
+    {
+      "id": "rock_07",
+      "url": "https://polyhaven.com/a/rock_07",
+      "name": "Rock 07",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "polycount": 27830
+    },
+    {
+      "id": "tree_stump_01",
+      "url": "https://polyhaven.com/a/tree_stump_01",
+      "name": "Tree Stump 01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "polycount": 41046
+    }
+  ]
+}

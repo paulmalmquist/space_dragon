@@ -11,6 +11,9 @@ namespace SpaceDragon.FirstContact
         void Flush();
     }
 
+    // Only stores with no Unity object or PlayerPrefs access may opt in.
+    public interface IWorkerContactStore : IContactPreferenceStore { }
+
     public sealed class ContactPlayerPrefsStore : IContactPreferenceStore
     {
         public bool HasKey(string key) => PlayerPrefs.HasKey(key);
@@ -87,7 +90,11 @@ namespace SpaceDragon.FirstContact
             }
         }
 
-        public bool Save(FirstContactCheckpoint checkpoint)
+        public bool Save(FirstContactCheckpoint checkpoint) => Prepare(checkpoint) && RetryPending();
+
+        // Validate and serialize the immutable snapshot before handing file IO
+        // to a worker. The owner must join that single write before reusing us.
+        internal bool Prepare(FirstContactCheckpoint checkpoint)
         {
             if (!writable || !FirstContactProgress.IsValidCheckpoint(checkpoint)) return false;
             try { retryPayload = JsonUtility.ToJson(checkpoint); }
@@ -96,7 +103,7 @@ namespace SpaceDragon.FirstContact
                 Notice = "Progress remains in this session; device storage could not be saved.";
                 return false;
             }
-            return RetryPending();
+            return true;
         }
 
         public bool RetryPending()

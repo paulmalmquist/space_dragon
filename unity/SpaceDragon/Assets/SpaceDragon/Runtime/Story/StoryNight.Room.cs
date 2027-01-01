@@ -10,7 +10,8 @@ namespace SpaceDragon.FirstContact
     /// <summary>The living room: the title, the countdown, the signal, and the thing that fell out of the sky.</summary>
     internal sealed partial class StoryNight
     {
-        private static readonly Vector3 Screen0 = new Vector3(-4, 1.44f, 1.268f);
+        // The kids playroom's TV, on the wall across from the sofa (SD-190). OnScreen in StoryStage.Tools follows it.
+        private static readonly Vector3 Screen0 = new Vector3(-4, 1.44f, 2.835f);
         private static readonly Vector3 Tower = new Vector3(-3.63f, .097f, -.27f);
         private const float Cube = .068f;
 
@@ -109,7 +110,7 @@ namespace SpaceDragon.FirstContact
             faces = 0;
             look.Lamp("floor", new Vector3(-2.8f, 1.62f, -2.02f), new Color(1, .70f, .42f), 5.2f * level, 6, true);
             look.Lamp("side", new Vector3(-6.46f, 1.1f, -2.06f), new Color(1, .70f, .42f), 2.4f * level, 5, true);
-            look.Lamp("desk", new Vector3(-5.02f, 1.5f, 1.24f), new Color(1, .72f, .45f), 2.0f * level, 4, true);
+            look.Lamp("desk", new Vector3(-6.15f, 1.82f, 2.62f), new Color(1, .72f, .45f), 2.0f * level, 4, true);   // the small lamp on the left toy shelf
             look.Lamp("fill", new Vector3(-2.2f, 2.2f, .9f), new Color(1, .82f, .62f), 1.5f * level, 6, true);
             room.Glow(Color.Lerp(new Color(.030f, .040f, .070f), Color.white, level));
         }
@@ -118,7 +119,7 @@ namespace SpaceDragon.FirstContact
         {
             // The picture itself, and the light it throws on faces.
             screenPaint.SetColor("_EmissionColor", Color.white * (1.35f * screenPower));
-            look.Lamp("screen", new Vector3(-4, 1.44f, 1.05f), screenColor, screenGlow * screenPower, 3.4f, true);
+            look.Lamp("screen", new Vector3(-4, 1.40f, 2.55f), screenColor, 1.4f * screenGlow * screenPower, 5.2f, true);
         }
 
         // ---- the title ----------------------------------------------------------------
@@ -235,7 +236,7 @@ namespace SpaceDragon.FirstContact
             {
                 number = n; count0 = (float)clock;
                 if (n == 9) Cut(() => new View(new Vector3(-4.32f, .74f, -.78f), new Vector3(-3.45f, .30f + .02f * built, -.36f), 46), .4f);
-                if (n == 7) Push(new View(new Vector3(-3.05f, 1.62f, -1.35f), new Vector3(-4.05f, 1.22f, 1.2f), 44), new View(new Vector3(-3.25f, 1.55f, -1.05f), new Vector3(-4.05f, 1.25f, 1.2f), 42), 5);
+                if (n == 7) Push(new View(new Vector3(-3.05f, 1.62f, -1.35f), new Vector3(-4.05f, 1.32f, 2.5f), 44), new View(new Vector3(-3.25f, 1.55f, -1.05f), new Vector3(-4.05f, 1.35f, 2.5f), 42), 5);
                 if (n == 6) Push(new View(new Vector3(-2.72f, 1.12f, -.36f), new Vector3(-4.12f, .88f, -1.80f), 41), new View(new Vector3(-2.84f, 1.10f, -.46f), new Vector3(-4.14f, .88f, -1.80f), 40), 5);
                 // She gets up for the last one, so this looks from further back: her, the whole tower, and her brother counting.
                 if (n == 4 && StoryMoves.HeldThings) Cut(() => new View(new Vector3(-4.66f, 1.20f, -1.02f), new Vector3(-3.465f, .74f, -.33f), 47), .4f);
@@ -316,12 +317,13 @@ namespace SpaceDragon.FirstContact
             luke.Play("m.idle2", .5f);
             foreach (var one in cast.all) { one.Feel("smile", 0); one.Feel("browUp", .5f); one.Feel("wide", .35f); }
             AllWatch(() => Screen0);
-            Push(new View(new Vector3(-3.72f, 1.36f, -.15f), Screen0, 40), new View(new Vector3(-3.90f, 1.41f, .28f), Screen0, 36), 5, .8f);
+            // The TV is on the far wall now, so a longer lens keeps it as big in the frame.
+            Push(new View(new Vector3(-3.72f, 1.36f, -.15f), Screen0, 22), new View(new Vector3(-3.90f, 1.41f, .28f), Screen0, 19), 5, .8f);
             yield return Wait(2.1f);
             yield return Say("l01", .25f);
             // Their faces, in its light.
             Push(new View(new Vector3(-3.55f, 1.32f, 1.10f), new Vector3(-4.25f, 1.02f, -.35f), 46, 6, paul.Eyes), new View(new Vector3(-3.62f, 1.30f, 1.02f), new Vector3(-4.2f, 1.02f, -.35f), 43, 6, paul.Eyes), 6);
-            paul.right.To(new Vector3(-4.06f, .985f, .72f)); paul.right.gripGoal = .3f;
+            paul.right.To(new Vector3(-4.12f, 1.12f, .78f)); paul.right.gripGoal = .6f;   // the remote, pointed at the TV
             yield return Wait(.25f);
             Watch(luke, paul);
             yield return Say("p01", .3f);
@@ -368,7 +370,8 @@ namespace SpaceDragon.FirstContact
                 flash = Mathf.Pow(t, 3);
                 fx.Line(at, at + (a - b).normalized * 5, .16f, new Color(1.4f, 1.9f, 2.4f, 0)); fx.Glow(at, .8f, new Color(.9f, 1.4f, 1.8f, 0));
             });
-            voice.Play("whump", 1); voice.Play("fence", .6f);
+            // Leave room for the fence hit on the same audio frame.
+            voice.Play("whump", .9f); voice.Play("fence", .6f);
             voice.Hold("longnote", 0, .5f);
             shake = 1;
             Outside(true);

@@ -36,6 +36,14 @@ let browser, context, page, reportTimer, currentCase = 'startup';
 let reportWrite = Promise.resolve();
 const networkTasks = [];
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+// SD-185: one press is one shot and holding never repeats, so "keep firing" taps about six times a second.
+let stopFire = async () => {};
+function holdFire() {
+  let on = true;
+  const loop = (async () => { while (on && page && !page.isClosed()) { await page.mouse.down({ button: 'left' }); await delay(60); await page.mouse.up({ button: 'left' }); await delay(110); } })();
+  stopFire = async () => { on = false; await loop; };
+  return stopFire;
+}
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const inputs = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Shift', 'Tab', 'Enter', 'Space', 'Escape', 'q', 'e', 'b', 'm', 'x', 'w', 'a', 'd', 'z', '1', '2', '3'];
 const fieldNames = ['hull', 'propulsion', 'weapons'];
@@ -121,6 +129,7 @@ async function waitSim(seconds) {
 async function releaseInputs() {
   if (!page || page.isClosed()) return;
   for (const key of inputs) await page.keyboard.up(key);
+  await stopFire();
   for (const button of ['left', 'middle', 'right']) await page.mouse.up({ button });
 }
 async function tap(key) { await page.keyboard.press(key, { delay: 100 }); }
@@ -479,31 +488,31 @@ try {
     const firstLaunch = await waitState(s => s.missilesLaunched === 1 && s.missileCharges === 1, 'Enter launches one missile');
     const firstHit = await waitState(s => s.missileHits >= 1, 'missile intersects a live target');
     assert(firstHit.enemies.find(e => e.id === id).health < locked.enemies.find(e => e.id === id).health);
-    await aimAt(id); await page.mouse.down({ button: 'left' });
+    await aimAt(id); await holdFire();
     let plasma;
     try { plasma = await trackUntil(id, s => s.ordinaryHits > firstHit.ordinaryHits, 'ordinary plasma follows the independent target'); }
-    finally { await page.mouse.up({ button: 'left' }); }
+    finally { await stopFire(); }
     if(plasma.spacecraft){
       assert(plasma.laserBeamsFired>=2&&plasma.laserBeamsFired===plasma.shotsFired*2,'Every volley fires two wing lasers.');
       assert.equal(plasma.playerBoltsActive,0,'Instant primary fire has no travelling player bolts.');
       assert.equal(plasma.lastLaserFiredAt,plasma.lastLaserResolvedAt,'Both rays resolve in the firing simulation tick.');
       assert(plasma.lastLaserLeftHit&&plasma.lastLaserRightHit,'Both wing rays hit the currently aimed target.');
       for(const side of ['Left','Right'])assert(distance(plasma[`lastLaser${side}Origin`],plasma[`lastLaser${side}Socket`])<.02,'Laser origin must use its named wing socket.');
-      await aimAt(id);await page.mouse.down({button:'left'});
+      await aimAt(id);await holdFire();
       try {
         const live=await waitState(s=>s.lasersActive,'visible laser pulse');
         assert(distance(live.laserVisualLeft,live.laserLeft)<.02&&distance(live.laserVisualRight,live.laserRight)<.02,'Both actual rendered pulses must start at their live wing attachments.');
         await capture('twin-wing-lasers');
-      }finally{await page.mouse.up({button:'left'});}
+      }finally{await stopFire();}
     }else{mouthCheck(plasma,'plasma');await captureMouth('ordinary-fire-mouth');}
     await trackUntil(id, s => s.lockState === 'Locked' && s.lockedTarget === id, 'reconfirm second deliberate launch');
     await page.mouse.down({ button: 'middle' }); await delay(100); await page.mouse.up({ button: 'middle' });
     const spent = await waitState(s => s.missilesLaunched === 2 && s.missileCharges === 0, 'middle button spends the second charge');
     await waitState(s => s.missileHits >= 2, 'second missile impact');
     if (!(await snapshot()).enemies.find(e => e.id === id).dead) {
-      await aimAt(id); await page.mouse.down({ button: 'left' });
+      await aimAt(id); await holdFire();
       try { await waitState(s => s.enemies.find(e => e.id === id).dead, 'finish damaged bogey with ordinary fire'); }
-      finally { await page.mouse.up({ button: 'left' }); }
+      finally { await stopFire(); }
     }
     const destroyed = await waitState(s => s.kills === 1 && s.debris.some(d => d.id === id), 'one component from the destroyed bogey');
     assert.equal(destroyed.debris.length, 1);

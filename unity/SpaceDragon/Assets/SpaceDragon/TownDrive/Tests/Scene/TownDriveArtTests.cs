@@ -75,11 +75,11 @@ namespace SpaceDragon.TownDrive.Editor.Tests
                 derivatives.Add(derived);
             }
             var allRenderers = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MeshRenderer>(true)).ToArray();
-            Assert.That(allRenderers.Count(renderer => derivatives.Contains(renderer.GetComponent<MeshFilter>()?.sharedMesh)), Is.EqualTo(surface.renderers));
-            var roof = allRenderers.Where(renderer => renderer.sharedMaterials.Any(material => material != null && material.name.StartsWith("TownDrive.Art.Roof"))).ToArray();
-            var walls = allRenderers.Where(renderer => renderer.sharedMaterials.Any(material => material != null && material.name.StartsWith("TownDrive.Art.Stucco"))).ToArray();
+            Assert.That(allRenderers.Count(renderer => derivatives.Contains(SourceMesh(renderer.GetComponent<MeshFilter>()))), Is.EqualTo(surface.renderers));
+            var roof = allRenderers.Where(renderer => SourceMaterials(renderer).Any(material => material != null && material.name.StartsWith("TownDrive.Art.Roof"))).ToArray();
+            var walls = allRenderers.Where(renderer => SourceMaterials(renderer).Any(material => material != null && material.name.StartsWith("TownDrive.Art.Stucco"))).ToArray();
             Assert.That(roof.Length, Is.GreaterThan(20)); Assert.That(walls.Length, Is.GreaterThan(20));
-            foreach (var material in roof.Concat(walls).SelectMany(renderer => renderer.sharedMaterials).Where(material => material.name.StartsWith("TownDrive.Art.")).Distinct())
+            foreach (var material in roof.Concat(walls).SelectMany(SourceMaterials).Where(material => material.name.StartsWith("TownDrive.Art.")).Distinct())
             {
                 Assert.That(TownDriveProject.SupportsTownDrivePipeline(material), Is.True, material.name);
                 foreach (string property in new[] { "_BaseMap", "_BumpMap", "_MetallicGlossMap", "_OcclusionMap" })

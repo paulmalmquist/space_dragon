@@ -108,7 +108,7 @@ namespace SpaceDragon.Dogfight
 
         public void Reset()
         {
-            Position = Vector3.zero; Rotation = Quaternion.identity; Speed = CruiseSpeed = Tuning.CruiseSpeed;
+            EnginePriority = false; Position = Vector3.zero; Rotation = Quaternion.identity; Speed = CruiseSpeed = Tuning.CruiseSpeed;
             Velocity = cruiseVelocity = Vector3.forward * Speed; RollOffset = Vector3.zero;
             YawRate = PitchRate = Bank = RollAngle = RollElapsed = BreakElapsed = RollCooldown = BreakCooldown = 0;
             rechargeDelay = evasionRechargeDelay = rollBank = bankVelocity = 0; rollDirection = breakDirection = 0;
@@ -171,8 +171,66 @@ namespace SpaceDragon.Dogfight
             EvasionEnergy += Mathf.Min(amount, Mathf.Max(0, Tuning.EvasionCapacity - EvasionEnergy));
         }
 
-        /// <summary>Restore the existing boost reservoir without changing speed or input.
-        /// A reward can immediately make exhausted boost available on the next live tick.</summary>
+        // The helm shares one inertial pose with collision, weapons and the camera.
+        // Only station keeping can decelerate below the normal cruise envelope.
+        internal void SetHelmPose(Vector3 position, Quaternion attitude, float speed)
+        {
+            Position = position;
+            Rotation = attitude.normalized;
+            Speed = speed;
+            Velocity = cruiseVelocity = Forward * Speed;
+            YawRate = PitchRate = Bank = bankVelocity = 0;
+        }
+
+        internal void ReleaseHelm()
+        {
+            Quaternion heading = Rotation;
+            ResolveContact(Position, Velocity);
+            Rotation = heading;
+        }
+
+        internal bool BrakeToHold(float dt, Vector3 previousPosition, Vector3 previousVelocity)
+        {
+            const float deceleration = 64;
+            float speed = previousVelocity.magnitude;
+            float slowed = Mathf.MoveTowards(speed, 0, dt * deceleration);
+            Vector3 nextVelocity = slowed > 0 ? previousVelocity * (slowed / speed) : Vector3.zero;
+            // Integrate only the moving part of the last step. The ship brakes
+            // on its existing line of travel even when its nose is turning.
+            float movingTime = Mathf.Min(dt, speed / deceleration);
+            Position = previousPosition + (previousVelocity + nextVelocity) * (.5f * movingTime);
+            Velocity = cruiseVelocity = nextVelocity;
+            Speed = slowed;
+            YawRate = PitchRate = Bank = bankVelocity = 0;
+            return slowed == 0;
+        }
+
+        internal void KeepOrbitalClearance(Vector3 center, float radius)
+        {
+            float clearance = radius + .01f;
+            Vector3 offset = Position - center;
+            if (offset.sqrMagnitude >= clearance * clearance) return;
+            Vector3 outward = offset.sqrMagnitude > Epsilon ? offset.normalized : -Forward;
+            Position = center + outward * clearance;
+            // Never redirect the tangent along the nose. Preserve outward
+            // motion, attitude, steering response and any paid maneuver.
+            float inward = Vector3.Dot(cruiseVelocity, outward);
+            if (inward < 0)
+            {
+                cruiseVelocity -= outward * inward;
+                Speed = cruiseVelocity.magnitude;
+            }
+            Velocity -= outward * Mathf.Min(0, Vector3.Dot(Velocity, outward));
+        }
+
+        public void FoldForward()
+        {
+            Position += Forward * 2400;
+        }
+
+        public bool EnginePriority { get; set; }
+
+        /// <summary>Restore boost without changing speed or input.</summary>
         public void RefillBoost()
         {
             BoostEnergy = Tuning.BoostCapacity;
@@ -283,7 +341,7 @@ namespace SpaceDragon.Dogfight
             float desiredSpeed = BreakActive ? Mathf.Max(Tuning.MinSpeed, CruiseSpeed * brakeFactor) : boosting ? boostSpeed : CruiseSpeed;
             // A latch changes actual travel speed, not stored throttle or system health.
             // The encounter separately supplies its existing boost-allowed gate.
-            desiredSpeed *= speedMultiplier;
+            desiredSpeed *= speedMultiplier * (EnginePriority ? 1.25f : 1);
             Speed += Mathf.Clamp(desiredSpeed - Speed, -(BreakActive ? Tuning.BreakDeceleration : Tuning.Acceleration) * dt, Tuning.Acceleration * dt);
             float yawTarget = HeldBreakActive ? steer * Tuning.TurnRate * Tuning.HeldBreakTurnMultiplier :
                 BreakActive ? breakDirection * Tuning.TurnRate * Tuning.BreakTurnMultiplier : steer * Tuning.TurnRate * (boosting ? .75f : 1);

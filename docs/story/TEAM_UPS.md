@@ -33,7 +33,7 @@
 | --- | --- | --- | --- | --- |
 | **Luke** | **Stealth** (CONFIRMED) | Luke goes where nobody else fits and nobody sees him: through vents and shadows, past patrols and sleeping machines. A robot sees him only in range, inside its cone, at or below its eye line and with no cover between them. That's the Arena's rule, drawn on the floor. Getting seen is never a failure: the robot loses interest, or a parent steps in. | The skylight on his school roof ([chapter 4](storybook/CH04_ROOFTOP_STARS.md)) | **M2:** through the vault vent and past rows of sleeping Tidy-bots ([chapter 12](storybook/CH12_THE_LANTERN.md)) |
 | **Dad and Luke** | **Flying** (CONFIRMED) | Rocket and swinger together: Dad flies fast in straight lines, Luke swings and darts. They do formation runs, chases, races and tows, with Dad pulling Luke on his line and Luke flinging off at the end. Later comes the [Tunnel Run](../decisions/2026-11-17-tunnel-run-and-dads-flight.md) with Luke aboard, and Luke learning to fly the dragon. | Countdown, the father-and-son mission at a site where nobody's allowed to fly ([chapter 7](storybook/CH07_COUNTDOWN.md)) | Luke's first flying lesson on the lane ([chapter 11](storybook/CH11_BELLS_IN_THE_GOLD.md)); **M5:** the clock tower |
-| **Mom and Luke** | **She shields him** (CONFIRMED) | Luke does the daring part (sneaking, grabbing, climbing) while Maria's shield covers him, as a dome over him or a lid over the danger. It's the protecting-and-letting-go story in play. | The skylight lid ([chapter 4](storybook/CH04_ROOFTOP_STARS.md)) | **M2:** she holds back the vault's arms while he's inside. **M4:** she shields the cart he escorts. |
+| **Mom and Luke** | **She shields him** (CONFIRMED; December 28, SD-188: "you play as luke primary and maria parry blocks and plays defense, provides powerups and health boosts") | You play Luke, who does the daring part (sneaking, grabbing, climbing), while Maria parries, plays defense and hands out power-ups and health boosts ([missions](../decisions/2026-12-29-luke-and-maria-missions.md)). Her shield covers him as a dome over him or a lid over the danger. It's the protecting-and-letting-go story in play. | The skylight lid ([chapter 4](storybook/CH04_ROOFTOP_STARS.md)) | **M2:** she holds back the vault's arms while he's inside. **M4:** she shields the cart he escorts. |
 | **Dad and Luna** | **Creative problem solving** (CONFIRMED) | Open puzzles with more than one answer. Luna invents ("what if we goo it?"), and Dad builds what she imagines with his repulsors and Knit Repair. Slippery or sticky goo, beams that hold and push: the fun is in finding a way nobody planned. Any answer that works, works. | The warehouse store ([chapter 5](storybook/CH05_HEAVY_HAUL.md)) | **M5:** the jammed bell. Luna's idea, Dad's beams. |
 | **Dad and Lyla** | **Replay and Rebuild** (PROPOSED, answering "need idea") | Lyla remembers how something was: her Holo Replay plays it back, and her see-through visor finds what's broken inside and *why*. Dad rebuilds it from her picture with Repulsor Grip and Knit Repair. These are investigation-and-repair missions: a bridge, a street, a lighthouse, the inside of one of Morrow's machines. It's the theme in a pair: a machine's copy against a child's memory of how it really was. **A second option:** recon flights with Lyla on Dad's shoulders, steering him by the helmet. | Lyla steering Dad to the drip in the cart roof ([chapter 6](storybook/CH06_PARKING_LOT_CHASE.md)) | **M1:** putting the street back. Lyla replays how it stood before the Keep, and Dad rebuilds it beam by beam ([chapter 11](storybook/CH11_BELLS_IN_THE_GOLD.md)). |
 | **Luna and Lyla** | **The twins' link** (CONFIRMED) | Telepathy and swapping places. See below. | The girls' silent conversations, and their own preschool | **M3:** the link wakes up at the gates |
@@ -75,15 +75,17 @@
 
 - **Who hands them out.** On a mission, Maria offers them: automatically as a sidekick when someone's low, or with a tap on a family member when she's the leader.
 - **When Mom stays home,** she packs the bag before they go: "Mama packed you snacks." So the party always has a few, whoever's leading.
-- **Refills** at home, and aboard the dragon. From the Market Moon on, the galley fills it (below).
+- **Refills** at home, and aboard the dragon, from the dragon's food: Maria stocks the bag before the party leaves (SD-178, Paul, December 28: "they are the way you recharge between missions and stock up before you leave"). Out on a mission, the bag only grows by gathering and crafting.
 - **From the Market Moon on,** her charms power them up. For example, *Undara* turns a brave sticker into a floating water bubble.
 - **Guardrails:**
   - No fail state: the items make things easier and faster, never possible-or-not.
   - Story progress never depends on them.
-  - The snacks are plain, generic and healthy, with no brands.
+  - The food is plain and generic, with no brands. The kids' standing order from the dragon is chicken fingers and French fries, then ice cream (SD-177); that's the joke, and nothing comments on it.
   - Nothing tracks or teaches eating.
 
 ## The galley: where the bag gets filled (SD-144)
+
+**Updated December 28 (SD-178, CONFIRMED):** the dragon's food fills the bag and recharges everyone between missions; anything needed while out is gathered and crafted out there. So the crafting below moves from the galley to the field: the same picture recipes and kitchen jobs, done on the spot with what the party just found (PROPOSED: Maria's pouch opens into a small pocket workbench). Crafting works aboard too, from what they bring back (SD-180, Paul, December 28: "Yes aboard too"). The dragon's crafting station is also where the family builds up their suits over the game (SD-184).
 
 **CONFIRMED:** aboard the ship, Mom and the kids combine the elements and minerals they find on the planets to make sustenance and power-ups. These can be gentle, low-drama missions that get the family acquainted with each world. [Decision](../decisions/2026-12-20-the-galley-and-gathering-walks.md).
 
@@ -95,6 +97,7 @@
   - **sustenance**, the health packs for Mama's bag;
   - or a **power-up**, a buff flavored by that world's element.
 - **It's a job aboard** (SD-133), so whoever isn't on the next mission can be in the galley.
+- **The dragon's food and the field (SD-177 and SD-178, December 28).** Aboard, the dragon makes any food out of nothing, and the kids always ask for chicken fingers and French fries. His food is how everyone recharges between missions and how Maria stocks the bag before they leave. Paul: "Anything while out requires gathering and crafting." So once a party is out, what they gather on that world is crafted there, on the spot, and that's the only way to get more ([how it fits](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#food-out-of-thin-air-sd-177)).
 - **Learning, softly.** Counting scoops and sorting by color can be an optional learning stop. Help is always there, and nothing is graded.
 
 | World | Found on gathering walks | Galley recipes (placeholders) |

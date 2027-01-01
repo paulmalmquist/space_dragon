@@ -38,6 +38,12 @@ namespace SpaceDragon.FrontDoor
             // The benchmark owns its scene load. Do not open a family campaign.
             if (FirstContactNativeBenchmark.Requested) return;
             if (SlotPhoto.StartRequested()) return;
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-oscarCockpit") >= 0 ||
+                Array.IndexOf(Environment.GetCommandLineArgs(), "-oscarCombat") >= 0)
+            {
+                SceneManager.LoadSceneAsync(DoorMenu.Scene(FrontDoorRoute.Dogfight), LoadSceneMode.Single);
+                return;
+            }
             // The two scene pilots must run without menu input, title music or
             // a campaign slot. The Hum records the real title and day change.
             if (OfflineFilm.Requested("town-drive") || OfflineFilm.Requested("dogfight"))
@@ -136,9 +142,17 @@ namespace SpaceDragon.FrontDoor
             Show(DoorPanel.Playing);
         }
 
-        void Enter(FrontDoorRoute next)
+        void Enter(FrontDoorRoute next, bool oscarTrial = false)
         {
             route = next;
+            if (next == FrontDoorRoute.Dogfight)
+            {
+                var host = AppDomain.CurrentDomain;
+                host.SetData("SpaceDragon.Oscar.Trial",oscarTrial);
+                host.SetData("SpaceDragon.Oscar.Slot",oscarTrial ? null : campaign.SlotId);
+                host.SetData("SpaceDragon.Oscar.Signal",campaign.State != null &&
+                    (campaign.State.Completed("earth.1") || campaign.Title.Next == FrontDoorRoute.Home));
+            }
             StoryBridge.Configure(SceneSlot, sound, lessMotion, next == FrontDoorRoute.Opening, rehearsal != 0);
             song.Stop();
             yard.SetActive(false);
@@ -330,6 +344,15 @@ namespace SpaceDragon.FrontDoor
                 // the failure before its 22-minute process deadline.
                 if (rehearsal != 0 && Time.realtimeSinceStartup > (rehearsal == 1 ? 1260 : 180)) { Fail("timeout"); return; }
                 if (loading) return;
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR
+                if (!inGame && panel == DoorPanel.Title && Keyboard.current?.f8Key.wasPressedThisFrame == true
+                    && Array.IndexOf(Environment.GetCommandLineArgs(), "-noAI") < 0
+                    && Application.CanStreamedLevelBeLoaded(DoorMenu.Scene(FrontDoorRoute.Dogfight)))
+                {
+                    Enter(FrontDoorRoute.Dogfight,true);
+                    return;
+                }
+#endif
                 // A replacement by another session, or a failed initial read,
                 // permanently protects this handle. Reopen from the title.
                 // Transient write failures still retry in the running scene.

@@ -1,7 +1,10 @@
 # Decision: Morrow binds the living, and every machine was someone
 
 **Date:** December 20, 2026 (America/New_York)  
-**Tracking:** SD-147, with SD-146 (the dragon turns back) still OPEN  
+**Tracking:** SD-147, with SD-146 (the dragon turns back) still OPEN
+
+**Superseded in part, December 28 ([SD-173](2026-12-28-finale-against-morrow.md)):** the final boss is Morrow himself, so the Hollow is retired and he becomes the Lodestar at the end of the secret act.
+  
 **Decided by:** the owner, in the Space Dragon chat  
 **Scope:** story documentation and PROPOSED design notes. Nothing playable, no Unity project, no asset and no build changes with this record.
 
@@ -44,6 +47,8 @@ Then, 10:48 a.m. (SD-147):
 Each world binds its own creatures. Those are written with their chapters.
 
 ## The dragon (SD-146, OPEN)
+
+**Settled December 28 ([SD-175](2026-12-28-the-dragon-family-size-and-freedom.md)):** Paul confirmed version 1, Morrow's brother. Version 2 is retired. He now stays gold until right after the blink in the secret act.
 
 The owner asked whether the dragon could turn back to organic. Two versions are proposed, and the owner picks:
 

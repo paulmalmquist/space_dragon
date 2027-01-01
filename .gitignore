@@ -45,3 +45,12 @@ unity/SpaceDragon/Assets/SpaceDragon/Generated/StreetProps.meta
 
 # OpenStreetMap layout: private area configs, deny lists and raw downloads stay on the machine.
 tools/osm_town/private/
+
+# Family photos for making the characters stay on the Lenovo (docs/plans/CHARACTER_PHOTO_SHOT_LIST.md)
+private-capture/
+# SD-198 real-looking asset slice: fetched CC0 files and the generated scene are rebuilt on the Lenovo
+# (python tools/real-slice/fetch.py, then Space Dragon > Real Slice > Generate test scene).
+unity/SpaceDragon/Assets/SpaceDragon/RealSlice/Imported/
+unity/SpaceDragon/Assets/SpaceDragon/RealSlice/Imported.meta
+unity/SpaceDragon/Assets/SpaceDragon/RealSlice/Generated/
+unity/SpaceDragon/Assets/SpaceDragon/RealSlice/Generated.meta

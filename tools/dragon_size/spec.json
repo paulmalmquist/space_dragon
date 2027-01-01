@@ -1,0 +1,129 @@
+{
+  "_about": "PROPOSED dragon size for SD-174 (docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md). Metres. Cabin frame: x across (0 = centre line), y up (0 = cabin floor), z back from the brow window (0 = window). Checked by tools/dragon_size/check.py.",
+  "machine": {
+    "length": 28.0,
+    "wingspan": 32.0,
+    "chest_height": 6.0,
+    "chest_width": 5.0,
+    "shoulder_height": 7.0,
+    "hatch_drop_to_ground": 3.0
+  },
+  "cabin": {
+    "length": 8.0,
+    "width": 3.6,
+    "centre_headroom": 2.7,
+    "side_headroom": 2.4,
+    "aisle_width": 0.9,
+    "floor_thickness": 0.2,
+    "roof_thickness": 0.3,
+    "hatch": {
+      "x": 0.0,
+      "z": 0.75,
+      "size": 1.0
+    },
+    "seats": [
+      {
+        "name": "Pilot (Paul)",
+        "x": 0.0,
+        "z_front": 1.5
+      },
+      {
+        "name": "Row 1 left",
+        "x": -1.05,
+        "z_front": 3.6
+      },
+      {
+        "name": "Row 1 right",
+        "x": 1.05,
+        "z_front": 3.6
+      },
+      {
+        "name": "Row 2 left",
+        "x": -1.05,
+        "z_front": 5.7
+      },
+      {
+        "name": "Row 2 right",
+        "x": 1.05,
+        "z_front": 5.7
+      }
+    ],
+    "seat_width": 0.6,
+    "seat_depth": 0.6,
+    "seated_eye_height": 1.2,
+    "face_ahead_of_seat_front": 0.25,
+    "core": {
+      "x": 1.1,
+      "z": 1.8,
+      "radius": 0.3,
+      "stand": [
+        1.1,
+        2.5
+      ],
+      "_note": "beside the pilot seat, so the Core talks to the front of the cabin"
+    },
+    "planning_panel": {
+      "x": 1.7,
+      "z": 2.6,
+      "width": 0.2,
+      "depth": 0.6,
+      "stand": [
+        1.1,
+        2.6
+      ],
+      "_note": "on the wall beside the Core"
+    },
+    "galley_counter": {
+      "z_front": 7.4
+    },
+    "sleeping_dragon_envelope": {
+      "length": 9.0,
+      "width": 3.2,
+      "height": 2.6
+    }
+  },
+  "people": {
+    "standing_height_in_suit_and_helmet": 1.95,
+    "walking_clearance_radius": 0.25
+  },
+  "scene_room": {
+    "high_camera_above_standing_head": 0.7,
+    "clear_ahead_of_each_seat": 1.5,
+    "two_shot_camera_distance": 1.2,
+    "wide_shot": {
+      "x": 0.0,
+      "y": 1.4,
+      "z": 0.3,
+      "look": "back",
+      "horizontal_fov_degrees": 54.0,
+      "aspect": [
+        16,
+        9
+      ]
+    }
+  },
+  "living": {
+    "length": 18.0,
+    "wingspan": 22.0,
+    "shoulder_height": 3.5,
+    "body": {
+      "length": 7.0,
+      "diameter": 2.4
+    },
+    "neck": {
+      "length": 5.0,
+      "diameter": 1.0
+    },
+    "tail": {
+      "length": 6.0,
+      "diameter": 0.8
+    },
+    "curl_packing": 0.6,
+    "saddle": {
+      "riders": 2,
+      "rider_spacing": 0.9,
+      "seat_length": 0.6
+    }
+  },
+  "tolerance": 0.05
+}

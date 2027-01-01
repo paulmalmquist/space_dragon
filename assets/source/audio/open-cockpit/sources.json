@@ -1,0 +1,89 @@
+{
+ "note": "Originals for the Dogfight cockpit warning chimes and the four enemy arrivals (SD-187), fetched by the sound workshop into assets/source/audio/open-cockpit/raw. All CC0, read from each page's license field in the December 29 search. The sixteen two-minute space-flight drones (bretbernhoft) were downloaded once on December 29 and removed: low rumbles nobody needed, too large to keep.",
+ "sources": [
+  {
+   "id": "oga-interface-sounds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/interface-sounds",
+   "url": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
+   "license": "CC0",
+   "author": "Kenney",
+   "members": "*",
+   "members_used": [
+    "confirmation_004.ogg",
+    "error_003.ogg",
+    "glass_002.ogg",
+    "glass_003.ogg",
+    "pluck_001.ogg",
+    "question_002.ogg",
+    "question_004.ogg"
+   ]
+  },
+  {
+   "id": "oga-sci-fi-sounds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/sci-fi-sounds",
+   "url": "https://opengameart.org/sites/default/files/sci-fi_sounds.zip",
+   "license": "CC0",
+   "author": "Kenney",
+   "members": "*",
+   "members_used": [
+    "engineCircular_000.ogg",
+    "forceField_002.ogg",
+    "impactMetal_002.ogg",
+    "lowFrequency_explosion_000.ogg",
+    "spaceEngineLarge_000.ogg",
+    "spaceEngineSmall_000.ogg"
+   ]
+  },
+  {
+   "id": "oga-50-cc0-sci-fi-sfx",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/50-cc0-sci-fi-sfx",
+   "url": "https://opengameart.org/sites/default/files/sci-fi-sfx.zip",
+   "license": "CC0",
+   "author": "rubberduck",
+   "members": "*",
+   "members_used": [
+    "beep_03.ogg"
+   ]
+  },
+  {
+   "id": "oga-60-cc0-sci-fi-sfx",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/60-cc0-sci-fi-sfx",
+   "url": "https://opengameart.org/sites/default/files/60-sci-fi-sfx_0.zip",
+   "license": "CC0",
+   "author": "rubberduck",
+   "members": "*",
+   "members_used": [
+    "sfx_07c.ogg",
+    "sfx_15b.ogg"
+   ]
+  },
+  {
+   "id": "oga-alarm-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/alarm-1",
+   "url": "https://opengameart.org/sites/default/files/alarm_2.ogg",
+   "license": "CC0",
+   "author": "EZduzziteh"
+  },
+  {
+   "id": "oga-alarm-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/alarm-2",
+   "url": "https://opengameart.org/sites/default/files/alarm_0.wav",
+   "license": "CC0",
+   "author": "Frenchyboy"
+  },
+  {
+   "id": "oga-warp-engine-engage-sound",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/warp-engine-engage-sound",
+   "url": "https://opengameart.org/sites/default/files/warp%20engine%20engage_0-16bit.wav",
+   "license": "CC0",
+   "author": "bart"
+  }
+ ]
+}

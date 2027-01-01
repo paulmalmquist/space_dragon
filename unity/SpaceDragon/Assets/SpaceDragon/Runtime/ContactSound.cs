@@ -56,8 +56,12 @@ namespace SpaceDragon.FirstContact
                     voice.dopplerLevel = 0;
                     voice.loop = id == Sound.Room || id == Sound.Yard;
                     voice.volume = voice.loop ? 0 : Master;
-                    var data = Render(id);
-                    voice.clip = AudioClip.Create("Contact." + id, data.Length, 1, SampleRate, false);
+                    // A recording from Resources/ContactSound when there is one (SD-187); the code-made sound otherwise.
+                    var recorded = Recorded(id);
+                    // The recorded grass step is 6 dB above tile. Keep the fallback at its original level.
+                    if (recorded != null && id == Sound.Grass) voice.volume = Master * .5f;
+                    var data = recorded ?? Render(id);
+                    voice.clip = AudioClip.Create("Contact." + id, data.Length, 1, recorded != null ? RecordedRate : SampleRate, false);
                     if (!voice.clip.SetData(data, 0)) throw new InvalidOperationException("PCM upload failed for " + id);
                 }
                 voices[(int)Sound.Room].Play();
@@ -145,6 +149,49 @@ namespace SpaceDragon.FirstContact
             disposed = true;
             Enabled = false;
             Release();
+        }
+
+        // ---------- Recordings (SD-187) ----------
+        // Small mono PCM files in Resources/ContactSound, in the Dogfight combat set's "SDC1" layout: a 12-byte
+        // header (magic, rate, channels, reserved), then 16-bit PCM at 48 kHz. Sounds with no file keep the score
+        // below; -contactOldSound keeps them all, to compare. The signal, pod opening, scan and first note stay
+        // the score's own music.
+        const int RecordedMagic = 0x31434453, RecordedHeader = 12, RecordedRate = 48000;
+        static readonly string[] RecordedNames = { "room-loop", "yard-loop", null, "impact", "near", null, null, "floor", "grass", "block", null };
+
+        static bool OldSound
+        {
+            get
+            {
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR
+                try { return Array.IndexOf(Environment.GetCommandLineArgs(), "-contactOldSound") >= 0; }
+                catch (Exception) { return false; }
+#else
+                return false; // the web player has no command line
+#endif
+            }
+        }
+
+        static float[] Recorded(Sound id)
+        {
+            string name = RecordedNames[(int)id];
+            if (name == null || OldSound) return null;
+            var asset = Resources.Load<TextAsset>("ContactSound/" + name);
+            if (asset == null) return null;
+            try
+            {
+                byte[] data = asset.bytes;
+                if (data.Length <= RecordedHeader || BitConverter.ToInt32(data, 0) != RecordedMagic || BitConverter.ToInt32(data, 4) != RecordedRate
+                    || BitConverter.ToInt16(data, 8) != 1 || (data.Length - RecordedHeader) % 2 != 0)
+                {
+                    Debug.LogWarning("Contact sound " + name + ": unexpected layout");
+                    return null;
+                }
+                var pcm = new float[(data.Length - RecordedHeader) / 2];
+                for (int i = 0; i < pcm.Length; i++) pcm[i] = BitConverter.ToInt16(data, RecordedHeader + 2 * i) / 32768f;
+                return pcm;
+            }
+            finally { Resources.UnloadAsset(asset); }
         }
 
         // Same provisional score as src/game/first-contact-score.ts.

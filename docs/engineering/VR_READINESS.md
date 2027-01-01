@@ -1,5 +1,7 @@
 # VR readiness standard — SD-096
 
+**December 29 · SD-197.** [Oscar](../plans/OSCAR_ACTIONS.md) uses the existing seat transform, pilot-authoritative interruption, optional reduced effects and status instruments. Desktop text is screen-space. Before headset use, move the subtitles to a seat-relative surface, decouple head orientation from rolls and loops, bind physical talk and clutch controls and test comfort on hardware. No headset claim.
+
 October 31, 2026 · **Authority:** CONFIRMED owner request to design for VR compatibility now without building VR. The three play modes are BOOKMARKED; cockpit-first sequencing and the platform path are PROPOSED; the rules R1–R12 are engineering choices made under that request. **Work state:** planned. This standard is recorded; there is no XR code, package, setting or headset build. [Decision](../decisions/2026-10-31-vr-ready-architecture.md) · [owner wording](../../ideas/INBOX.md).
 
 **Scope:** new or ported gameplay, camera, input, UI, shader and cinematic work in the shared Unity project under [SD-072](../decisions/2026-10-31-unity-channel-alignment.md). The Babylon and Three.js browser labs remain behavior references.
@@ -55,6 +57,8 @@ All modes share one campaign, one save, one learner profile and the same rules. 
 | Boost and acceleration lens (SD-045) | Bounded camera perspective change plus sound | No field-of-view change; sound, particles and cockpit instrument response |
 | Chase-camera lag and smoothing | Third-person follow | Not used in the cockpit; any third-person VR view uses a stable, rigidly attached comfort camera |
 | Dogfight aim zoom | The lens narrows while the chase camera eases back along the sightline. Reduced Motion eases the extra movement out and keeps the lens zoom. | Keep headset field of view fixed. Use a cockpit aiming aid without moving the tracked head. |
+| Dogfight racer tether | The boarding camera shares its view with the landing deck as the tether tightens. Reduced Motion uses the normal follow aim. The latch marker remains visible. | Keep tracked head pose independent. Put the latch cue on the suit display. |
+| Dogfight hatch transfer | Near the boarding bay, the camera eases its aim toward the open hatch. Reduced Motion keeps the existing aim. A cyan cue points home on approach. | Keep tracked head pose independent. Put the hatch cue on the suit display. |
 | Hits and camera shake | View shake | Cockpit or HUD flash and controller haptics; the head never shakes |
 | Crash tumble and destruction view (asteroids crash) | Tumbling chase view | Fade to black or a fixed external viewpoint; never tumble the head |
 | Two-level home and Space Blocks (SD-106) | Tabletop cutaway, floor swap, fixed paired action cameras and an installation projection | Use a stable tabletop origin and convert plan feet to metres. Let the player request a floor swap. Keep the ramp and scan movement on the characters. |

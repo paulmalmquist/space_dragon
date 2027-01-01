@@ -1,0 +1,100 @@
+{
+ "summary": {
+  "frames": "3600",
+  "matched": "5",
+  "heard": "5",
+  "replies": "7",
+  "arrived": "True",
+  "manual": "1836",
+  "managedInitial": "33140736",
+  "managedFinal": "34349056",
+  "allocatedInitial": "266273346",
+  "allocatedFinal": "268006772"
+ },
+ "kind": "wall",
+ "pilotRequests": [
+  {
+   "command": 0,
+   "at": 0.982,
+   "exact": true,
+   "recognitionMs": 188.1,
+   "firstReplyClipMs": 217.71,
+   "speechEndToAudiblePcmMs": 458.91,
+   "acceptanceMs": 192.8,
+   "decodeToAcceptanceMs": 4.7,
+   "action": "Talk"
+  },
+  {
+   "command": 1,
+   "at": 5.799,
+   "exact": true,
+   "recognitionMs": 65.24,
+   "firstReplyClipMs": 80.45,
+   "speechEndToAudiblePcmMs": 321.08,
+   "acceptanceMs": 69.1,
+   "decodeToAcceptanceMs": 3.86,
+   "action": "BarrelRoll"
+  },
+  {
+   "command": 2,
+   "at": 9.466,
+   "exact": true,
+   "recognitionMs": 95.94,
+   "firstReplyClipMs": 116.01,
+   "speechEndToAudiblePcmMs": 335.04,
+   "acceptanceMs": 103.83,
+   "decodeToAcceptanceMs": 7.89,
+   "action": "Travel"
+  },
+  {
+   "command": 3,
+   "at": 25.752,
+   "exact": true,
+   "recognitionMs": 44.6,
+   "firstReplyClipMs": 63.39,
+   "speechEndToAudiblePcmMs": 286.3,
+   "acceptanceMs": 48.66,
+   "decodeToAcceptanceMs": 4.06,
+   "action": "Home"
+  },
+  {
+   "command": 4,
+   "at": 28.436,
+   "exact": true,
+   "recognitionMs": 46.09,
+   "firstReplyClipMs": 64.25,
+   "speechEndToAudiblePcmMs": 280.93,
+   "acceptanceMs": 50.39,
+   "decodeToAcceptanceMs": 4.3,
+   "action": "Cancel"
+  }
+ ],
+ "start": "earth",
+ "finish": "market-moon",
+ "maxRoll": 6.28290272,
+ "keyFrames": 76,
+ "manualDegrees": 81.929,
+ "accepted": 5,
+ "completed": 4,
+ "states": [
+  "Aligning",
+  "Arrival",
+  "Charging",
+  "Flying",
+  "Idle",
+  "Listening",
+  "Speaking",
+  "Thinking",
+  "Transit"
+ ],
+ "offCockpit": 0,
+ "paused": 0,
+ "unfocused": 0,
+ "managedDiffMB": 1.152,
+ "unityAllocatedDiffMB": 1.653,
+ "fps": 59.991,
+ "p50": 16.6723,
+ "p95": 17.3554,
+ "peak": 26.5597,
+ "over33": 0
+}

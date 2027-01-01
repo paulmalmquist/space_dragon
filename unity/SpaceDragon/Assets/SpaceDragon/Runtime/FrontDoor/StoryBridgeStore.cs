@@ -9,7 +9,7 @@ namespace SpaceDragon.FrontDoor
 {
     // Share the existing serializers, validation and retry paths, never the
     // standalone players' keys. A new family gets a different directory.
-    internal sealed class StoryBridgeStore : IContactPreferenceStore, ITownDrivePreferences
+    internal sealed class StoryBridgeStore : IWorkerContactStore, ITownDrivePreferences
     {
         private const string ReturnKey = "garden-return.v1";
         private const string ReturnValue = "returned-to-road";

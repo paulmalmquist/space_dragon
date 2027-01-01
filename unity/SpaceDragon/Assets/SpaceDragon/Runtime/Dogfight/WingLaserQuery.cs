@@ -22,12 +22,15 @@ namespace SpaceDragon.Dogfight
         { TargetIndex = targetIndex; Endpoint = endpoint; Blocked = blocked; }
     }
 
-    /// <summary>Instant geometric query, independent of visual pulse lifetime or frame time.
-    /// Caller supplies the nearest environment distance, resolves BOTH wings, then applies damage.</summary>
+    /// <summary>Instant geometric query, independent of visual bolt lifetime or frame time.
+    /// Caller supplies the nearest environment distance and resolves BOTH wings when the shot is fired;
+    /// damage lands when the visible bolt arrives (LaserBolt.TravelSeconds).</summary>
     public static class WingLaserQuery
     {
         public const float Range = 650;
-        public const float DamagePerWing = 4; // Existing 8-damage cadence retained across a twin volley.
+        // SD-185: one press is one twin shot (no held repeat), so each shot carries 12. Casual tapping
+        // at four a second matches the old held stream; hard tapping tops out near 85 a second.
+        public const float DamagePerWing = 6;
         public static WingLaserHit Resolve(Vector3 origin, Vector3 direction,
             IReadOnlyList<WingLaserTarget> targets, float environmentDistance = Range)
         {

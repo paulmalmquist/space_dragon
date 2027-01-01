@@ -39,6 +39,15 @@ jobs:
       - name: Download the chosen recordings
         if: hashFiles('tools/sound-workshop/sources.json') != ''
         run: python3 tools/sound-workshop/fetch.py tools/sound-workshop/sources.json assets/source/audio/open-flight/raw
+      - name: Download each set's recordings
+        if: hashFiles('tools/sound-workshop/sources-*.json') != ''
+        run: |
+          sudo apt-get update -q > /dev/null && sudo apt-get install -y -q ffmpeg > /dev/null
+          # tools/sound-workshop/sources-<set>.json downloads to assets/source/audio/open-<set>/raw.
+          for list in tools/sound-workshop/sources-*.json; do
+            set=$(basename "$list" .json); set=${set#sources-}
+            python3 tools/sound-workshop/fetch.py "$list" "assets/source/audio/open-$set/raw" --listen-copies
+          done
       - name: Make the game cues
         if: hashFiles('tools/sound-workshop/PREPARE') != ''
         run: |
@@ -55,7 +64,15 @@ jobs:
           git lfs install --local
           git config user.name "sound-workshop"
           git config user.email "sound-workshop@users.noreply.github.com"
+          # The flight set's downloads repeat on every run; keep them only when its list changed in this push,
+          # so a run for another set doesn't rewrite the flight pages (and collide with the branch on rebase).
+          # (A shallow checkout has no parent to compare with, so refetched flight pages are kept only when FLIGHT_REFETCH exists.)
+          if [ ! -f tools/sound-workshop/FLIGHT_REFETCH ]; then git checkout -- assets/source/audio/open-flight/raw 2>/dev/null || true; fi
           git add assets/source/audio/open-flight
+          for set in assets/source/audio/open-*/; do git add "$set"; done
+          # Never commit new raw WAV, FLAC or AIFF originals (Git LFS storage). Their plain Ogg listening copies
+          # in raw/listen/ are enough to rebuild every cue, and fetch-receipt.json keeps each original's SHA-256.
+          git diff --cached --name-only --diff-filter=A | grep -iE '/raw/[^/]+\.(wav|flac|aif|aiff)$' | while read -r f; do git rm -q --cached "$f"; done
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Sound workshop: recordings and receipt from run ${{ github.run_id }}"
           git pull --rebase origin "${GITHUB_REF#refs/heads/}"

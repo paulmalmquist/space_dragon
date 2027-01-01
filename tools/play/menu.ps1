@@ -17,6 +17,7 @@ $games = @(
   @{ name = 'Liftoff / Orbit'; exe = 'LaunchWindows/SpaceDragonLaunch.exe' }
   @{ name = 'Afternoon pickups with Mom'; exe = 'TownDriveWindows/TownDrive.exe'; receipt = 'town-drive-build-receipt.json'; launch = '-townPrologue' }
   @{ name = "Luke's Arena with Mom"; exe = 'Arena/Windows/LukeArena.exe'; launch = '-arenaMaria' }
+  @{ name = 'Oscar Cockpit / voice'; exe = 'FrontDoorWindows/SpaceDragonStory.exe'; launch = '-oscarCockpit' }
 )
 
 # Prefer this checkout's player, then the copies saved by next.mjs --fresh.
@@ -49,6 +50,7 @@ function Find-Player($game, $head) {
   $receiptName = if ($game.receipt) { $game.receipt } else { 'build-receipt.json' }
   foreach ($folder in $folders) {
     $exe = Join-Path $folder $game.exe
+    if ($game.launch -eq '-oscarCockpit' -and !(Test-Path -LiteralPath (Join-Path (Split-Path -Parent $exe) 'OscarSpeech.exe') -PathType Leaf)) { continue }
     # Keep the last playable copy available during side-by-side quality trials.
     if (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $exe) '.quality-trial') -PathType Leaf) { continue }
     $receipt = Join-Path (Split-Path -Parent $exe) $receiptName
@@ -68,14 +70,13 @@ function Show-Menu {
   $head = Get-CheckoutHead
   $checkout = if ($head) { $head.Substring(0, 8) } else { 'unknown' }
   Write-Host "  SPACE DRAGON  |  Unity Windows  |  checkout $checkout"
-  Write-Host "  1 is the combined Story, 2-$($games.Count) standalone players. ARCHIVE is a saved copy."
+  Write-Host "  1 combined Story | 2-10 standalone players | 11 Oscar | ARCHIVE = saved copy"
   for ($i = 0; $i -lt $games.Count; $i++) {
     $player = Find-Player $games[$i] $head
     $games[$i].shown = $player
     $label = if ($player) { $player.label } else { 'not built yet' }
     Write-Host (' {0,2}  {1,-28} {2}' -f ($i + 1), $games[$i].name, $label)
   }
-  Write-Host ''
   Write-Host '  Story     Arrows choose. Enter starts. WASD moves. Space acts.'
   Write-Host '  Home      Enter chooses the walk. W moves. Space opens the door or boards.'
   Write-Host '            W drives, A/D steer, S brakes. After boarding and at the stop sign,'
@@ -85,7 +86,7 @@ function Show-Menu {
   Write-Host '  Dogfight  Move the mouse to fly and aim. Hold left click to shoot.'
   Write-Host '            F1 helps with words. Locked on: Space for breath, or B to board,'
   Write-Host '            hold Space to work and B to come back.'
-  Write-Host '  Alt+F4 closes the game and returns here.'
+  Write-Host '  Oscar     Hold Ctrl to talk.  / to type.  Alt+F4 returns here.'
 }
 if (!$List -and !$All) {
   $story = Find-Player $games[0] (Get-CheckoutHead)

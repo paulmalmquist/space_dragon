@@ -1,0 +1,17 @@
+{
+  "name": "SpaceDragon.RealSlice.Editor",
+  "rootNamespace": "SpaceDragon.RealSlice.Editor",
+  "references": [
+    "SpaceDragon.RealSlice",
+    "SpaceDragon.Look.Editor",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "SD_REAL_SLICE"
+  ]
+}

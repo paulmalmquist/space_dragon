@@ -1,0 +1,36 @@
+{
+ "summary": {
+  "frames": "3600",
+  "matched": "0",
+  "heard": "0",
+  "replies": "0",
+  "arrived": "False",
+  "manual": "-1",
+  "managedInitial": "34447360",
+  "managedFinal": "32600064",
+  "allocatedInitial": "266405199",
+  "allocatedFinal": "266420468"
+ },
+ "kind": "wall",
+ "pilotRequests": [],
+ "start": "earth",
+ "finish": "earth",
+ "maxRoll": 0.0,
+ "keyFrames": 0,
+ "manualDegrees": null,
+ "accepted": 0,
+ "completed": 0,
+ "states": [
+  "Idle"
+ ],
+ "offCockpit": 0,
+ "paused": 0,
+ "unfocused": 0,
+ "managedDiffMB": -1.762,
+ "unityAllocatedDiffMB": 0.015,
+ "fps": 59.984,
+ "p50": 16.6647,
+ "p95": 17.2731,
+ "peak": 18.4014,
+ "over33": 0
+}

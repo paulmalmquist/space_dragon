@@ -3,8 +3,7 @@
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
 namespace UnityEngine.InputSystem
 {
-    public enum Key { F1, LeftArrow, RightArrow, UpArrow, DownArrow, A, Tab,
-        Digit1, Digit2, Digit3, LeftShift, Q, E, B, Space, Enter, T }
+    public enum Key { F1, LeftArrow, RightArrow, UpArrow, DownArrow, A, Tab, Digit1, Digit2, Digit3, LeftShift, Q, E, B, Space, Enter, T, R, F, RightBracket }
 
     namespace LowLevel
     {

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "purpose": "SD-198 real-looking asset test slice: one Florida front yard and street edge, CC0 photoscans only",
+  "provider": "Poly Haven",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "destination": "unity/SpaceDragon/Assets/SpaceDragon/RealSlice/Imported",
+  "hdri": {
+    "id": "kloofendal_48d_partly_cloudy_puresky",
+    "resolution": "2k",
+    "role": "sky and ambient light"
+  },
+  "textures": [
+    {
+      "id": "leafy_grass",
+      "resolution": "2k",
+      "role": "lawn"
+    },
+    {
+      "id": "asphalt_02",
+      "resolution": "2k",
+      "role": "road"
+    },
+    {
+      "id": "brushed_concrete",
+      "resolution": "2k",
+      "role": "driveway"
+    },
+    {
+      "id": "concrete_pavement",
+      "resolution": "2k",
+      "role": "sidewalk"
+    },
+    {
+      "id": "plastered_wall_02",
+      "resolution": "2k",
+      "role": "house stucco"
+    },
+    {
+      "id": "clay_roof_tiles_02",
+      "resolution": "2k",
+      "role": "barrel tile roof"
+    },
+    {
+      "id": "brown_mud_leaves_01",
+      "resolution": "2k",
+      "role": "planting beds"
+    }
+  ],
+  "models": [
+    {
+      "id": "fern_02",
+      "resolution": "1k",
+      "role": "foundation planting"
+    },
+    {
+      "id": "pachira_aquatica_01",
+      "resolution": "1k",
+      "role": "foundation planting, taller"
+    },
+    {
+      "id": "shrub_04",
+      "resolution": "1k",
+      "role": "foundation shrub"
+    },
+    {
+      "id": "shrub_sorrel_01",
+      "resolution": "1k",
+      "role": "bed filler"
+    },
+    {
+      "id": "weed_plant_02",
+      "resolution": "1k",
+      "role": "edge weeds"
+    },
+    {
+      "id": "potted_plant_02",
+      "resolution": "1k",
+      "role": "porch plant"
+    },
+    {
+      "id": "planter_pot_clay",
+      "resolution": "1k",
+      "role": "porch pot"
+    },
+    {
+      "id": "fire_hydrant",
+      "resolution": "1k",
+      "role": "street edge"
+    },
+    {
+      "id": "metal_trash_can",
+      "resolution": "1k",
+      "role": "side yard"
+    },
+    {
+      "id": "utility_box_01",
+      "resolution": "1k",
+      "role": "street edge utility box"
+    },
+    {
+      "id": "exterior_aircon_unit",
+      "resolution": "1k",
+      "role": "side yard AC unit"
+    },
+    {
+      "id": "water_manhole_cover",
+      "resolution": "1k",
+      "role": "road detail"
+    },
+    {
+      "id": "garden_hose_wall_mounted_01",
+      "resolution": "1k",
+      "role": "wall detail"
+    },
+    {
+      "id": "outdoor_table_chair_set_01",
+      "resolution": "1k",
+      "role": "porch furniture"
+    },
+    {
+      "id": "propane_tank",
+      "resolution": "1k",
+      "role": "side yard"
+    },
+    {
+      "id": "covered_car",
+      "resolution": "1k",
+      "role": "driveway car under cover"
+    },
+    {
+      "id": "security_light",
+      "resolution": "1k",
+      "role": "garage light"
+    },
+    {
+      "id": "rock_07",
+      "resolution": "1k",
+      "role": "bed edging rock"
+    },
+    {
+      "id": "tree_stump_01",
+      "resolution": "1k",
+      "role": "yard detail"
+    }
+  ],
+  "notes": [
+    "Poly Haven's jacaranda_tree was left out: its mesh file alone is 199 MB with no game LODs. Trees come from a game-ready source instead (see docs/research/2026-12-31-real-looking-assets.md).",
+    "Dec 31 picture review: shrub_02 and shrub_03 are thin sprigs, not bushes, and street_lamp_02 is a Victorian wall lantern, so they were swapped out. Poly Haven has no Florida street light, hedge or St. Augustine lawn; those are gaps for Megascans."
+  ]
+}

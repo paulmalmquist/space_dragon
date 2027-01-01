@@ -1,0 +1,95 @@
+{
+ "summary": {
+  "frames": "2040",
+  "matched": "5",
+  "heard": "5",
+  "replies": "7",
+  "arrived": "True",
+  "manual": "1838",
+  "managedInitial": "58363904",
+  "managedFinal": "59875328",
+  "allocatedInitial": "251279726",
+  "allocatedFinal": "253225269"
+ },
+ "kind": "film",
+ "pilotRequests": [
+  {
+   "command": 0,
+   "at": 0.967,
+   "exact": true,
+   "recognitionMs": 150.0,
+   "firstReplyClipMs": 166.67,
+   "speechEndToAudiblePcmMs": 410.48,
+   "acceptanceMs": 150.0,
+   "decodeToAcceptanceMs": 0.0,
+   "action": "Talk"
+  },
+  {
+   "command": 1,
+   "at": 5.7,
+   "exact": true,
+   "recognitionMs": 83.33,
+   "firstReplyClipMs": 100.0,
+   "speechEndToAudiblePcmMs": 337.02,
+   "acceptanceMs": 83.33,
+   "decodeToAcceptanceMs": 0.0,
+   "action": "BarrelRoll"
+  },
+  {
+   "command": 2,
+   "at": 9.4,
+   "exact": true,
+   "recognitionMs": 83.33,
+   "firstReplyClipMs": 100.0,
+   "speechEndToAudiblePcmMs": 314.94,
+   "acceptanceMs": 83.33,
+   "decodeToAcceptanceMs": 0.0,
+   "action": "Travel"
+  },
+  {
+   "command": 3,
+   "at": 25.733,
+   "exact": true,
+   "recognitionMs": 33.33,
+   "firstReplyClipMs": 50.0,
+   "speechEndToAudiblePcmMs": 267.64,
+   "acceptanceMs": 33.33,
+   "decodeToAcceptanceMs": 0.0,
+   "action": "Home"
+  },
+  {
+   "command": 4,
+   "at": 28.417,
+   "exact": true,
+   "recognitionMs": 66.67,
+   "firstReplyClipMs": 83.33,
+   "speechEndToAudiblePcmMs": 295.81,
+   "acceptanceMs": 66.67,
+   "decodeToAcceptanceMs": 0.0,
+   "action": "Cancel"
+  }
+ ],
+ "start": "earth",
+ "finish": "market-moon",
+ "maxRoll": 6.282882,
+ "keyFrames": 76,
+ "manualDegrees": 82.09,
+ "accepted": 5,
+ "completed": 4,
+ "states": [
+  "Aligning",
+  "Arrival",
+  "Charging",
+  "Flying",
+  "Idle",
+  "Listening",
+  "Speaking",
+  "Thinking",
+  "Transit"
+ ],
+ "offCockpit": 0,
+ "paused": 0,
+ "unfocused": 0,
+ "managedDiffMB": 1.441,
+ "unityAllocatedDiffMB": 1.855
+}

@@ -69,6 +69,87 @@ namespace SpaceDragon.FirstContact.Tests
             return scene;
         }
 
+        private sealed class NightStore : IWorkerContactStore
+        {
+            public string Data;
+            public int Thread;
+            public bool Fail;
+            public bool HasKey(string key) => Data != null;
+            public string Read(string key) => Data;
+            public void Write(string key, string value)
+            {
+                Thread = System.Threading.Thread.CurrentThread.ManagedThreadId;
+                if (Fail) throw new System.IO.IOException("Synthetic write failure");
+                Data = value;
+            }
+            public void Flush() { }
+        }
+
+        private FirstContactExperience Night(NightStore store, out FirstContactProgress progress)
+        {
+            var scene = root.AddComponent<FirstContactExperience>();
+            scene.UseStorySlot(store, false, false, true, false, null);
+            var storage = new FirstContactStorage(store);
+            var old = storage.Load();
+            progress = FirstContactProgress.Restore(old);
+            void Set(string name, object value) => typeof(FirstContactExperience)
+                .GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(scene, value);
+            Set("storage", storage);
+            Set("progress", progress);
+            typeof(FirstContactExperience).GetProperty("StoryCheckpoint")
+                .SetValue(scene, FirstContactProgress.Restore(old));
+            return scene;
+        }
+
+        private static void Record(FirstContactExperience scene, bool changed)
+        {
+            Assert.That(changed, Is.True);
+            typeof(FirstContactExperience).GetMethod("RecordNight", BindingFlags.NonPublic | BindingFlags.Instance)
+                .Invoke(scene, new object[] { changed });
+        }
+
+        [Test]
+        public void NightCheckpointsStayOrderedAndFlushJoinsBeforePublishing()
+        {
+            var store = new NightStore();
+            var scene = Night(store, out var progress);
+            Record(scene, progress.StartHumBeat(1));
+            Assert.That(scene.StoryCheckpoint.HumBeat, Is.Zero);
+            Record(scene, progress.StartHumBeat(2));
+            Assert.That(scene.StoryCheckpoint.HumBeat, Is.EqualTo(1));
+            Assert.That(scene.FlushStory(), Is.True);
+            Assert.That(store.Thread, Is.Not.EqualTo(System.Threading.Thread.CurrentThread.ManagedThreadId));
+            Assert.That(scene.StoryCheckpoint.HumBeat, Is.EqualTo(2));
+            Assert.That(new FirstContactStorage(store).Load().humBeat, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void FailedNightWritePreservesPriorMilestoneAndRetries()
+        {
+            var store = new NightStore { Fail = true };
+            var scene = Night(store, out var progress);
+            Record(scene, progress.StartHumBeat(1));
+            Assert.That(scene.FlushStory(), Is.False);
+            Assert.That(scene.StoryWritePending, Is.True);
+            Assert.That(scene.StoryCheckpoint.HumBeat, Is.Zero);
+            store.Fail = false;
+            Assert.That(scene.FlushStory(), Is.True);
+            Assert.That(scene.StoryWritePending, Is.False);
+            Assert.That(scene.StoryCheckpoint.HumBeat, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void NightWriteNeverOverwritesAnotherSessionsSave()
+        {
+            var store = new NightStore();
+            var scene = Night(store, out var progress);
+            store.Data = "External change";
+            Record(scene, progress.StartHumBeat(1));
+            Assert.That(scene.FlushStory(), Is.False);
+            Assert.That(scene.StorySaveBlocked, Is.True);
+            Assert.That(store.Data, Is.EqualTo("External change"));
+        }
+
         [Test]
         public void FailedFinalInstallationRequestsRetryWithoutPublishingTheReward()
         {

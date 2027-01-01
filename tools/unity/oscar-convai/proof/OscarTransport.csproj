@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <DefineConstants>$(DefineConstants);UNITY_STANDALONE_WIN</DefineConstants>
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+    <Runtime>../../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight</Runtime>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Runtime)/OscarDialogue.cs;$(Runtime)/OscarIntent.cs;$(Runtime)/OscarCore.cs;$(Runtime)/OscarWorlds.cs;$(Runtime)/ConvaiConversationProvider.cs" />
+  </ItemGroup>
+</Project>

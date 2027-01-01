@@ -86,6 +86,7 @@ Use the [existing Unity project and C#](docs/decisions/2026-12-18-unity-authorit
 
 ### 3. Character design
 
+- [ ] [SD-176 characters plan](docs/plans/CHARACTERS_PLAN.md) (December 28): checklist per character, route comparison and a [phone shot list](docs/plans/CHARACTER_PHOTO_SHOT_LIST.md). Proposed route: Character Creator 5 + Headshot 3 for the five people, Paul as the pilot. Paul picked Tripo (December 28): [five Tripo figures](docs/reports/2026-12-28-tripo-family/README.md), all off. Next: [prompt 24](docs/plans/astra/24-tripo-family-figures.md) on the Lenovo, then faces and likeness from photos if Paul allows.
 - [ ] Finish one believable character in ordinary clothes and armor. Review face, proportions, hands, eye line, gait, suit reveal and silhouette in the living room and in sunlight.
 - [ ] Apply the shared rig and material approach to [all five suits](docs/story/SUIT_REVEALS_AND_STARTING_ABILITIES.md). Verify each reads at gameplay distance. Keep placeholder identity, likeness approval and unresolved design choices explicit.
 
@@ -132,6 +133,7 @@ The [opening route](docs/reports/2026-12-18-first-contact.md) covers H01–H06. 
 
 ### 9. Dragon
 
+- [ ] Check [Oscar’s private VERANDA voice](docs/reports/2026-12-30-oscar-echo/README.md) with an adult account and live mic, including a confirmed flight result and an interruption. Paul, December 30, SD-197.
 - [ ] Use the [selected Oscar spacecraft design](docs/decisions/2026-11-01-dragon-shaped-spacecraft.md) for production. Compare it with the older practice model. Set scale beside the family, cockpit access, sockets, hinges, folded wings, visible propulsion and a stable head.
 - [ ] Make every [installation](docs/story/scripts/A1-05_INSTALL_PARTIES.md) visibly change the ship. Reload every assembly stage. Save the full awakening and first campaign flight for the completed design.
 
@@ -262,3 +264,4 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 | 2026-12-25 | [SD-156](ideas/INBOX.md#december-25-2026--just-make-the-game-sd-156), owner | "Just please make the game." **Priorities change:** the story is built in order, straight through, and practice rooms, toy boxes and the menu of separate programs are no longer offered as things to play. [Chapter one](docs/engineering/THE_HUM.md) plays from the title to bed in Unity, [checked here in pictures](docs/reports/2026-12-25-first-night/README.md) and not yet by a person. | Codex: [play it on the Lenovo](docs/plans/astra/12-play-the-first-night.md). Claude: fix what turns up, then The Passenger. |
 | 2026-12-25 | [SD-155](ideas/INBOX.md#december-25-2026--quality-before-paul-plays-sd-155), owner | Quality before Paul plays, at about GTA V's level, without needing him. [The quality loop](docs/plans/quality-loop.md) runs beside the story work. | The loop's own log. |
 | 2026-12-27 | [SD-165](ideas/INBOX.md#december-27-2026--a-longer-look-at-the-pod-sd-165), owner | A longer look at the pod in The Hum, with the story set up before the suits. Added inside chapter one's scene 2; no new scene or save. Priorities unchanged. | HUM-13 with voices and the Lenovo look check. |
+| 2026-12-29 | [SD-189](ideas/INBOX.md#december-29-2026--the-hum-the-boom-dad-goes-alone-and-why-home-isnt-safe-sd-189), owner | The Hum's landing booms and shakes, Dad goes out alone, and Day 1 now gives the reason the family can't stay home: the Core's hum calls its pieces, the pieces call back, and the gold scouts follow it. [Draft script](docs/story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md), not built. **Priorities unchanged:** the code waits for Paul's read. | Owner: read the draft and keep or cut. Then voices, the scout model and The Hum's scenes 1 to 10. |

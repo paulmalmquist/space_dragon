@@ -132,6 +132,10 @@ For a separate flight preview, set `SPACE_DRAGON_CLIP_LOOK` to `earth`, `travel`
 
 For the updated chapter, use `--compare-old contact` with `lenovo.py the-hum`. It restores the older hand contact, heels and head framing together. Align each excerpt by its own marker since the tower timing changed. The earlier `pair-local` countdown is for the hands-only control.
 
+Use `lenovo.py the-hum --preview-looks` with the same stamp and width to compare all three optional night effects against the regular take. This is separate from a motion control.
+
+For the optional Town house and car build, `lenovo.py town-drive --compare-old houses-cars` switches both sets back to the original models for a control take. Keep the player, size and route the same. Match the regular street and parking views by marker.
+
 The index reads `review.json` alongside a verified `review.mp4` for additional Windows scenes and matched previews. Include the full commit, code word, engine, UTC time, scene `review`, subject, video filename, frame count, fps, audio flag and movie SHA-256. Previews have their own links below the latest regular videos. Run `node tools/clip/clip.mjs index ../sd-results` before committing the folder and index together.
 
 ## Checks

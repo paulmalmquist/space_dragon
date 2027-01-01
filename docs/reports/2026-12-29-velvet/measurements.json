@@ -1,0 +1,1628 @@
+{
+  "oldFaces": {
+    "session": {
+      "mode": "faces",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "fixed 60 Hz, capture",
+      "width": 1280,
+      "height": 720,
+      "warmup": 0,
+      "cap": -1,
+      "noCrew": false,
+      "staticInspection": true,
+      "reducedMotion": false,
+      "fixedRoute": false,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "805c6658530f9bed40921c2bf4d6d185d54d62ee"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 421,
+    "cabinFrames": 407,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "roster805c": true,
+      "fullRoute": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "allAngles": true,
+      "correctView": true,
+      "headInView": true,
+      "savedStills": true
+    },
+    "variant": "old",
+    "gameDll": "db6d7c3135078b135dec97f904939fd6e3f558b7471861e94f9b9d6479dfe7a4",
+    "render": {
+      "cabinSamples": 2,
+      "drawCalls": {
+        "median": 156.0,
+        "max": 156
+      },
+      "renderTriangles": {
+        "median": 548806.0,
+        "max": 548806
+      },
+      "textureAllocatedMiB": {
+        "median": 433.9129333496094,
+        "max": 433.9129333496094
+      }
+    }
+  },
+  "faces": {
+    "session": {
+      "mode": "faces",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "fixed 60 Hz, capture",
+      "width": 1280,
+      "height": 720,
+      "warmup": 0,
+      "cap": -1,
+      "noCrew": false,
+      "staticInspection": true,
+      "reducedMotion": false,
+      "fixedRoute": false,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "VELVET",
+      "commit": "4f0e30045696e0b228ac176f2c5db037f8c3eaf9"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 421,
+    "cabinFrames": 407,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "velvet": true,
+      "fullRoute": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "allAngles": true,
+      "correctView": true,
+      "headInView": true,
+      "savedStills": true
+    },
+    "variant": "new",
+    "gameDll": "592e1b4794b245e88ee60b52c080995f4ea09b7b3cb2ff0df0cb9095c3f23603",
+    "render": {
+      "cabinSamples": 2,
+      "drawCalls": {
+        "median": 156.0,
+        "max": 156
+      },
+      "renderTriangles": {
+        "median": 548806.0,
+        "max": 548806
+      },
+      "textureAllocatedMiB": {
+        "median": 435.2466735839844,
+        "max": 435.2466735839844
+      }
+    }
+  },
+  "oldInspect": {
+    "session": {
+      "mode": "inspect",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "fixed 60 Hz, capture",
+      "width": 1280,
+      "height": 720,
+      "warmup": 0,
+      "cap": -1,
+      "noCrew": false,
+      "staticInspection": true,
+      "reducedMotion": false,
+      "fixedRoute": false,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "805c6658530f9bed40921c2bf4d6d185d54d62ee"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 770,
+    "cabinFrames": 756,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "roster805c": true,
+      "fullRoute": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "tapsObserved": true,
+      "framedAll": true,
+      "allShots": true,
+      "wideHeadFraming": true,
+      "wideDistance": true,
+      "pairHeadFraming": true,
+      "pairDistance": true,
+      "savedStills": true
+    },
+    "variant": "old",
+    "gameDll": "db6d7c3135078b135dec97f904939fd6e3f558b7471861e94f9b9d6479dfe7a4",
+    "render": {
+      "cabinSamples": 47,
+      "drawCalls": {
+        "median": 58,
+        "max": 156
+      },
+      "renderTriangles": {
+        "median": 349495,
+        "max": 548806
+      },
+      "textureAllocatedMiB": {
+        "median": 433.9129333496094,
+        "max": 433.9129333496094
+      }
+    },
+    "contacts": {
+      "paul": {
+        "L": {
+          "samples": 467,
+          "touches": 8,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 445,
+          "touches": 10,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "maria": {
+        "L": {
+          "samples": 406,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 394,
+          "touches": 14,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "lyla": {
+        "L": {
+          "samples": 491,
+          "touches": 8,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 450,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "luna": {
+        "L": {
+          "samples": 488,
+          "touches": 7,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 445,
+          "touches": 12,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "luke": {
+        "L": {
+          "samples": 481,
+          "touches": 9,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 461,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      }
+    }
+  },
+  "inspect": {
+    "session": {
+      "mode": "inspect",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "fixed 60 Hz, capture",
+      "width": 1280,
+      "height": 720,
+      "warmup": 0,
+      "cap": -1,
+      "noCrew": false,
+      "staticInspection": true,
+      "reducedMotion": false,
+      "fixedRoute": false,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "VELVET",
+      "commit": "4f0e30045696e0b228ac176f2c5db037f8c3eaf9"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 770,
+    "cabinFrames": 756,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "velvet": true,
+      "fullRoute": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "tapsObserved": true,
+      "framedAll": true,
+      "allShots": true,
+      "wideHeadFraming": true,
+      "wideDistance": true,
+      "pairHeadFraming": true,
+      "pairDistance": true,
+      "savedStills": true
+    },
+    "variant": "new",
+    "gameDll": "592e1b4794b245e88ee60b52c080995f4ea09b7b3cb2ff0df0cb9095c3f23603",
+    "render": {
+      "cabinSamples": 47,
+      "drawCalls": {
+        "median": 58,
+        "max": 156
+      },
+      "renderTriangles": {
+        "median": 349495,
+        "max": 548806
+      },
+      "textureAllocatedMiB": {
+        "median": 434.2456970214844,
+        "max": 434.2456970214844
+      }
+    },
+    "contacts": {
+      "paul": {
+        "L": {
+          "samples": 467,
+          "touches": 8,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 445,
+          "touches": 10,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "maria": {
+        "L": {
+          "samples": 406,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 394,
+          "touches": 14,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "lyla": {
+        "L": {
+          "samples": 491,
+          "touches": 8,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 450,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "luna": {
+        "L": {
+          "samples": 488,
+          "touches": 7,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 445,
+          "touches": 12,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "luke": {
+        "L": {
+          "samples": 481,
+          "touches": 9,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 461,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      }
+    }
+  },
+  "oldFixed": {
+    "session": {
+      "mode": "timeCrew",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "fixed 60 Hz simulation, real elapsed timing",
+      "width": 1366,
+      "height": 768,
+      "warmup": 90,
+      "cap": 60,
+      "noCrew": false,
+      "staticInspection": false,
+      "reducedMotion": false,
+      "fixedRoute": true,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "805c6658530f9bed40921c2bf4d6d185d54d62ee"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 3600,
+    "cabinFrames": 3415,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "roster805c": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "simulatedMinute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "variant": "old",
+    "gameDll": "db6d7c3135078b135dec97f904939fd6e3f558b7471861e94f9b9d6479dfe7a4",
+    "timing": {
+      "wall": 60.018549,
+      "fps": 59.981,
+      "all": {
+        "frames": 3600,
+        "median": 16.6638,
+        "p95": 17.5885,
+        "p99": 18.1831,
+        "max": 32.1715,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 19.374
+      },
+      "cabin": {
+        "frames": 3415,
+        "median": 16.6643,
+        "p95": 17.5978,
+        "p99": 18.1831,
+        "max": 32.1715,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 19.4024
+      },
+      "worst": [
+        [
+          55,
+          32.1715,
+          "0"
+        ],
+        [
+          3120,
+          21.7929,
+          "0"
+        ],
+        [
+          2155,
+          21.6837,
+          "0"
+        ],
+        [
+          1246,
+          21.5514,
+          "5"
+        ],
+        [
+          3133,
+          20.9516,
+          "0"
+        ]
+      ],
+      "entries": [
+        {
+          "frame": 55,
+          "ms": 32.1715
+        },
+        {
+          "frame": 2155,
+          "ms": 21.6837
+        }
+      ],
+      "target": true
+    }
+  },
+  "fixed": {
+    "session": {
+      "mode": "timeCrew",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "fixed 60 Hz simulation, real elapsed timing",
+      "width": 1366,
+      "height": 768,
+      "warmup": 90,
+      "cap": 60,
+      "noCrew": false,
+      "staticInspection": false,
+      "reducedMotion": false,
+      "fixedRoute": true,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "VELVET",
+      "commit": "4f0e30045696e0b228ac176f2c5db037f8c3eaf9"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 3600,
+    "cabinFrames": 3415,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "velvet": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "simulatedMinute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "variant": "new",
+    "gameDll": "592e1b4794b245e88ee60b52c080995f4ea09b7b3cb2ff0df0cb9095c3f23603",
+    "timing": {
+      "wall": 60.018001,
+      "fps": 59.982,
+      "all": {
+        "frames": 3600,
+        "median": 16.6675,
+        "p95": 17.4727,
+        "p99": 18.1155,
+        "max": 31.7163,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 19.3421
+      },
+      "cabin": {
+        "frames": 3415,
+        "median": 16.6671,
+        "p95": 17.4732,
+        "p99": 18.1279,
+        "max": 31.7163,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 19.3576
+      },
+      "worst": [
+        [
+          55,
+          31.7163,
+          "0"
+        ],
+        [
+          1598,
+          23.6377,
+          "0"
+        ],
+        [
+          1600,
+          23.4131,
+          "0"
+        ],
+        [
+          2155,
+          22.3964,
+          "0"
+        ],
+        [
+          1246,
+          21.8468,
+          "5"
+        ]
+      ],
+      "entries": [
+        {
+          "frame": 55,
+          "ms": 31.7163
+        },
+        {
+          "frame": 2155,
+          "ms": 22.3964
+        }
+      ],
+      "target": true
+    }
+  },
+  "live": {
+    "session": {
+      "mode": "timeCrew",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "real time, end of rendered frame",
+      "width": 1366,
+      "height": 768,
+      "warmup": 90,
+      "cap": 60,
+      "noCrew": false,
+      "staticInspection": false,
+      "reducedMotion": false,
+      "fixedRoute": false,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "VELVET",
+      "commit": "4f0e30045696e0b228ac176f2c5db037f8c3eaf9"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 3599,
+    "cabinFrames": 3415,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "velvet": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "minute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "variant": "new",
+    "gameDll": "592e1b4794b245e88ee60b52c080995f4ea09b7b3cb2ff0df0cb9095c3f23603",
+    "timing": {
+      "wall": 60.004059,
+      "fps": 59.979,
+      "all": {
+        "frames": 3599,
+        "median": 16.6712,
+        "p95": 17.5486,
+        "p99": 18.1421,
+        "max": 34.6716,
+        "over33": 1,
+        "over50": 0,
+        "slowest1pctMean": 19.7065
+      },
+      "cabin": {
+        "frames": 3415,
+        "median": 16.6708,
+        "p95": 17.5683,
+        "p99": 18.1421,
+        "max": 34.6716,
+        "over33": 1,
+        "over50": 0,
+        "slowest1pctMean": 19.7332
+      },
+      "worst": [
+        [
+          55,
+          34.6716,
+          "0"
+        ],
+        [
+          1584,
+          29.0293,
+          "0"
+        ],
+        [
+          2698,
+          25.2963,
+          "0"
+        ],
+        [
+          2155,
+          21.9913,
+          "0"
+        ],
+        [
+          1247,
+          20.8423,
+          "5"
+        ]
+      ],
+      "entries": [
+        {
+          "frame": 55,
+          "ms": 34.6716
+        },
+        {
+          "frame": 2155,
+          "ms": 21.9913
+        }
+      ],
+      "target": false
+    }
+  },
+  "portraits": {
+    "session": {
+      "mode": "portraits",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "fixed 60 Hz, capture",
+      "width": 1280,
+      "height": 720,
+      "warmup": 0,
+      "cap": -1,
+      "noCrew": false,
+      "staticInspection": true,
+      "reducedMotion": false,
+      "fixedRoute": false,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "VELVET",
+      "commit": "4f0e30045696e0b228ac176f2c5db037f8c3eaf9"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 1030,
+    "cabinFrames": 1016,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "velvet": true,
+      "fullRoute": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "tapsObserved": true,
+      "framedAll": true,
+      "fullTake": true,
+      "completeAudio": true,
+      "completeVideo": true,
+      "shots": true,
+      "subjectsFramed": true,
+      "lens": true
+    },
+    "variant": "new",
+    "gameDll": "592e1b4794b245e88ee60b52c080995f4ea09b7b3cb2ff0df0cb9095c3f23603",
+    "render": {
+      "cabinSamples": 5,
+      "drawCalls": {
+        "median": 67,
+        "max": 75
+      },
+      "renderTriangles": {
+        "median": 427467,
+        "max": 444671
+      },
+      "textureAllocatedMiB": {
+        "median": 434.2456970214844,
+        "max": 434.2456970214844
+      }
+    },
+    "sha256": "2426726c7c1ac0ced5e33a59924079c8ee0b5d9dbf15cca98336d8823e287c6c"
+  },
+  "live2": {
+    "session": {
+      "mode": "timeCrew",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "real time, end of rendered frame",
+      "width": 1366,
+      "height": 768,
+      "warmup": 90,
+      "cap": 60,
+      "noCrew": false,
+      "staticInspection": false,
+      "reducedMotion": false,
+      "fixedRoute": false,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "VELVET",
+      "commit": "4f0e30045696e0b228ac176f2c5db037f8c3eaf9"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 3599,
+    "cabinFrames": 3414,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "velvet": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "minute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "variant": "new",
+    "gameDll": "592e1b4794b245e88ee60b52c080995f4ea09b7b3cb2ff0df0cb9095c3f23603",
+    "timing": {
+      "wall": 60.004767,
+      "fps": 59.979,
+      "all": {
+        "frames": 3599,
+        "median": 16.6696,
+        "p95": 17.4448,
+        "p99": 17.9049,
+        "max": 36.2137,
+        "over33": 1,
+        "over50": 0,
+        "slowest1pctMean": 19.1991
+      },
+      "cabin": {
+        "frames": 3414,
+        "median": 16.6695,
+        "p95": 17.4429,
+        "p99": 17.8934,
+        "max": 36.2137,
+        "over33": 1,
+        "over50": 0,
+        "slowest1pctMean": 19.2109
+      },
+      "worst": [
+        [
+          55,
+          36.2137,
+          "0"
+        ],
+        [
+          916,
+          24.2395,
+          "0"
+        ],
+        [
+          2155,
+          21.8847,
+          "0"
+        ],
+        [
+          1246,
+          21.589,
+          "5"
+        ],
+        [
+          918,
+          20.9013,
+          "0"
+        ]
+      ],
+      "entries": [
+        {
+          "frame": 55,
+          "ms": 36.2137
+        },
+        {
+          "frame": 2155,
+          "ms": 21.8847
+        }
+      ],
+      "target": false
+    }
+  },
+  "oldLive": {
+    "session": {
+      "mode": "timeCrew",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "real time, end of rendered frame",
+      "width": 1366,
+      "height": 768,
+      "warmup": 90,
+      "cap": 60,
+      "noCrew": false,
+      "staticInspection": false,
+      "reducedMotion": false,
+      "fixedRoute": false,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "805c6658530f9bed40921c2bf4d6d185d54d62ee"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 3599,
+    "cabinFrames": 3414,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "roster805c": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "minute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "variant": "old",
+    "gameDll": "db6d7c3135078b135dec97f904939fd6e3f558b7471861e94f9b9d6479dfe7a4",
+    "timing": {
+      "wall": 60.001662,
+      "fps": 59.982,
+      "all": {
+        "frames": 3599,
+        "median": 16.6619,
+        "p95": 17.5454,
+        "p99": 18.1338,
+        "max": 36.3043,
+        "over33": 1,
+        "over50": 0,
+        "slowest1pctMean": 19.4507
+      },
+      "cabin": {
+        "frames": 3414,
+        "median": 16.6624,
+        "p95": 17.5459,
+        "p99": 18.1338,
+        "max": 36.3043,
+        "over33": 1,
+        "over50": 0,
+        "slowest1pctMean": 19.4871
+      },
+      "worst": [
+        [
+          55,
+          36.3043,
+          "0"
+        ],
+        [
+          2155,
+          22.2387,
+          "0"
+        ],
+        [
+          1246,
+          21.2956,
+          "5"
+        ],
+        [
+          1358,
+          20.6375,
+          "0"
+        ],
+        [
+          153,
+          20.2926,
+          "0"
+        ]
+      ],
+      "entries": [
+        {
+          "frame": 55,
+          "ms": 36.3043
+        },
+        {
+          "frame": 2155,
+          "ms": 22.2387
+        }
+      ],
+      "target": false
+    }
+  },
+  "fixed2": {
+    "session": {
+      "mode": "timeCrew",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "fixed 60 Hz simulation, real elapsed timing",
+      "width": 1366,
+      "height": 768,
+      "warmup": 90,
+      "cap": 60,
+      "noCrew": false,
+      "staticInspection": false,
+      "reducedMotion": false,
+      "fixedRoute": true,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "VELVET",
+      "commit": "4f0e30045696e0b228ac176f2c5db037f8c3eaf9"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 3600,
+    "cabinFrames": 3415,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "velvet": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "simulatedMinute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "variant": "new",
+    "gameDll": "592e1b4794b245e88ee60b52c080995f4ea09b7b3cb2ff0df0cb9095c3f23603",
+    "timing": {
+      "wall": 60.01533,
+      "fps": 59.985,
+      "all": {
+        "frames": 3600,
+        "median": 16.6647,
+        "p95": 17.6403,
+        "p99": 18.1646,
+        "max": 31.6906,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 18.9722
+      },
+      "cabin": {
+        "frames": 3415,
+        "median": 16.6645,
+        "p95": 17.6558,
+        "p99": 18.1692,
+        "max": 31.6906,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 18.9953
+      },
+      "worst": [
+        [
+          55,
+          31.6906,
+          "0"
+        ],
+        [
+          2155,
+          21.898,
+          "0"
+        ],
+        [
+          1246,
+          21.3767,
+          "5"
+        ],
+        [
+          2630,
+          19.1375,
+          "0"
+        ],
+        [
+          2634,
+          18.9487,
+          "0"
+        ]
+      ],
+      "entries": [
+        {
+          "frame": 55,
+          "ms": 31.6906
+        },
+        {
+          "frame": 2155,
+          "ms": 21.898
+        }
+      ],
+      "target": true
+    }
+  },
+  "oldFixed2": {
+    "session": {
+      "mode": "timeCrew",
+      "version": "6000.6.7f1",
+      "scene": "Dogfight",
+      "platform": "82XM (LENOVO)",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "graphics": "Direct3D11",
+      "quality": "Ultra",
+      "pipeline": "DogfightURP",
+      "clock": "fixed 60 Hz simulation, real elapsed timing",
+      "width": 1366,
+      "height": 768,
+      "warmup": 90,
+      "cap": 60,
+      "noCrew": false,
+      "staticInspection": false,
+      "reducedMotion": false,
+      "fixedRoute": true,
+      "renderScale": 1.0
+    },
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "805c6658530f9bed40921c2bf4d6d185d54d62ee"
+    },
+    "observer": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "frames": 3600,
+    "cabinFrames": 3415,
+    "unfocused": 0,
+    "dead": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "observerKnown": true,
+      "roster805c": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "simulatedMinute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "variant": "old",
+    "gameDll": "db6d7c3135078b135dec97f904939fd6e3f558b7471861e94f9b9d6479dfe7a4",
+    "timing": {
+      "wall": 60.01257,
+      "fps": 59.987,
+      "all": {
+        "frames": 3600,
+        "median": 16.6564,
+        "p95": 17.3147,
+        "p99": 17.713,
+        "max": 31.2845,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 18.5158
+      },
+      "cabin": {
+        "frames": 3415,
+        "median": 16.6554,
+        "p95": 17.3146,
+        "p99": 17.7125,
+        "max": 31.2845,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 18.4955
+      },
+      "worst": [
+        [
+          55,
+          31.2845,
+          "0"
+        ],
+        [
+          2155,
+          22.2228,
+          "0"
+        ],
+        [
+          1246,
+          21.0969,
+          "5"
+        ],
+        [
+          26,
+          18.8375,
+          "0"
+        ],
+        [
+          3328,
+          18.2783,
+          "5"
+        ]
+      ],
+      "entries": [
+        {
+          "frame": 55,
+          "ms": 31.2845
+        },
+        {
+          "frame": 2155,
+          "ms": 22.2228
+        }
+      ],
+      "target": true
+    }
+  },
+  "oldFaces-vs-faces": {
+    "commonFrames": 421,
+    "settingsDiffer": [],
+    "firstDifferentInput": null,
+    "firstStationDelta": null,
+    "matchedRelease": false,
+    "sameObserver": true,
+    "oppositeCrew": false,
+    "cameraExact": true,
+    "matchedCameras": 421,
+    "firstCameraDelta": null,
+    "matchedCabinCameras": 407,
+    "commonCabinFrames": 407,
+    "maxPositionDeltaMm": 0,
+    "maxOrientationDeltaDeg": 0,
+    "maxFovDeltaDeg": 0,
+    "onlyInOneRun": [],
+    "samePortraits": true,
+    "revisions": true,
+    "comparable": true
+  },
+  "oldInspect-vs-inspect": {
+    "commonFrames": 770,
+    "settingsDiffer": [],
+    "firstDifferentInput": null,
+    "firstStationDelta": null,
+    "matchedRelease": false,
+    "sameObserver": true,
+    "oppositeCrew": false,
+    "cameraExact": true,
+    "matchedCameras": 770,
+    "firstCameraDelta": null,
+    "matchedCabinCameras": 756,
+    "commonCabinFrames": 756,
+    "maxPositionDeltaMm": 0,
+    "maxOrientationDeltaDeg": 0,
+    "maxFovDeltaDeg": 0,
+    "revisions": true,
+    "comparable": true
+  },
+  "oldFixed-vs-fixed": {
+    "commonFrames": 3600,
+    "settingsDiffer": [],
+    "firstDifferentInput": null,
+    "firstStationDelta": null,
+    "matchedRelease": false,
+    "sameObserver": true,
+    "oppositeCrew": false,
+    "cameraExact": true,
+    "matchedCameras": 3600,
+    "firstCameraDelta": null,
+    "matchedCabinCameras": 3415,
+    "commonCabinFrames": 3415,
+    "maxPositionDeltaMm": 0,
+    "maxOrientationDeltaDeg": 0,
+    "maxFovDeltaDeg": 0,
+    "revisions": true,
+    "newMinusOldMs": {
+      "median": 0.0037,
+      "p95": -0.1158,
+      "p99": -0.0676,
+      "max": -0.4552,
+      "slowest1pctMean": -0.0319
+    },
+    "newMinusOldCabinMs": {
+      "median": 0.0028,
+      "p95": -0.1246,
+      "p99": -0.0552,
+      "max": -0.4552,
+      "slowest1pctMean": -0.0448
+    },
+    "comparable": true
+  },
+  "fixed2-vs-oldFixed2": {
+    "commonFrames": 3600,
+    "settingsDiffer": [],
+    "firstDifferentInput": null,
+    "firstStationDelta": null,
+    "matchedRelease": false,
+    "sameObserver": true,
+    "oppositeCrew": false,
+    "cameraExact": true,
+    "matchedCameras": 3600,
+    "firstCameraDelta": null,
+    "matchedCabinCameras": 3415,
+    "commonCabinFrames": 3415,
+    "maxPositionDeltaMm": 0,
+    "maxOrientationDeltaDeg": 0,
+    "maxFovDeltaDeg": 0,
+    "revisions": true,
+    "newMinusOldMs": {
+      "median": 0.0083,
+      "p95": 0.3256,
+      "p99": 0.4516,
+      "max": 0.4061,
+      "slowest1pctMean": 0.4564
+    },
+    "newMinusOldCabinMs": {
+      "median": 0.0091,
+      "p95": 0.3412,
+      "p99": 0.4567,
+      "max": 0.4061,
+      "slowest1pctMean": 0.4998
+    },
+    "comparable": true
+  },
+  "live2-vs-oldLive": {
+    "commonFrames": 3599,
+    "settingsDiffer": [],
+    "firstDifferentInput": null,
+    "firstStationDelta": null,
+    "matchedRelease": false,
+    "sameObserver": true,
+    "oppositeCrew": false,
+    "cameraExact": false,
+    "matchedCameras": 228,
+    "firstCameraDelta": 0,
+    "matchedCabinCameras": 228,
+    "commonCabinFrames": 3414,
+    "maxPositionDeltaMm": 584.55544,
+    "maxOrientationDeltaDeg": 0.23932,
+    "maxFovDeltaDeg": 0.01,
+    "revisions": true,
+    "newMinusOldMs": {
+      "median": 0.0077,
+      "p95": -0.1006,
+      "p99": -0.2289,
+      "max": -0.0906,
+      "slowest1pctMean": -0.2516
+    },
+    "newMinusOldCabinMs": {
+      "median": 0.0071,
+      "p95": -0.103,
+      "p99": -0.2404,
+      "max": -0.0906,
+      "slowest1pctMean": -0.2762
+    },
+    "comparable": true
+  },
+  "poseComparison": {
+    "matchedFrames": 756,
+    "sameTapsAndVisibility": true,
+    "largestPointDeltaMm": 0,
+    "maxGazeVectorDelta": 0
+  },
+  "story": {
+    "shell": {
+      "codeWord": "PALMETTO",
+      "commit": "eba96bb964a69dfeea115814b469d970b6b453eb"
+    },
+    "build": {
+      "unityVersion": "6000.6.7f1",
+      "target": "StandaloneWindows64",
+      "output": "Builds/Windows/SpaceDragon.exe",
+      "result": "Succeeded",
+      "bytes": 245808855,
+      "durationSeconds": 146.132787
+    },
+    "timing": {
+      "kinship": {
+        "notes": [
+          "Private timing 1280x720 AMD Radeon (TM) Graphics cast 34857",
+          "Timing done 3516 unfocused 0"
+        ],
+        "all": {
+          "frames": 3356,
+          "median": 5.707,
+          "p95": 7.842,
+          "p99": 9.859,
+          "max": 44.396,
+          "over33ms": 1
+        },
+        "opening": {
+          "frames": 927,
+          "median": 4.889,
+          "p95": 6.975,
+          "p99": 8.293,
+          "max": 44.396,
+          "over33ms": 1
+        },
+        "action": {
+          "frames": 2429,
+          "median": 5.837,
+          "p95": 8.409,
+          "p99": 9.97,
+          "max": 30.973,
+          "over33ms": 0
+        }
+      },
+      "unison": {
+        "notes": [
+          "Private timing 1280x720 AMD Radeon (TM) Graphics cast 6958",
+          "Timing done 3516 unfocused 0"
+        ],
+        "all": {
+          "frames": 3356,
+          "median": 6.194,
+          "p95": 7.705,
+          "p99": 8.707,
+          "max": 88.343,
+          "over33ms": 2
+        },
+        "opening": {
+          "frames": 927,
+          "median": 5.421,
+          "p95": 7.548,
+          "p99": 8.952,
+          "max": 88.343,
+          "over33ms": 2
+        },
+        "action": {
+          "frames": 2429,
+          "median": 6.3,
+          "p95": 7.766,
+          "p99": 8.592,
+          "max": 24.499,
+          "over33ms": 0
+        }
+      }
+    },
+    "lastTiming": {
+      "kinship": {
+        "notes": [
+          "Private timing 1280x720 AMD Radeon (TM) Graphics cast 34857",
+          "Timing done 3516 unfocused 0"
+        ],
+        "all": {
+          "frames": 3356,
+          "median": 5.707,
+          "p95": 7.842,
+          "p99": 9.859,
+          "max": 44.396,
+          "over33ms": 1
+        },
+        "opening": {
+          "frames": 927,
+          "median": 4.889,
+          "p95": 6.975,
+          "p99": 8.293,
+          "max": 44.396,
+          "over33ms": 1
+        },
+        "action": {
+          "frames": 2429,
+          "median": 5.837,
+          "p95": 8.409,
+          "p99": 9.97,
+          "max": 30.973,
+          "over33ms": 0
+        }
+      },
+      "unison": {
+        "notes": [
+          "Private timing 1280x720 AMD Radeon (TM) Graphics cast 6958",
+          "Timing done 3516 unfocused 0"
+        ],
+        "all": {
+          "frames": 3356,
+          "median": 6.541,
+          "p95": 8.19,
+          "p99": 9.569,
+          "max": 45.237,
+          "over33ms": 1
+        },
+        "opening": {
+          "frames": 927,
+          "median": 5.04,
+          "p95": 7.362,
+          "p99": 8.172,
+          "max": 45.237,
+          "over33ms": 1
+        },
+        "action": {
+          "frames": 2429,
+          "median": 6.77,
+          "p95": 8.364,
+          "p99": 9.799,
+          "max": 26.02,
+          "over33ms": 0
+        }
+      }
+    },
+    "roomCaptureDlls": {
+      "SpaceDragon.Family.dll": "ae1b7b01c32fc77eeb7607a879fa621fa9f8df84861a372b356736458f82bd18",
+      "SpaceDragon.FirstContact.dll": "cf88ca786dc0ec18dc2f7d47ad0cb7c30069c662b3aad702f457281eb61d763f",
+      "SpaceDragon.OfflineFilm.dll": "98b82ec2a396ee6d76350008c3364d69522029ba9c3891eb93790b4e66386015",
+      "SpaceDragon.Story.dll": "463bb8b6f5458b14d2e0d34ab4f83787256a6caa9d85584ac5e30ab51309cb45"
+    },
+    "storyRevision": "448c60fd",
+    "materialRevision": "b8cf45e6",
+    "cleanPlayerDlls": {
+      "SpaceDragon.Family.dll": "d98c6cbdfbfc91e5562d965a9b62e9659a10da53fc36d6acaba39aad0de2f9e3",
+      "SpaceDragon.Story.dll": "8091e0d7490a4d3af8f7d1411d4d3d82ed86cb27c584f4fcd161e4205e57c631"
+    },
+    "cleanReviewSeconds": [
+      26.0,
+      42.0,
+      53.0,
+      116.0,
+      129.0,
+      168.02,
+      181.02,
+      313.02,
+      326.02
+    ]
+  },
+  "dogfightBuilds": {
+    "ROSTER": {
+      "unityVersion": "6000.6.7f1",
+      "createdUtc": "2026-12-29T21:30:46.3761474Z",
+      "target": "StandaloneWindows64",
+      "result": "Succeeded",
+      "sourceSha256": "7c9ed83fef05fc1d2b3bf868e44f5893742dad1682d2368c78ca24acd1ed3292",
+      "bytes": 411291835,
+      "durationSeconds": 25.222566399999998,
+      "settingsRestored": true,
+      "developmentBuild": true,
+      "textureMode": "bc7"
+    },
+    "VELVET": {
+      "unityVersion": "6000.6.7f1",
+      "createdUtc": "2026-12-29T22:52:10.2731583Z",
+      "target": "StandaloneWindows64",
+      "result": "Succeeded",
+      "sourceSha256": "7c9ed83fef05fc1d2b3bf868e44f5893742dad1682d2368c78ca24acd1ed3292",
+      "bytes": 412732603,
+      "durationSeconds": 77.1508916,
+      "settingsRestored": true,
+      "developmentBuild": true,
+      "textureMode": "bc7"
+    }
+  },
+  "roomImages": {
+    "Luke.jpg": "0fb45179fc4b5ff1511d1c65838d20a3e83ee5b5bf5d9d430814d53cdb5461fc",
+    "Luna.jpg": "3fc2e712ab23f72ed32b8fc7f3606d20c8fae4f4dba7fa9a0fea483a9a4d1644",
+    "Lyla.jpg": "b98a4d899c372069b81d786a6d16de88a15f2734f2c563fbca96b5ecf607170e",
+    "Maria.jpg": "34bccc6bc5a770e5336d12895d5375a038065aa9a8b0d60bbb734f9c57a30357",
+    "Paul.jpg": "80511dccd263d0da479fb53d7d60e5b92f5e76a19009567db27b051ed531a60b"
+  }
+}

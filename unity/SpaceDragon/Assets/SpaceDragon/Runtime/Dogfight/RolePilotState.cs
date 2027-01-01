@@ -66,6 +66,14 @@ namespace SpaceDragon.Dogfight
             playerAnchor = playerPosition; stunDirection = Vector3.zero; wasStunned = false;
         }
 
+        // Cover the distance over the regroup window, retaining formation,
+        // damage and role. Reset would resurrect disabled craft.
+        public void PursueFold(Vector3 delta)
+        {
+            if (Grappler) position += delta;
+            else Pilot.PursueFold(delta);
+        }
+
         public EnemyShot? Tick(float dt, float elapsed, FlightState player)
         {
             if (player == null) throw new ArgumentNullException(nameof(player));

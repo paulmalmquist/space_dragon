@@ -20,6 +20,8 @@ namespace SpaceDragon.Dogfight
         int projectileSequence;
         WaveState waveState;
         int enemySequence;
+        readonly TripoHullLibrary tripoHulls = new TripoHullLibrary();
+        bool useTripoHulls;
         public bool HasGrappler { get { foreach(var e in enemies)if(!e.Dead&&e.Combat.Latched)return true;return false; } }
         string qaCondition = "natural";
         float independentBankInput;
@@ -30,6 +32,11 @@ namespace SpaceDragon.Dogfight
 
         void InitializeCombatUpgrades()
         {
+            useTripoHulls = !OrbitDetail.Legacy && NightShiftReview.Selected == null;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            useTripoHulls &= !SlotPhoto.Active;
+#endif
+            if (useTripoHulls) tripoHulls.Prepare();
             perfectRoll = new PerfectRollState(tuning);
             rockWeapons=new RocksWeaponState(tuning);
             repairCode=new RepairCodeState(tuning);
@@ -110,6 +117,8 @@ namespace SpaceDragon.Dogfight
         void RequestCombatRoll(int direction)
         {
             if (FollowingMember) return;
+            // Release the delegated flight before starting a paid native roll.
+            TakeManualHelm();
             rollThreats.Clear();
             foreach (var bolt in bolts) if (bolt.Hostile)
                 rollThreats.Add(new PerfectRollThreat(bolt.Id,bolt.Position,bolt.Velocity,bolt.Life));
@@ -118,7 +127,7 @@ namespace SpaceDragon.Dogfight
                     tuning.MissileLifetimeSeconds-missile.State.Age));
             int before = perfectRoll.Serial;
             if (!perfectRoll.TryRoll(Flight,direction,rollThreats)) return;
-            sound.PlayRoll();
+            sound.PlayRoll();Rumble(RumbleState.Cue.Roll);
             foreach(var enemy in enemies)if(enemy.Combat.ShakeOff()){Message("Grappler shaken off — stunned");enemy.Pilot.BreakLock();}
             if (perfectRoll.Serial != before)
             {
@@ -138,6 +147,8 @@ namespace SpaceDragon.Dogfight
 
         void SpawnWave(EnemyRole[] specifiedRoles=null)
         {
+            foldTravel = Vector3.zero;
+            cockpitTargets.ClearWave();
             ReleaseBlastHulls();
             foreach(var enemy in enemies){enemy.RoleVisual?.Dispose();Destroy(enemy.Visual.gameObject);}
             enemies.Clear();
@@ -146,21 +157,23 @@ namespace SpaceDragon.Dogfight
             for(int i=0;i<roles.Length;i++)
             {
                 bool replaced = NightShiftReview.TryCreate("dogfight.fighter", null, out var fighter);
-                var obj = replaced
+                var state = new EnemyRoleState(roles[i], tuning);
+                bool tripo = useTripoHulls && !replaced &&
+                    !(state.Role == EnemyRole.Fighter && night != null && night.Has("dogfight.fighter"));
+                var obj = tripo ? tripoHulls.Create(state.Role) : replaced
                     ? MountFighter(fighter)
                     : dronePrefab != null ? Instantiate(dronePrefab) : GameObject.CreatePrimitive(PrimitiveType.Cube);
-                // Both hulls face -Z. Keep the existing role attachments and 3x visual scale.
-                if (!replaced && night != null && dronePrefab != null && roles[i] == EnemyRole.Fighter)
+                // All hulls face -Z at the same pilot pivot and retain the 3x visual scale.
+                if (!tripo && !replaced && night != null && dronePrefab != null && roles[i] == EnemyRole.Fighter)
                     night.Apply("dogfight.fighter", obj.transform, new Vector3(0, -.43f, .03f),
                         0, obj.GetComponentsInChildren<MeshRenderer>(true));
-                obj.name="LAB PLACEHOLDER "+roles[i]+" "+(enemySequence+1);obj.transform.localScale=Vector3.one*3;
+                obj.name=(tripo ? "TRIPO " : "LAB PLACEHOLDER ")+roles[i]+" "+(enemySequence+1);obj.transform.localScale=Vector3.one*3;
                 foreach(var collider in obj.GetComponentsInChildren<Collider>())Destroy(collider);
-                var state=new EnemyRoleState(roles[i],tuning);
                 var pilot=new RolePilotState(i,state,tuning);pilot.Reset(Flight.Position);
                 var view=new EnemyView{Id="wraith-"+enemySequence,CombatId=enemySequence++,Combat=state,
                     Pilot=pilot.Pilot,RolePilot=pilot,Position=pilot.Position,Visual=obj.transform};
                 view.Visual.SetPositionAndRotation(view.Position,pilot.Rotation*Quaternion.Euler(0,180,0));
-                view.RoleVisual=new EnemyRoleVisual();view.RoleVisual.Setup(view.Visual,state.Role,tuning);
+                view.RoleVisual=new EnemyRoleVisual();view.RoleVisual.Setup(view.Visual,state.Role,tuning,tripo);
                 enemies.Add(view);
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
                 if (view.CombatId == 0 && (replaced || dronePrefab != null) && SlotPhoto.Wants("dogfight.fighter"))

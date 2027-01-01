@@ -1,5 +1,13 @@
 # What comes next
 
+**December 30 · SD-197 · In progress.** [ECHO](../reports/2026-12-30-oscar-echo/README.md) connects the private setup and flight results to the Windows relay. Next check the same voice for a question and an actual maneuver with the adult account.
+
+**December 29 · SD-197 · In progress.** Keep the [local cockpit](../plans/OSCAR_ACTIONS.md) playable offline. Next verify the authenticated private Oscar, live speech latency and a real controller. Connect each subsequent destination to an implemented campaign checkpoint. No child cloud rollout before privacy and consent review.
+
+**December 28 · [Lenovo follow-up](../reports/2026-12-28-lenovo-pacing/README.md).** Retest LAGOON on a cold start, especially the Countdown at 44–45 seconds. The brighter Playground bank was the clearest navigation improvement among the previews. Time that view before changing the default. Keep the five description-based figures as a comparison set. Their rigs still lack facial animation.
+
+**December 28 · [Lenovo review](../reports/2026-12-28-daystar-films.md).** Review the matched clips before changing optional settings. The next Town art decision needs per-model views and live timings. The default routes and the Day 2 transition have passing Windows films.
+
 **SD-171 · Town Drive defaults.** [DAYSTAR on Windows](../reports/2026-12-28-town-drive-defaults.md) includes the road, turf and building detail by default. Both routes passed the driving minute. Keep the signal and Le Chalet contrast checks. Revisit the wet curb edge with the next residential pass and profile the original store transition. SD-169 house trials remain separate.
 
 **SD-153 · December 24, 2026.** [Sound design](../../tools/sound-design/README.md) can progress offline while Phase 0 stays first. After the opening, study the van door and cabin before moving on to Arena and flight.

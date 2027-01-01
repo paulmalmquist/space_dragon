@@ -1,0 +1,14 @@
+{
+  "Play/SpaceDragonStory_Data/Managed/SpaceDragon.Dogfight.dll": "dbb2b370531424bb5da1c065646d09903b06bfead92d6d2023fbb8f91394a2b1",
+  "Play/SpaceDragonStory_Data/Managed/SpaceDragon.FrontDoor.dll": "e7bc1d0c09bf21c8dfbf653ed385e0801ae50521c83ae2246d96fbf525f92f43",
+  "Play/OscarSpeech.exe": "f9641813b8ae15219bec4299d3582fe31c4f584ac097034059d9d457a7809c69",
+  "Play/SpaceDragonStory.exe": "3726509af94bdacbfe23f85da13109a7e70fb7d61913506e98690bd3208b2fd7",
+  "Play/SpaceDragonStory_Data/Managed/SpaceDragon.TownDrive.Runtime.dll": "9a7241902c94b169ab09ed8e221f47ded014106f500ff331a41f32139809b9f7",
+  "Oscar - Convai.cmd": "5527907e7d6c3ca6495cb37f5624db2ac3f85a98feaa35eed610927c922a5557",
+  "Voice/broker.py": "e90654ea123137e08e4bf973c4243bd5f1f5b747bf0b159374185595d083db28",
+  "Voice/character.json": "f24501896dbc03acc1d05cf73809b45399a1d3c1351edc28c6c3c8dfd43796e8",
+  "Voice/convai_http.py": "835680a0b00742f9cda811940eb8f3d2470093a54beab45ecb3f70b64a68a53a",
+  "Voice/create.py": "e263508a9bc70e2f4433b397a48e463899f5b8a3046d758d4c49b962d6165915",
+  "Voice/panel.py": "e628a5c3fe19ea66ad5f0f889c7c8e17dbc7b6f5676ee5ddd573862bcc1da5de",
+  "Voice/questions.json": "986f2e10b7f60ab8adf6a633e3b723813a45eeb5d6f2ed695bd199084b9f0d12"
+}

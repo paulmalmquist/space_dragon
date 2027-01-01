@@ -1,0 +1,45 @@
+3.351 1 PASS trial starts at Earth
+3.356 1 PASS live clock, synthetic only
+3.650 1 PASS non-silent synthesized input
+6.318 1 PASS non-silent Oscar reply
+7.985 1 PASS single exact synthetic recognition
+7.985 1 PASS correct action, no duplicate dispatch
+7.985 1 PASS single accepted completion
+7.985 1 PASS Oscar played with advancing AudioSource
+7.985 1 PASS idle after response
+7.985 1 PASS broker supplied response audio
+turn=1 known=1 replies=1 voicedDelta=1 responseEstimateMs=1048.74 toActionMs=-1.00
+8.017 2 PASS non-silent synthesized input
+10.767 2 PASS non-silent Oscar reply
+12.770 2 PASS single exact synthetic recognition
+12.770 2 PASS correct action, no duplicate dispatch
+12.770 2 PASS single accepted completion
+12.771 2 PASS Oscar played with advancing AudioSource
+12.771 2 PASS idle after response
+12.771 2 PASS broker supplied response audio
+turn=2 known=1 replies=1 voicedDelta=1 responseEstimateMs=779.07 toActionMs=-1.00
+12.798 3 PASS non-silent synthesized input
+15.833 3 PASS non-silent Oscar reply
+17.202 3 PASS single exact synthetic recognition
+17.202 3 PASS correct action, no duplicate dispatch
+17.202 3 PASS single accepted completion
+17.202 3 PASS Oscar played with advancing AudioSource
+17.202 3 PASS idle after response
+17.202 3 PASS physical roll arc and counter
+turn=3 known=1 replies=1 voicedDelta=1 responseEstimateMs=2090.92 toActionMs=172.70
+17.249 4 PASS non-silent synthesized input
+19.322 4 PASS non-silent Oscar reply
+29.222 4 PASS non-silent Oscar reply
+33.920 4 PASS single exact synthetic recognition
+33.920 4 PASS correct action, no duplicate dispatch
+33.920 4 PASS single accepted completion
+33.920 4 PASS Oscar played with advancing AudioSource
+33.920 4 PASS idle after response
+33.920 4 PASS charge, transit and arrival in order
+33.920 4 PASS one 2400 m fold to Market Moon
+turn=4 known=1 replies=2 voicedDelta=2 responseEstimateMs=763.78 toActionMs=211.19
+33.920 5 PASS four successful turns, only two maneuvers
+33.920 5 PASS at least two provider audio replies
+33.920 5 PASS uninterrupted cockpit and control returned
+requests=5 fallbacks=0 voiced=5 rollRad=6.2829 maxOffsetM=2.181 maxStepM=2400.90
+exit=0 reason=complete passed=39 failed=0 recognized=4 replies=5 folds=1 starts=2 location=market-moon seconds=33.922

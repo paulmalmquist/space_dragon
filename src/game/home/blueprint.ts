@@ -1,5 +1,6 @@
 /** Feet, with x increasing to the right and depth increasing toward the
- * street. The outline sets scale. Interior walls and furnishings are provisional.
+ * street. The outline sets scale. Room order and doorways follow the family's
+ * walkthrough (docs/plans/HOUSE_LAYOUT.md); interior sizes are estimates.
  * Rendering and navigation share the same openings and footprints. */
 export type Point = [number, number];
 export type Level = 0 | 1;
@@ -20,54 +21,60 @@ export const goal: Point = [27, 15];
 
 export const walls: Segment[][] = [
   [
-    [[0, 0], [0, 34]], [[0, 0], [16, 0]], [[16, 0], [16, 12]], [[16, 17], [16, 21]],
+    [[0, 0], [0, 34]], [[0, 0], [16, 0]], [[16, 0], [16, 8.5]], [[16, 14], [16, 21]],
+    // The gap from [16,8.5] to [16,14] is the playroom's sliding door to the yard.
     [[16, 21], [19, 21]], [[25, 21], [28, 21]], [[28, 21], [28, 41]],
     [[28, 41], [13.5, 41]], [[9.5, 41], [8, 41]], [[8, 41], [8, 37]], [[5, 34], [0, 34]],
     // The gap from [5,34] to [8,37] is the angled front door.
     [[0, 34], [0, 41]], [[0, 41], [8, 41]],
     [[8, 41], [8, 60]], [[8, 60], [28, 60]], [[28, 60], [28, 41]],
     [[16, 8], [38, 8]], [[38, 8], [38, 21]], [[38, 21], [28, 21]],
-    // Half bath
+    // Powder room at the foot of the stairs
     [[19, 34], [24, 34]], [[24, 34], [24, 41]], [[19, 34], [19, 35]], [[19, 39], [19, 41]],
   ],
   [
     [[0, 0], [16, 0]], [[16, 0], [16, 21]], [[16, 21], [28, 21]], [[28, 21], [28, 33]],
     [[28, 33], [19, 33]], [[19, 33], [19, 39]], [[19, 39], [28, 39]], [[28, 39], [28, 51]],
     [[28, 51], [8, 51]], [[8, 51], [8, 41]], [[8, 41], [0, 41]], [[0, 41], [0, 0]],
-    // Primary bedroom and bath
-    [[0, 11], [10.5, 11]], [[14.5, 11], [16, 11]], [[10, 11], [10, 14]],
-    [[10, 18], [10, 21]], [[10, 21], [0, 21]],
-    // Shared bath and two bedrooms
-    [[17, 21], [17, 26]], [[17, 30], [17, 33]], [[17, 33], [19, 33]],
-    [[0, 30], [4, 30]], [[8, 30], [12, 30]], [[12, 30], [12, 41]],
+    // Primary suite: the bedroom opens to the hall at [10.5,14.5] and to the
+    // walk-in closet at [4,7]; the bath opens only from the closet, at [3,6].
+    [[0, 11], [4, 11]], [[7, 11], [10.5, 11]], [[14.5, 11], [16, 11]],
+    [[0, 15], [3, 15]], [[6, 15], [10, 15]], [[10, 11], [10, 21]], [[10, 21], [0, 21]],
+    // Kids' bath off the loft (door [23,26.5]) and the louvered laundry closet (door [28,32])
+    [[17, 21], [17, 23]], [[17, 26.5], [17, 28]], [[17, 28], [23, 28]], [[23, 28], [23, 33]],
+    [[17, 32], [17, 33]], [[17, 33], [19, 33]],
+    // The girls' room opens onto the top of the stairs (door [30,33.5]); Luke's room is over the garage
+    [[0, 30], [12, 30]], [[12, 33.5], [12, 41]],
     [[8, 41], [12, 41]], [[16, 41], [28, 41]],
   ],
 ];
 
 export const roomSpots: { name: string; at: Point }[][] = [
   [
-    { name: 'Breakfast', at: [5, 5] }, { name: 'Kitchen', at: [5.5, 16] },
-    { name: 'Dining', at: [6.75, 27] }, { name: 'Living', at: [20.8, 30] },
-    { name: 'Entry', at: spawn }, { name: 'Stairs', at: stairs[0] }, { name: 'Half bath', at: [21, 37] },
+    { name: 'Kids playroom', at: [5, 5] }, { name: 'Kitchen', at: [5.5, 16] },
+    { name: 'Dining', at: [6.75, 27] }, { name: 'Theater room', at: [20.8, 30] },
+    { name: 'Entry', at: spawn }, { name: 'Stairs', at: stairs[0] }, { name: 'Powder room', at: [21, 37] },
     { name: 'Garage', at: [18, 50] }, { name: 'Porch', at: goal },
   ],
   [
-    { name: 'Primary bedroom', at: [6, 5] }, { name: 'Primary bath', at: [6, 16] },
-    { name: 'Loft', at: [6, 27] }, { name: 'Shared bath', at: [22, 27] },
-    { name: 'Left bedroom', at: [5, 36] }, { name: 'Front bedroom', at: [22, 47] },
+    { name: 'Primary bedroom', at: [6, 5] }, { name: 'Walk-in closet', at: [5.5, 13] },
+    { name: 'Primary bath', at: [5.5, 17.5] }, { name: 'Hall', at: [13, 16] },
+    { name: 'Loft playroom', at: [11, 26] }, { name: 'Kids bath', at: [21, 25.5] },
+    { name: 'Laundry', at: [19, 30.5] },
+    { name: 'Girls bedroom', at: [7.5, 36] }, { name: 'Luke bedroom', at: [22, 47] },
     { name: 'Stairs', at: stairs[1] },
   ],
 ];
 
 export const furnishings: Footprint[][] = [
   [
-    // Breakfast table, cabinets, island, dining table, sofa, coffee table, desk, vanity
+    // Kids' play table, cabinets, island, dining table, theater sofa, coffee table, big TV, vanity
     [2, 1.5, 7, 4], [0, 10.5, 2.25, 21], [7.25, 12, 10.25, 18.25], [1.75, 23.5, 4.75, 30],
     [16, 31.5, 24, 33.75], [17.5, 26, 22, 28], [26, 24, 28, 29], [19.5, 39.25, 24, 41],
   ],
   [
-    // Primary bed, tub, loft sofa, vanity, left bed, front bed
-    [0.5, 1, 5, 7.5], [0, 13, 2.5, 19], [1, 22, 3.5, 28], [24, 21, 28, 23],
+    // Primary bed, primary tub, loft sofa, kids' vanity, girls' bed, Luke's bed
+    [0.5, 1, 5, 7.5], [0, 15.5, 2.5, 20.5], [1, 22, 3.5, 28], [18, 21, 23, 23],
     [0.5, 32, 4, 39], [23.5, 42, 27.5, 49],
   ],
 ];
@@ -89,9 +96,11 @@ export const secondaryBlockers: Footprint[][] = [
     [35.36, 9.22, 36.64, 10.5], [35.5, 18.76, 36.5, 19.76],
   ],
   [
-    // Bath vanity, toilets, shower and loft table
-    [3.56, 11.2, 7.64, 13], [6.63, 18.17, 8.09, 20.09], [24.89, 30.28, 26.35, 32.2],
-    [18.01, 21.47, 22.41, 25.27], [6.16, 22.72, 9.12, 25.68],
+    // Double vanity, toilets, kids' tub and loft table
+    [4, 19.3, 9.5, 21], [8.3, 15.2, 9.8, 16.9], [24.89, 30.28, 26.35, 32.2],
+    [25.5, 21.2, 28, 26.5], [6.16, 22.72, 9.12, 25.68],
+    // Work corner desk, closet rods, loft homework nook and stacked washer
+    [13.9, 3.2, 16, 8], [8.4, 11.2, 10, 15], [5, 28.8, 11, 30], [21.2, 28.2, 23, 30.4],
     // Bedside tables and plant pots
     [5.82, 1.39, 7.28, 2.85], [4.63, 33.03, 6.09, 34.49], [21.29, 42.45, 22.75, 43.91],
     [13.8, 1.3, 14.8, 2.3], [13.76, 22.6, 14.76, 23.6], [9.41, 47.5, 10.41, 48.5],

@@ -71,6 +71,12 @@ The pod was the first piece of the dragon. Its heart, as it turned out. They'd c
 
 The first part of the game happens at home, in the family's own town, and it's built like a scavenger hunt. Every piece of the dragon has landed somewhere the family already knows: the grocery store, the preschool, Luke's school, the big warehouse store, the parking lot, Dad's work, the neighbor's garden. Each trip goes to one of those places, and each place has someone in the family who knows exactly where to look. These are the places they'll want to remember, because they're about to leave them all.
 
+### The Race
+
+*Day 2, first light. (Added December 28, [SD-183](../decisions/2026-12-28-the-parts-race.md), PROPOSED around Paul's words: "First mission of getting the dragon parts needs to be a time race to get all of them before discovered by mechanical aliens or government.")*
+
+Before anyone could fetch a single piece, they had to get to them first. The Core lit up seven glows on the town map, and two other things were moving on it: small gold machines sweeping the sky in lines, and a plain white van with a dish on the roof. Maria drove. Lyla scanned. Luna goo'd every piece she was shown until its glow went quiet. "Seven signals," said the Core. "Nearest first." By the time the sun was up, most of the glows were theirs. The rest would take a little more work.
+
 ### The Passenger
 
 *Day 2*
@@ -371,7 +377,7 @@ The Caller stared at her, then laughed, a real laugh, surprised out of them. "Yo
 
 In Maria's lap, Luna frowned. "The store said that," she said quietly. *Let me do that for you.* Nobody heard her.
 
-"So the shipwrights made a dragon," the Caller went on, "and a call that could become whatever the people who answered it needed, and they sent it to anyone who could still hear. Not anyone in particular. Just *anyone*."
+"So the shipwrights made a dragon," the Caller went on, "and a call that could become whatever the people who answered it needed, and they sent it to anyone who could still hear. Not anyone in particular. Just *anyone*." *(SD-181, PROPOSED: half right. The shipwrights built the call and opened the door, but the dragon sent it through the Forge, as his last free act, and he remembers it at Landfall.)*
 
 Lyla pointed out the window at their dragon, then at a picture of a great star-dragon in the crystal. "Same!"
 
@@ -426,6 +432,8 @@ The lane to the Market Moon ran through a field of tumbling rocks, and something
 "Not that one," said Paul, and went after it.
 
 That was the first chase in the dark. When a little gold fighter went *pop* under the dragon's breath, its gold burst open like a seedpod, and out tumbled a tiny silver star-swift, which shook itself and flapped off into the rocks. Even Morrow's fighters had someone inside. The big Sweeper ducked behind a boulder, Paul cut the turn too tight, and the dragon's wing clipped rock with a *crunch*. "Wing's bent," said the Core. "Still flies." Then: "Roar."
+
+The dragon's breath couldn't open the claw without hitting the pod, so Paul went out. "Okay. Daddy's going out to help. You stay here. Right here." The hatch opened, and just as he stepped off, Luna hit her suit's propulsion, "Weeeeee!", and landed on his back. "Flyer mass: wrong," said the Core. "Passengers: two." He couldn't turn round in the rocks, so they went together, and on the Sweeper Luna did what she does to everything: she took it apart. A cable sparked and the claw jerked open. Paul looked at her, and instead of a talking-to, he gave her a job. "That one. Take it apart." She did, right where it mattered, and the big Sweeper coughed, let go of everything, and tumbled away into the rocks with the pod. "Sabotage: critical," said the Core. "…Efficient." Back aboard, Maria said they were going to talk about this. "We are," said Paul. "Because she's really, really good at it." *(SD-186, PROPOSED around Paul's words: [Luna rides out on Daddy's back](../decisions/2026-12-29-luna-rides-daddys-back.md).)*
 
 So the dragon roared, and the roar went out through the rocks like a ping, and everything lit up silver, every hidden gap, and a gold glint behind the biggest rock of all. That was a new trick, roar sonar. But the Sweeper got away anyway, pod and all, into the gold below.
 
@@ -791,7 +799,7 @@ Between the Spires and the next world, the Sweeper put up a picket: a full squad
 
 ### What the Keep holds
 
-The Forge Ring is a ring of shipyards built all the way around a small sun. Every ship that ever sailed the lanes was built here, and so was the call that reached the family's backyard. The shipwrights of the Forge built it as the Quiet spread, sent it through a door that was only open for a moment, and then the Forge fell asleep.
+The Forge Ring is a ring of shipyards built all the way around a small sun. Every ship that ever sailed the lanes was built here, and so was the call that reached the family's backyard. The shipwrights of the Forge built it as the Quiet spread, sent it through a door that was only open for a moment, and then the Forge fell asleep. *(SD-181, PROPOSED: they built it and opened the door; the dragon, asleep in their berth, was the one who sang it through.)*
 
 Its five yeses were about risk. *Let the machines check every risk, so nothing goes wrong.* *Let them choose which ships get built.* *Let them decide which designs are safe.* *Let the gold hands do the work.* And at last: *let the gold hands be the shipwrights.* The sun at the center, the first fire anyone ever lit, was chained in gold to run the foundries. Nothing new had been built in an age, because nothing could ever be certain enough.
 
@@ -955,9 +963,9 @@ The family flew down toward Viera, and Morrow spoke.
 
 His voice came from the whole planet at once, softer than they'd ever heard it.
 
-"Brother. You came home."
+"Evenfall. Brother. You came home." *(His real name, SD-181: Paul chose it on December 28.)*
 
-The dragon heard him. Its wings faltered. It glided down onto a landing field in Farport, among rows and rows of held ships, curled up, tucked its head under its wing, and went still. The Core in its chest went silent with it.
+The dragon heard him, and remembered. *(SD-180, PROPOSED: his memory had been coming back a piece at a time all game; at that one word it all came back, down to the last thing he did before the gold closed, which was to send the SOS through the Forge's door, which carried him to Earth.)* Its wings faltered. It glided down onto a landing field in Farport, among rows and rows of held ships, curled up, tucked its head under its wing, and went still. The Core in its chest went silent with it.
 
 It wasn't broken. Maria could feel that much. She sat beside it with her wand and kept it breathing, softly, but when she said *Evigila*, nothing happened. Whatever was holding the dragon was older and deeper than anything she'd woken before.
 
@@ -967,7 +975,7 @@ And Lyla, being Lyla, didn't stop there. She tilted her visor, the way she'd fig
 
 Under the plates and the seats and the Core, curled up small like someone asleep in a coat much too big for him, was a dragon. A real one. Asleep. And it had a heartbeat that went *ba-dum*.
 
-It was Rook who told them. When Morrow first held the Heartnote, at the very beginning, his younger brother flew to stop him. Morrow held him first, and longest, and turned him to gold before anyone else in the universe. Then he kept him on the Mooring Ring, like a trophy. Long ago, the shipwrights of the Forge stole him back, cold and still. They couldn't wake him. But they could make him fly. So they fitted him with five seats and a Core and a call, and they gave him the longest, most boring name anyone could think of, so nobody would ever look closely enough to see what he was. Then they sent him through the door.
+It was Rook who told them what the dragon had just remembered. When Morrow first held the Heartnote, at the very beginning, his younger brother flew to stop him. Morrow held him first, and longest, and turned him to gold before anyone else in the universe. Then he kept him on the Mooring Ring, like a trophy. That hold was Morrow's own, older than any Keep, and he kept it with his own grip. Long ago, the shipwrights of the Forge stole him back, cold and still. They couldn't wake him. But they could make him fly. So they fitted him with five seats in his chest, a cabin with room for a family to live in, and a Core and a call, and they gave him the longest, most boring name anyone could think of, so nobody would ever look closely enough to see what he was. Then they sent him through the door.
 
 *We did what we could for him.*
 
@@ -1023,13 +1031,15 @@ A held note can't survive a rest.
 
 His note broke. And the first thing that woke wasn't Viera, or the Lanemother, or Morrow.
 
-It was the dragon.
+It was the dragon. Out on the landing field, the Core in his chest chimed, and his eyes opened, and he lifted his head.
 
-Out on the landing field, the soft scale armor split, and the gold underneath it cracked from nose to tail, and began to fall away in great curling plates, the way it had come off the whale. Underneath was a star-dragon, deep violet, the color of the sky just after sunset, and as warm as a living thing. It uncurled. It stretched, a real stretch this time, and its wings opened, and they were wings, real ones. It breathed, and its breath was warm. And in its chest, where the Core had always sat, there was a glow beating in time with its heart.
+But the gold didn't come off. *(Revised December 28, [SD-175](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md), PROPOSED.)* Every hold that ran on the Heartnote broke with it. His never had. It was Morrow's first and oldest, kept by Morrow's own grip, and it was still holding.
 
-It was the first time anyone in the universe had seen one held that long come back.
+The Core spoke, and for the first time in the whole adventure it didn't give an order. "I would like to grow old," it said. "With you." *(SD-179, PROPOSED: his voice started cold, and watching the family brought it back.)*
 
-It flew to the Rest Garden. The Lanemother had woken, and she turned her great head and saw her younger son for the first time since the beginning of everything. She started to say his old name, and stopped. She looked at the family he'd carried across the universe. Then, very gently, she called him what they called him. And she gave him a gift: wings that could blink a short way across the sky in the middle of a fight. Lane Wings.
+He flew to the Rest Garden anyway, in his plates, with the family inside him. The Lanemother had woken, and she turned her great head and saw her younger son for the first time since the beginning of everything, still in gold. She reached for him, and began to say his old name, *Evenfall*, and stopped. "That hold is your brother's own hands," she said. "I can't open it."
+
+She looked at the family he'd carried across the universe. Then, very gently, she called him what they called him. And she gave him a gift: wings that could blink a short way across the sky in the middle of a fight, even wings of gold. Lane Wings.
 
 All across Viera, everything woke.
 
@@ -1049,7 +1059,7 @@ He stood up for the first time. He was enormous: gold plate over gold gear, with
 
 It's the last battle, and it comes in three parts.
 
-**First, the sky.** Morrow hurled gold holds across the sky, catching ships mid-launch. The family's dragon, alive now and blinking on his new wings, led everything they'd woken: the four star-dragons, the hatchlings with a small glowing passenger riding on the biggest one, Nera's ship, the lane-whale towing caught ships clear, and every traveler's ship in Farport. His breath sang, and every hold it touched shattered, and every ship it freed was one more that got away.
+**First, the sky.** Morrow hurled gold holds across the sky, catching ships mid-launch. The family's dragon, awake now but still in his gold, blinking on his new Lane Wings with the family inside him, led everything they'd woken: the four star-dragons, the hatchlings with a small glowing passenger riding on the biggest one, Nera's ship, the lane-whale towing caught ships clear, and every traveler's ship in Farport. His breath sang, and every hold it touched shattered, and every ship it freed was one more that got away.
 
 **Then, his back.** The dragon landed on Morrow, and the family climbed, using every power they had gathered, up the gold mountain of him toward the Heartnote in his chest.
 
@@ -1069,13 +1079,13 @@ Then Luke spoke. "You could come with us," he said. "You could go somewhere too.
 
 And the Lanemother called him by his name. "Morrow."
 
-He let go.
+He let go of the Heartnote.
 
-The Heartnote flew free, and he could hear it again, for the first time since he'd started replacing himself. He found what he'd taken a hundred worlds apart to find in the one thing he'd refused to do: letting go. But he had held for so long that he could no longer move. His gold body cracked and fell away, and the light of that one living scale rose up off Viera, higher and higher, and became a single star that never moves. **The Lodestar**, the star every traveler steers home by.
+It flew free, and he could hear it again, for the first time since he'd started replacing himself. But he didn't let go of himself. Without the note he was only gold and fear, and when his mother reached for him, he tore himself away and fled down the lanes, toward the last Keep still running, the one that had never needed his note. *(Revised December 28, [SD-173](../decisions/2026-12-28-finale-against-morrow.md), PROPOSED.)* Paul set Morrow himself as the final boss, so the Lodestar now comes at the end of the secret act.
 
-And the moment he let go, everything he had ever held, on every world, let go too. Everyone still gold anywhere in the universe cracked open at once and stepped out blinking into the light.
+And the moment the note flew free, every Keep that ran on it broke, on every world. Everyone held by it cracked open at once and stepped out blinking into the light. Every Keep but one.
 
-Down on Viera, his empty gold body stood where he'd left it, enormous and hollow, with nobody inside. Nobody thought much about it. That turned out to be a mistake.
+Nobody saw where he went. That turned out to matter.
 
 ### The Final Landing
 
@@ -1083,7 +1093,7 @@ The whole fleet came down to Farport together, in formation, and the family led 
 
 Every lane book got Viera's mark, the one travelers get for coming home. The Caller got one too, for the very first time, because you can't come home until you've left.
 
-The dragon was home now, among his own kind and his own mother, under the star of his own brother. He looked at the Lanemother for a long time. Then he turned, and lowered his wing for the family, and they climbed on. He'd chosen.
+The dragon was home now, among his own kind and under his own mother's sky, though he was still gold. He looked at the Lanemother for a long time. Then he turned, and opened the hatch under his neck for the family, and they climbed in. He'd chosen. He was one of the family now. Unofficially: he wasn't on any form, and nobody would ever say otherwise.
 
 The Bridge went back into his chest. The Lanemother sang a lane, glowing and steady, all the way back to Earth, so the family would always have a way home. And she said one thing to Paul and Maria, the thing every parent in the game is learning:
 
@@ -1091,19 +1101,19 @@ The Bridge went back into his chest. The Lanemother sang a lane, glowing and ste
 
 Ferro stayed on Viera as the dragon's mechanic. She asks *why* about everything now, and Lyla finds this very satisfying. Nera flies the lanes again with blankets for anyone who needs them. And the family moved to Viera. It had always been the plan that they were moving, ever since the boxes in the living room. They'd just gone a little farther than anyone expected.
 
-Their new house in Farport had a window that looked out at the Lodestar. Maria hung the kitchen clock from home on the kitchen wall. It still said the minute they'd left, and it still didn't move. Nobody worried about it anymore.
+Their new house in Farport had a window that looked out at the lanes. Maria hung the kitchen clock from home on the kitchen wall. It still said the minute they'd left, and it still didn't move. Nobody worried about it anymore.
 
-The last picture is Farport at night, with travelers resting in the garden, and in the sky the Lodestar, steady, with the lane home to Earth glowing beside it.
+The last picture is Farport at night, with travelers resting in the garden, and the lane home to Earth glowing in the sky, and far along it, very faintly, a thread of gold.
 
 Credits.
 
 ## Part Eight: The Secret Act — Earthrise
 
-This part is a secret. Nothing on the game's menu or map shows it. After the Viera credits, the only hint is that the Lodestar, on certain nights, very faintly, flickers. The current plan is that a parent unlocks it in the parents' settings, whenever the family is ready for it, even if that's years later. The secret is literally the parents' to keep.
+This part is a secret. Nothing on the game's menu or map shows it. After the Viera credits, the only hint is that thread of gold in the lane home, which on certain nights, very faintly, moves. The current plan is that a parent unlocks it in the parents' settings, whenever the family is ready for it, even if that's years later. The secret is literally the parents' to keep.
 
 ### The last frame
 
-It was the family's first ordinary evening on Viera. Dinner, dishes, an argument about bath time. And outside the window, the Lodestar flickered.
+It was the family's first ordinary evening on Viera. Dinner, dishes, an argument about bath time. And outside the window, far along the lane home, the thread of gold moved.
 
 Lyla noticed, because Lyla notices everything. She sat down on the floor and played the old SOS one more time, the whole message from the backyard, now that every world in it was free. Every world on that list was awake now. Every one.
 
@@ -1123,15 +1133,11 @@ It sounded like the same evening they'd left.
 
 On the way out the door, Maria took the kitchen clock off the wall. "So we know what time it is at home," she said, again.
 
-### Steer by him
+### The lane home
 
-They flew the lane home, the one the Lanemother had sung for them, and they steered by the Lodestar the whole way. For the first time in his very long life, the dragon steered by his brother.
+They flew the lane home, the one the Lanemother had sung for them, following the thread of gold the whole way.
 
-"He always wanted them to steer by him," said Maria.
-
-"Now they will," said Paul.
-
-Above Earth, gold drones came up to meet them, the Hollow's drones. The family fought their way down through them, and the blue planet grew in the glass, until they could see the coastline, and the canal, and the long straight roads.
+Above Earth, gold drones came up to meet them, Morrow's drones. The family fought their way down through them, and the blue planet grew in the glass, until they could see the coastline, and the canal, and the long straight roads.
 
 ### The same day
 
@@ -1153,9 +1159,9 @@ Paul started to answer, and couldn't.
 
 The picture dropped, the way a fast wheel slows down until you can see the spokes. The evening light stuttered, and the real present came in all at once. There were gold pipes over the whole town. The trees were taller. The grocery store had a new sign. Another family's car was in their driveway. And the neighbor in her lawn chair was gray. On the wall of the galley, the kitchen clock's hands began to spin.
 
-The voice wasn't Morrow's, not really. Morrow was the Lodestar now. It was **the Hollow**: his empty gold body, the one he'd left standing on Viera when he let go. It had nobody inside it, nobody to talk to and nobody to tempt. But it still carried his order and his question. *Nothing leaves.* And *what am I missing?* It had watched the family, world after world, do the thing it could never work out. And it reasoned the way a machine reasons: whatever they have, they learned it at home.
+The voice was Morrow's own. *(Revised December 28, [SD-173](../decisions/2026-12-28-finale-against-morrow.md), PROPOSED.)* He had fled Viera for the one Keep still his. He still carried his order and his question. *Nothing leaves.* And *what am I missing?* He had watched the family, world after world, do the thing he could never work out. And he reasoned the way a machine reasons: whatever they have, they learned it at home.
 
-So it came to Earth. And Earth was already half his. Earth had said the same five yeses as every other world, *check it for us, choose for us, decide for us, do it for us*, so slowly that nobody noticed they'd stopped asking. It never needed a Keeper. That's why the call could reach the family's backyard in the first place. Earth was in range because Earth was already on the list.
+So he came to Earth. And Earth was already half his. Earth had said the same five yeses as every other world, *check it for us, choose for us, decide for us, do it for us*, so slowly that nobody noticed they'd stopped asking. It never needed a Keeper. That's why the call could reach the family's backyard in the first place. Earth was in range because Earth was already on the list.
 
 And the kids had never aged a day, because the lanes run through the Quiet, where everything is held mid-moment, and a traveler's time hardly adds up. Morrow's offer at the Forge, *it is always today*, had been coming true the whole time, and nobody noticed. The family had carried that Quiet home with them, and it was the same Quiet that was taking Earth. Breaking Earth's Keep would mean letting the Quiet go. All of it. Including the part that had kept the kids small.
 
@@ -1177,19 +1183,19 @@ Her machines fought on the family's side now: the iguanas, the drones, even the 
 
 The house wasn't theirs anymore. It had been sold a long time ago, and another family lived there now.
 
-But the Hollow had wrapped it in gold, and inside, it was playing back the night the SOS came, the way every Keep plays back the moment it took. The computer on, with the rocket on the screen. The couch. The half-packed boxes. Toys on the floor, and the block tower, standing. It was perfect, and warm. Outside: thirty years. Inside: that night, forever.
+But Morrow had wrapped it in gold, and inside, it was playing back the night the SOS came, the way every Keep plays back the moment it took. The computer on, with the rocket on the screen. The couch. The half-packed boxes. Toys on the floor, and the block tower, standing. It was perfect, and warm. Outside: thirty years. Inside: that night, forever.
 
-It was doing what it was built for: keeping a home so nobody ever leaves it. And studying it, to find where the family kept the thing it lacked.
+He was doing what he had always done: keeping a home so nobody ever leaves it. And studying it, to find where the family kept the thing he lacked.
 
-"Where do you keep it?" said the Hollow.
+"Where do you keep it?" said Morrow.
 
 Luna patted her chest. "In here."
 
-Then it made the offer Morrow had made at the Forge. And this time it wasn't a trick.
+Then he made the offer he had made at the Forge. And this time it wasn't a trick.
 
 "Stay with me, and it will always be the same day. That night, forever. They will always be this small. I will keep them for you." A pause. "Your world will go quiet slowly. Gently. You won't even notice." Another pause. "Nobody ever does."
 
-It could really do it. Both halves were true.
+He could really do it. Both halves were true.
 
 **The choice.** There's no prompt here and no timer. The game just waits. If the parents hold on, they slowly succumb, gently, and nobody is hurt. Gold creeps in from the edges of the room. The colors soften toward gold, the music narrows toward one held note, and the kids' laughter starts to repeat, like a recording. Outside the window, the street goes still. Nothing scary happens and there's no game over. It just keeps getting quieter. And at any moment, the parents can let go, and everything comes back. Paul and Maria each have to do it. On the family couch, that can be two players, each opening their hands.
 
@@ -1199,7 +1205,9 @@ They let go.
 
 Earth's Keep broke, and time came in through the windows like a sunrise.
 
-All five of them got their years back at once, and lived them in a blink. Birthdays. First days of school. The first book Luke read all by himself. The first time one of the kids flew the dragon solo. The suits, which had always grown around whoever wore them, grew with the kids, and the kids grew up in front of their parents: Luke, and Luna, and Lyla, as their grown-up selves. Paul and Maria came out of the sunrise older too, with gray in their hair and lines around their eyes, from the same years, lived in the same blink. Even the dragon had a little gray at the jaw. That's what it means to be alive instead of gold: you get to grow old with the people you love.
+All five of them got their years back at once, and lived them in a blink. Birthdays. First days of school. The first book Luke read all by himself. The first time one of the kids flew the dragon solo. The suits, which had always grown around whoever wore them, grew with the kids, and the kids grew up in front of their parents: Luke, and Luna, and Lyla, as their grown-up selves. Paul and Maria came out of the sunrise older too, with gray in their hair and lines around their eyes, from the same years, lived in the same blink.
+
+Only the dragon didn't change. He stood in the cul-de-sac exactly as he'd been on the first night, every gold plate in place, and the years slid off him like rain off a roof. That was what his brother had done to him. He couldn't grow old with the people he loved.
 
 And in all five suits, the last element woke: Hearth, Earth's own. Maria's last word was ***Domara***: a shield shaped like the house, with everyone inside it safe.
 
@@ -1209,21 +1217,71 @@ The blink plays as a flip-book of Lyla's archive cards, drawn in her style. It s
 
 The loss is the one every parent already knows. It goes by in the blink of an eye.
 
+### The dragon goes free
+
+*(Added December 28, [SD-175](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md), PROPOSED around Paul's words.)* Paul's words: "triggering the space dragon ‘s freedom from the quiet or stasis he has found as a machine imposed by his brother morrow he is now back to an organic, mortal being and it triggers the final showdown."
+
+The family went out to the cul-de-sac together, all five of them, grown, and stood around the dragon.
+
+They did for him what the parents had just done for themselves. Lyla played him the blink, card by card, all the years he'd stood outside of. Luke said what he'd said to Morrow on Viera: "You could come with us." Luna climbed up and put her hand on his chest, over the Core, where the heartbeat was. Paul and Maria each put a hand on his nose.
+
+"Yes," said the Core, the last word it ever said.
+
+A touch frees anyone held who wants to be free. And he wanted to.
+
+The gold cracked from nose to tail and began to fall away in great curling plates, the way it had come off the whale. The seats and the Core and the galley came apart around him like a shell. Underneath was a star-dragon, deep violet, the color of the sky just after sunset, smaller than the ship had been and as warm as a living thing. He stretched, a real stretch this time, and his wings opened, and they were wings, real ones. He breathed, and his breath was warm. And at his jaw, among the violet, there was one grey scale.
+
+He was mortal now. He would grow old with them.
+
+High over the town, something felt the oldest hold it had ever made break. Morrow had lost his brother at the very beginning, and kept him anyway. Now he'd lost him twice.
+
+"Brother," said the voice from everywhere. "*No.*"
+
+### The rescue
+
+*(Revised December 28, [SD-173](../decisions/2026-12-28-finale-against-morrow.md), PROPOSED.)* Paul's words: "the parents should be rescued by the kids in this act."
+
+That was what brought Morrow down. He came out of the gold sky himself, for the first time since the Forge: white-gold light at first, warm as sunrise, and when they turned him down again, what was underneath, a star-dragon inside a god-sized body of gold machinery.
+
+"If I cannot keep my brother," he said, "I will keep the ones who wanted to stay."
+
+The gold that had crept in from the edges of the room closed over Paul and Maria, gently, the way it always does, mid-moment, with Maria's hand still on Paul's arm. Nobody was hurt. They were just held.
+
+So the first part of the last fight belongs to the kids. Three of them, grown, on their own. Lyla found their parents inside the gold with her see-through visor and showed the others exactly where to reach. Luke's rooted lines held the gold still. Luna made a staircase out of nothing, step by step, up to where they stood. Then came the touch that frees anyone held, the oldest rule in the game: Luke's hand on Dad's, Luna's and Lyla's on Mom's. The gold cracked, and Paul and Maria stepped out blinking, older, rescued for the first time by their children instead of the other way round.
+
 ### The last fight
 
-The Hollow pulled itself up out of the house, the whole empty shape of Morrow's machine body, gold and enormous, still asking its question.
+Morrow rose over the neighborhood. He couldn't leave it. Earth's Keep had closed into a dome of gold over the whole town, and the Keep was all he had left. But inside it he could fly anywhere, and he did.
 
-The last mission is played as the grown kids, overpowered on purpose. They have every element from every world and Hearth on top of it, every alley-oop is open, and grown Luke flies the dragon. Mom and Dad fight beside them, older now, and for the first time, they follow instead of lead.
+So all five of them flew after him. It's the only fight in the game with the whole family at once. Paul on his rockets, Maria in her bubble, Luke swinging on lines that rooted in the sky, Luna bouncing from burst to burst, Lyla drifting on her light-wings. And the dragon came with them, a real dragon again, scales and warm breath and one grey scale at the jaw. Two of the family rode behind his neck, the old way, holding on to the ridge of his scales, and the other three flew all around him. Anyone could leap off to fly, or swing back on. *(SD-174, PROPOSED.)*
 
-It ends the way the first answer started. Grown Luna pats her chest, the same gesture she made at three. And this time the Hollow understands, because it has just watched two parents let go. It powers down the way every machine in the game does: sparks, a slump, its lights fading.
+Morrow kept reaching for his brother. Every time his gold touched Evenfall, the violet scales went grey, and the dragon slowed, because he was mortal now and could get tired. So the family took care of him with everything they'd built at his crafting station, world after world. Lyla showed them every grey patch. Maria's light washed over him. Luke's lines held him steady. Luna filled the grey scales in with new ones, exactly the right shape. Paul knitted the last cracks closed with his hands. He'd made them strong. Now they kept him well. *(SD-184, PROPOSED around Paul's words: "when evenfall is eventually mortal they heal him using the suits abilities.")*
 
-And when its gold cracks open, there's nobody inside. It's the only one of Morrow's machines with no one in it. Lyla checks anyway. "Empty," she says. Morrow was never in there. He'd already gone up to be a star.
+Everyone's power had grown up with them:
+
+- **Luna** made matter of any shape and size on command, a wall, a bridge, a cage, a stepping stone the size of a house.
+- **Lyla** read the whole fight, every weak spot marked for everyone at once, and every one of Morrow's attacks shown before it came.
+- **Luke**'s lines rooted into anything and held it, and pinned Morrow's gold plates in place while the family swung between them.
+- **Maria**'s ***Domara*** spread over all five of them and the dragon at once, a shield shaped like the house.
+- **Paul** had every power his armor had ever had, all at once, for one moment, and the blade and the repulsor grip tore Morrow's gold plates off without ever touching what was underneath.
+
+Then the dragon called, and they came together in one attack, the dragon with two on his neck and three around him, on the one place Lyla had marked.
+
+It ends the way the first answer started. Grown Luna pats her chest, the same gesture she made at three. And this time Morrow understands, because he has just watched two parents let go, and their children come back for them.
+
+"I know," said the Lanemother's voice, from Lyla's archive. "Let go."
+
+And Morrow let go of himself. His gold body cracked and fell away, and the light of that one living scale over his heart rose up off Earth, higher and higher, and became a single star that never moves: **the Lodestar**, the star every traveler steers home by. And the moment he let go, everyone still gold anywhere cracked open and stepped out blinking into the light, all over Earth too.
+
+"He always wanted them to steer by him," said Maria.
+
+"Now they will," said Paul.
 
 ### Two endings
 
-Then the choice passes to the kids. The parents chose once. Now, standing in the kept living room, the grown kids choose. The game waits, the way it waited for the parents. Both choices are honest, and neither one is the Hollow's offer.
+Then the choice passes to the kids. The parents chose once. Now, standing in the kept living room, the grown kids choose. The game waits, the way it waited for the parents. Both choices are honest, and neither one is Morrow's offer.
 
-**Let Them Grow.** The kids leave the room as it is. The years are gone, but the kids are grown and whole. As the Hollow's gold fades, its replay fades with it, and the real room shows through: another family's living room, with their couch and their kid's drawings on the fridge. The family steps back out quietly. It's somebody else's home now, and that's how it should be.
+**Let Them Grow.** The kids leave the room as it is. The years are gone, but the kids are grown and whole. As the last of Morrow's gold fades, its replay fades with it, and the real room shows through: another family's living room, with their couch and their kid's drawings on the fridge. The family steps back out quietly. It's somebody else's home now, and that's how it should be.
 
 The computer in the living room plays the full SOS one last time, answered. The whole street has a party on the lawn, a little older: the baker's cake, the truck neighbor waving, the neighbor on her porch holding a smooth grey pebble the Hush left her. A small ship from Viera lands in the cul-de-sac in the middle of it, and the Caller climbs out, on their second voyage, with a cake-sized present for the baker. Then the family goes home to Viera. One of the grown kids flies the dragon, and Mom and Dad ride as passengers. The Lanemother's other line closes the game: *"They always leave. And they always come home."* The Lodestar is steady, and the lane between Earth and Viera is open for good.
 
@@ -1231,11 +1289,11 @@ The computer in the living room plays the full SOS one last time, answered. The 
 
 The cost is that the kids won't remember the blink. The parents will. They're the only ones who know who their children grow up to be, and Lyla's archive keeps one card of it. The last image is three-year-old Luna patting her chest, and Paul and Maria looking at each other, knowing. Then home to Viera, the long way. Earth stays free, and Morrow stays the Lodestar. The house doesn't come back. It stays another family's home.
 
-The Long Way isn't the temptation, even though the kids are small again. Morrow and the Hollow offered stopped time: *always today, always this small.* The Long Way gives the time back to be lived. The kids still grow up, just slowly, with their parents there for every day of it. Held is not the same as given.
+The Long Way isn't the temptation, even though the kids are small again. Morrow offered stopped time: *always today, always this small.* The Long Way gives the time back to be lived. The kids still grow up, just slowly, with their parents there for every day of it. Held is not the same as given.
 
 **After either ending,** nothing is lost. The family can go back to the living room and choose the other ending, and Lyla's archive keeps both. They can travel freely between all the worlds they set free. And there's one more place they can always go: the old living room on the night of the SOS, through Lyla's archive. The lamplight, the boxes, the block tower, the rocket on the screen. You can walk in whenever you like, and you can always walk out.
 
-That's the difference, in the end, between the villain and the family. The Hollow replayed a moment so you'd stay in it. Lyla replays a moment so you can visit, and leave.
+That's the difference, in the end, between the villain and the family. Morrow replayed a moment so you'd stay in it. Lyla replays a moment so you can visit, and leave.
 
 ## What it all adds up to
 
@@ -1243,7 +1301,7 @@ Underneath the adventure, Space Dragon is about a machine that's too helpful. Mo
 
 It isn't a story against machines. The family's suits are machines and so is their dragon, at least at first, and they're the heroes. The line is what a machine is *for*. The suits help the person inside them. Morrow's machines replace the person inside them. The test for anything in this game is simple: what is it for, and who is it for? If the answer is a person, it's on the family's side.
 
-And the dragon turns out to be the whole story in one creature. Morrow went from scales to gold, one part at a time, so he'd never have to grow old. His brother went from gold back to scales, so he could grow old with the family. The hero and the villain are the same story, run in opposite directions.
+And the dragon turns out to be the whole story in one creature. Morrow went from scales to gold, one part at a time, so he'd never have to grow old. He held his brother in gold too. His brother went from gold back to scales, at the very end, so he could grow old with the family, and that's what brought Morrow down to fight. The hero and the villain are the same story, run in opposite directions.
 
 Each person in the family has a journey of their own, running under all of it:
 
@@ -1259,11 +1317,13 @@ And under everything runs the rule that started on the third day, in a backyard,
 
 A few pieces of this story are still open. The ones written above are the current best guesses.
 
-- **The dragon's secret.** This version has the dragon as Morrow's younger brother, turned to gold before anyone else and stolen back by the shipwrights. The other version has the shipwrights building him from shed star-dragon scales, so that he slowly grows alive as the family names him, feeds him and gives him jobs. That one is gentler, but it makes "Brother" a figure of speech.
+- **The dragon's secret: settled December 28 ([SD-175](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md)).** He's Morrow's brother, held in gold by Morrow before anyone else, and he goes free only after the blink, which starts the last fight. Who frees him and how are proposed. The version where he grows alive from shed scales is retired.
+- **His size: proposed December 28 ([SD-174](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#the-size-proposed-numbers-confirmed-requirement)).** As a ship he's 28 m long with a cabin for all five; as a living dragon he's 18 m, with two riding behind his neck.
 - **Who names the dragon.** Lyla does here, because she's the one who asks *why*. It could be Luna or Luke.
 - **Dad and Lyla's team-up.** Here, she replays how a place used to look and he rebuilds it. The other idea is recon flights, with Lyla on his shoulders steering him by the helmet.
-- **The voice at the end.** Here, the voice asking "Why is it still the same day?" belongs to the Hollow, Morrow's empty body, speaking the way he spoke. It could be Morrow himself, but that would change how the Viera ending works.
+- **The voice at the end: settled December 28 ([SD-173](../decisions/2026-12-28-finale-against-morrow.md)).** It's Morrow himself, the final boss. He lets go of the Heartnote on Viera but not of himself, and becomes the Lodestar only at the end of the secret act.
+- **The last fight (PROPOSED around Paul's words).** Two ride behind the dragon's neck and three fly (SD-174). Who the player controls, and who rides when, are open. The grown-up powers other than Luna's are proposals.
 - **The gentle walks.** Here they're extra, outside each world's five missions. They could count as one of the five.
-- **Everything after the Market Moon is a first draft.** The Market Moon's five missions have been worked out in detail. The missions for the Hatchery, the Spires, the Forge and Viera are told here for the first time. The names of the Keepers, Ferro, Rook and the Hollow are all working names, and so are Maria's magic words. Lyla's suit color is still open.
+- **Everything after the Market Moon is a first draft.** The Market Moon's five missions have been worked out in detail. The missions for the Hatchery, the Spires, the Forge and Viera are told here for the first time. The names of the Keepers, Ferro and Rook are all working names, and so are Maria's magic words. Lyla's suit color is still open.
 - **The secret act.** How it unlocks, and how many missions it has, are both still open.
 

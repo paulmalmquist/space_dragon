@@ -1,0 +1,148 @@
+6 PASS correct cockpit mode
+6 PASS start at Earth
+#1 land -> Land Started Settling onto the orbital dock.
+6 PASS typed result and counters Land Started
+  speed=54.00->0.00 angle=0.00 height=5.67 peakStep=2.71 elapsed=3.200
+102 PASS simulation completed Land
+102 PASS touchdown centred and clamps engaged
+#2 boost -> Boost Rejected We're still moored. Ask me to lift off.
+102 PASS typed result and counters Boost Rejected
+102 PASS rejection preserves authority and destination
+#3 take off -> TakeOff Started Releasing the clamps.
+102 PASS typed result and counters TakeOff Started
+  speed=0.00->0.00 angle=0.00 height=14.00 peakStep=0.90 elapsed=2.033
+163 PASS simulation completed TakeOff
+163 PASS takeoff clears dock by 36m
+#4 fly to the marker -> Landmark Started Taking us to the beacon.
+163 PASS typed result and counters Landmark Started
+  speed=0.00->0.00 angle=0.00 height=14.00 peakStep=1.30 elapsed=2.033
+224 PASS simulation completed Landmark
+224 PASS landmark approach reached
+#5 accelerate -> Accelerate Started Opening up.
+224 PASS typed result and counters Accelerate Started
+  speed=0.00->37.20 angle=0.00 height=-6.00 peakStep=1.02 elapsed=1.033
+255 PASS simulation completed Accelerate
+255 PASS throttle and speed increased
+#6 slow down -> SlowDown Started Easing back.
+303 PASS typed result and counters SlowDown Started
+  speed=76.73->54.00 angle=0.00 height=-6.00 peakStep=2.54 elapsed=1.033
+334 PASS simulation completed SlowDown
+334 PASS throttle and speed decreased
+#7 boost -> Boost Started A little fire, then.
+334 PASS typed result and counters Boost Started
+  speed=54.00->91.20 angle=0.00 height=-6.00 peakStep=2.82 elapsed=1.033
+365 PASS simulation completed Boost
+365 PASS boost gains speed and spends charge
+#8 stop -> Stop Started Braking.
+365 PASS typed result and counters Stop Started
+  speed=91.20->0.00 angle=0.00 height=-6.00 peakStep=2.99 elapsed=1.433
+408 PASS simulation completed Stop
+420 PASS stop holds position
+#9 bank left -> Bank Started Banking.
+420 PASS typed result and counters Bank Started
+  speed=0.00->54.00 angle=29.64 height=-6.00 peakStep=1.80 elapsed=1.533
+466 PASS simulation completed Bank
+466 PASS bank left positive 30
+#10 level out -> Level Started Leveling out.
+466 PASS typed result and counters Level Started
+  speed=54.00->54.00 angle=29.64 height=-6.00 peakStep=1.80 elapsed=1.533
+512 PASS simulation completed Level
+512 PASS level after bank
+#11 hover -> Hover Started Braking.
+512 PASS typed result and counters Hover Started
+  speed=54.00->0.00 angle=0.00 height=-6.00 peakStep=1.75 elapsed=0.867
+538 PASS simulation completed Hover
+553 PASS moving hover brakes and holds
+#12 turn right -> TurnRight Started Coming right.
+553 PASS typed result and counters TurnRight Started
+  speed=0.00->37.20 angle=44.70 height=-6.00 peakStep=1.21 elapsed=1.033
+584 PASS simulation completed TurnRight
+584 PASS starboard heading
+#13 turn left -> TurnLeft Started Coming left.
+584 PASS typed result and counters TurnLeft Started
+  speed=37.20->54.00 angle=44.68 height=-6.00 peakStep=1.80 elapsed=1.033
+615 PASS simulation completed TurnLeft
+615 PASS port heading
+#14 climb -> Climb Started Climbing.
+615 PASS typed result and counters Climb Started
+  speed=54.00->54.00 angle=29.64 height=15.29 peakStep=1.80 elapsed=1.533
+661 PASS simulation completed Climb
+661 PASS positive climb rate and altitude
+#15 dive -> Dive Started Nose down.
+661 PASS typed result and counters Dive Started
+  speed=54.00->54.00 angle=29.64 height=36.13 peakStep=1.80 elapsed=1.533
+707 PASS simulation completed Dive
+707 PASS dive down by 30 degrees
+#16 dive -> Dive Started Nose down.
+707 PASS typed result and counters Dive Started
+  speed=54.00->54.00 angle=29.64 height=36.13 peakStep=1.80 elapsed=1.533
+753 PASS simulation completed Dive
+753 PASS descending flight
+#17 level out -> Level Started Leveling out.
+753 PASS typed result and counters Level Started
+  speed=54.00->54.00 angle=29.64 height=14.84 peakStep=1.80 elapsed=1.533
+799 PASS simulation completed Level
+#18 fly upside down -> Invert Started Mind the loose change.
+799 PASS typed result and counters Invert Started
+  speed=54.00->54.00 angle=179.99 height=-6.00 peakStep=1.80 elapsed=1.533
+845 PASS simulation completed Invert
+845 PASS flying inverted
+#19 level out -> Level Started Leveling out.
+845 PASS typed result and counters Level Started
+  speed=54.00->54.00 angle=179.99 height=-6.00 peakStep=1.80 elapsed=1.533
+891 PASS simulation completed Level
+891 PASS level restores horizon
+#20 do a loop -> Loop Started Over the top we go.
+891 PASS typed result and counters Loop Started
+  speed=54.00->54.00 angle=359.68 height=79.59 peakStep=1.80 elapsed=6.000
+1071 PASS simulation completed Loop
+1071 PASS full pitch loop
+#21 how do you do a barrel roll -> BarrelRoll Completed I tuck my wings and roll around our line of flight. Tap Q or E.
+1071 PASS typed result and counters BarrelRoll Completed
+1071 PASS explanation does not trigger roll
+#22 do a barrel roll -> BarrelRoll Started Hold on.
+1071 PASS typed result and counters BarrelRoll Started
+  speed=54.00->54.00 angle=0.00 height=-4.70 peakStep=1.81 elapsed=1.367
+1112 PASS simulation completed BarrelRoll
+1112 PASS native roll and resource debit
+#23 enter orbit -> EnterOrbit Started Bringing us into orbit.
+1112 PASS typed result and counters EnterOrbit Started
+  speed=54.00->54.00 angle=56.64 height=-6.00 peakStep=1.80 elapsed=0.933
+1140 PASS simulation completed EnterOrbit
+1180 PASS moving orbit holds radius
+#24 exit orbit -> ExitOrbit Started Leaving orbit.
+1180 PASS typed result and counters ExitOrbit Started
+  speed=54.00->54.00 angle=90.28 height=13.32 peakStep=1.80 elapsed=3.033
+1271 PASS simulation completed ExitOrbit
+1271 PASS outward heading after orbit
+#25 engage autopilot -> Autopilot Started I'll hold this heading.
+1271 PASS typed result and counters Autopilot Started
+1291 PASS autopilot holds heading
+#26 let me fly -> Manual Completed You have the helm.
+1291 PASS typed result and counters Manual Completed
+1291 PASS manual releases autopilot
+#27 take us to Market Moon -> Travel Started Market Moon. I'll bring us around.
+1291 PASS typed result and counters Travel Started
+1364 PASS charges before manual override
+#28 do a loop -> Loop Rejected I'm mid-maneuver. Say cancel first.
+1364 PASS typed result and counters Loop Rejected
+1364 PASS rejection preserves authority and destination
+1366 PASS right arrow immediately interrupts jump
+1381 PASS player takes control without travel
+#29 set a course for Hatchery -> Course Completed Hatchery. Course plotted.
+1387 PASS typed result and counters Course Completed
+1387 PASS course without travel
+#30 take us there -> Travel Started Hatchery. I'll bring us around.
+1387 PASS typed result and counters Travel Started
+  speed=54.00->54.00 angle=5.52 height=297.61 peakStep=2401.80 elapsed=8.967
+1656 PASS simulation completed Travel
+1656 PASS ordered travel phases and physical fold
+1656 PASS arrived in Hatchery orbit
+#31 go back to the last planet -> Previous Started Earth. I'll bring us around.
+1656 PASS typed result and counters Previous Started
+  speed=54.00->54.00 angle=85.98 height=555.10 peakStep=2401.80 elapsed=10.267
+1964 PASS simulation completed Previous
+1964 PASS ordered travel phases and physical fold
+1964 PASS previous destination restored
+1964 PASS cockpit remains playable
+mode=trial passed=92 failed=0 steps=31 accepted=29 completed=27 location=earth frames=1964

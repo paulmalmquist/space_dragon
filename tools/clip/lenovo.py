@@ -94,12 +94,17 @@ def main(argv=None):
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--player", type=Path)
     parser.add_argument("--width", type=int, default=960)
-    parser.add_argument("--compare-old", choices=("hands", "contact", "street"),
-                        help="Record the control take for The Hum or the original Town Drive")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--compare-old", dest="comparison", choices=("hands", "contact", "street", "houses-cars"),
+                       help="Record the control take for The Hum or the original Town Drive")
+    group.add_argument("--preview-looks", dest="comparison", action="store_const", const="story-looks",
+                       help="Try the optional moon, puddle and flame settings in The Hum")
     parser.add_argument("--resume", action="store_true", help="re-encode the same take without launching the player")
     args = parser.parse_args(argv)
-    if args.compare_old and {"hands": "the-hum", "contact": "the-hum", "street": "town-drive"}[args.compare_old] != args.route:
-        parser.error("Use hands or contact with the-hum or street with town-drive")
+    routes = {"hands": "the-hum", "contact": "the-hum", "story-looks": "the-hum",
+              "street": "town-drive", "houses-cars": "town-drive"}
+    if args.comparison and routes[args.comparison] != args.route:
+        parser.error(f"Use {args.comparison} with {routes[args.comparison]}")
     town = ROUTES[args.route]
     scene = "town-drive" if town else "first-contact"
     default = "TownDriveWindows/TownDrive.exe" if town else "FrontDoorWindows/SpaceDragonStory.exe"
@@ -111,8 +116,8 @@ def main(argv=None):
             not player.is_file() or player.suffix.lower() != ".exe"):
         parser.error("Expected the stamped Windows player for the requested revision")
     metadata = dict(build=stamp, route=args.route, playerSha256=hashlib.sha256(player.read_bytes()).hexdigest())
-    if args.compare_old:
-        metadata["comparison"] = args.compare_old
+    if args.comparison:
+        metadata["comparison"] = args.comparison
     identity = folder / "local-take.json"
     if args.resume:
         if read(identity) != metadata or not (folder / "take.json").is_file():
@@ -130,7 +135,7 @@ def main(argv=None):
         try:
             if town:
                 os.environ["SD_TOWN_MAP"] = town
-            options = {"comparison": args.compare_old} if args.compare_old else {}
+            options = {"comparison": args.comparison} if args.comparison else {}
             film.record(player, folder, scene, args.width, software=False, game_mix=bool(town), **options)
         finally:
             if previous is None:

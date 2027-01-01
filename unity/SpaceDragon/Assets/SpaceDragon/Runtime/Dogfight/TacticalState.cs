@@ -107,6 +107,20 @@ namespace SpaceDragon.Dogfight
             if (IsDestroyed) { CancelRepair(); ClearLock(); LastNotice = "Dragon disabled"; }
         }
 
+        // Hands-on station work spends time exposed in flight. Only a real repair
+        // earns a visible patch. The limited salvage kit belongs to quick repairs.
+        public bool RestoreAtStation(DragonSystem system)
+        {
+            if (IsDestroyed || IsRepairing) return false;
+            int index = SystemIndex(system);
+            if (health[index] >= MaximumHealth) return false;
+            health[index] = Mathf.Min(MaximumHealth, health[index] + (system == DragonSystem.Hull ? 35 : 40));
+            patches[index]++;
+            return true;
+        }
+
+        public void DropTarget() { candidate = default; ClearLock(); }
+
         public bool TryStartRepair(DragonSystem system)
         {
             int index = SystemIndex(system);

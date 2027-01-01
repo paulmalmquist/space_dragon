@@ -11,6 +11,7 @@ Draft production scripts: dialogue, music and sound cues, interactions with hint
 | # | Script | Covers | Order |
 | --- | --- | --- | --- |
 | 1 | [A1-00 First Contact](A1-00_FIRST_CONTACT.md) | Living room → backyard → five suits → Five Together → town map → bedtime. Marks the SD-M1 beats. | Fixed |
+| 1R | [A1-00R The Hum, Day 1, revised](A1-00R_THE_HUM_DAY_1_REVISED.md) | PROPOSED (SD-189): the boom, Dad alone, the call, a gold scout over the yard, why home isn't safe, and the yes. Waits for Paul's read | Replaces parts of 1 |
 | 2 | [Mission 1: Space Blocks](A1-04-M1_SPACE_BLOCKS.md) | The preschool: shape matching, the robot iguana, the first alley-oop, Builder Bugs | Fixed (1st install) |
 | 3 | [Mission 2: Rooftop Stars](A1-04-M2_ROOFTOP_STARS.md) | Luke's school (outside only): trail flags, the climb, the fading star | Fixed (2nd; was any order) |
 | 4 | [Mission 3: Heavy Haul](A1-04-M3_HEAVY_HAUL.md) | The warehouse store: the pallet-ramp puzzle, power cells, Mow-Bot, cart race | Fixed (3rd; was any order) |

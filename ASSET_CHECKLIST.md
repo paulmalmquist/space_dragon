@@ -126,3 +126,7 @@ Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or revie
 | 2026-12-18 · A, B and C · H01–H09 and N01 | [SD-105 request](ideas/INBOX.md#four-parallel-tracks-for-the-first-minute) · [opening and front walk](docs/reports/2026-12-18-launch-and-street.md) | Awaiting layout, art and release decisions. | Check the walk in a Unity player. H10 upstairs and the longer drive remain open. |
 
 For a new asset, add a row to the register with the next stable ID. Attach a short receipt with **ID and uses**, **reference and rights**, **editable file and revision**, **export and Unity scene or prefab GUID**, **comparison views**, **dated feedback**, **build and checks**, **rollback** and **next action**. Leave unknowns explicit. For example, a new idea for a light pulsing at the desk belongs with H02 until it becomes a separate reusable effect.
+
+## Morrow · SD-147 · December 28, 2026
+
+Paul selected the [finale artwork](assets/reference/morrow/Morrow.webp). Use the [isolated reconstruction](assets/reference/morrow/Morrow.png) for a single textured Tripo model. The standing pose and completed wing are inferred. Check the barred Heartnote, torn wing panels, four separate limbs and continuous tail against the original before rigging. Record the model ID after generation.

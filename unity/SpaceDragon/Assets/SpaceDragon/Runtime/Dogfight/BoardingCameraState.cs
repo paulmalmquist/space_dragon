@@ -32,6 +32,14 @@ namespace SpaceDragon.Dogfight
         /// over to the dragon. Off: PERIGEE's seat, which cut straight across when the suit turned back at the enemy and
         /// whipped the view round at 350°/s and more.</summary>
         public bool CalmSwing = true;
+        /// <summary>Keep the player-controlled flyer close, with the flight path visible over their shoulders.</summary>
+        public bool CloseFollow;
+        public float CloseDistance = 3.5f;
+        public static float FlightSeat(float height) => Mathf.Clamp(1.82f * height, 1.38f, 3.14f);
+        const float CloseHandoffResponse = 12f, ClosePitch = 7f;
+        const float TetherAimResponse = 12f, TetherFrameLimit = 20f * Mathf.Deg2Rad;
+        const float HatchDepartureDegreesPerSecond = 125f;
+        const float HatchAimResponse = 13f, HatchFrameLimit = 17f * Mathf.Deg2Rad;
         /// <summary>The fastest the camera circles the suit (deg/s), and how firmly it starts and stops (1/s).</summary>
         public float SwingLimit = 100f, SwingResponse = 6f;
         const float SteepestView = 70f;
@@ -49,14 +57,19 @@ namespace SpaceDragon.Dogfight
         bool hasMember, hadFocus, wasOutside;
         Vector3 riding, coast; // the seat from the chase camera, and how fast it was moving
         Vector2 way, wayVelocity; // degrees round the suit and above it
-        float reach, reachVelocity;
+        float reach, reachVelocity, flightFraming, framingVelocity;
+        Vector3 tetherLook, tetherLookVelocity;
+        Vector3 hatchLook, hatchLookVelocity;
         /// <summary>How far the camera's aim has moved from the chase view to the member's, 0 to 1.</summary>
         public float Aim { get; private set; }
 
         public void Tick(float dt, ChaseCameraState chase, BoardingState boarding, bool snap = false, bool reducedMotion = false,
-            Vector3? memberFocus = null)
+            Vector3? memberFocus = null, Vector3? workSeat = null, Vector3? tetherDestination = null,
+            Vector3? hatchDestination = null)
         {
             if (chase == null || boarding == null || !FlightState.Finite(dt) || dt < 0) return;
+            // Stay on the receiving rails until the suit has cleared the doors.
+            bool transfer = boarding.UseHatch && CloseFollow;
             float target = boarding.FollowMember ? 1 : 0;
             if (boarding.Outside || (hasMember && Weight > 1e-6f))
             {
@@ -75,7 +88,7 @@ namespace SpaceDragon.Dogfight
                     look = ChaseCameraState.Follow(look, previousLookTarget, lookTarget, LookResponse, dt);
                 }
                 previousSeatTarget = seatTarget; previousLookTarget = lookTarget;
-                if (Circles(memberFocus)) Circle(dt, chase, boarding, newcomer || snap);
+                if (Circles(memberFocus)) Circle(dt, chase, boarding, newcomer || snap, memberFocus.Value, workSeat, reducedMotion);
             }
             else hasMember = false;
 
@@ -85,6 +98,10 @@ namespace SpaceDragon.Dogfight
                 // Two critically damped springs in a row: no overshoot past either view, the same path at any frame
                 // rate, and the camera's acceleration eases in too, so the start of a handoff has no kick.
                 float handoff = CalmAim && memberFocus.HasValue && target < Weight ? HomeResponse : HandoffResponse;
+                // The new cradle holds the seat until the shutters seal. Speed
+                // up only the empty return so chase settles before the next roll.
+                if (transfer && target == 0) handoff *= 1.4f;
+                if (CloseFollow && Circles(memberFocus) && target > 0) handoff = transfer ? 12.5f : CloseHandoffResponse;
                 lead = Spring(lead, ref leadVelocity, target, handoff, dt);
                 Weight = Mathf.Clamp01(Spring(Weight, ref weightVelocity, lead, handoff, dt));
             }
@@ -112,7 +129,7 @@ namespace SpaceDragon.Dogfight
 
                 // Out: swing onto the suit a little ahead of the seat, so they're in frame as they leave. Home: keep
                 // the suit in frame while the seat goes back, then let go of the hatch slowly once they're aboard.
-                float aimTarget = boarding.Outside ? 1 : 0, rate = boarding.Outside ? AimOutResponse : AimHomeResponse;
+                float aimTarget = boarding.Outside ? 1 : 0, rate = boarding.Outside ? (transfer ? 14f : AimOutResponse) : AimHomeResponse;
                 if (snap || reducedMotion || !SmoothHandoff) { aim = aimLead = aimTarget; aimVelocity = aimLeadVelocity = 0; }
                 else if (dt > 0)
                 {
@@ -127,11 +144,40 @@ namespace SpaceDragon.Dogfight
                     // A dragon that comes up from behind passes under this seat. Give it about eight metres.
                     Vector3 clear = Position - chase.Anchor;
                     float metres = clear.magnitude, near = Mathf.Max(0, 1 - metres / 12);
-                    if (metres > 1e-3f) Position += clear / metres * (9 * near * near * Weight);
+                    Vector3 clearance = metres > 1e-3f ? clear / metres * (9 * near * near * Weight) : Vector3.zero;
+                    if (CloseFollow)
+                    {
+                        // A close seat can cross directly under the hatch at speed. Arc below it as
+                        // the camera drops, instead of swinging the view around the dragon's centre.
+                        Vector3 behind = (Position - focus).normalized - chase.Rotation * Vector3.up * (2 * Weight);
+                        clearance = Vector3.Lerp(clearance, behind * (9 * Weight * (1 - Weight)), flightFraming);
+                    }
+                    if (transfer)
+                    {
+                        // Pass beside and below the tail for a clear look into the bay.
+                        // Close-up camera offsets are already outside the hull.
+                        float around = 4 * Weight * (1 - Weight);
+                        clearance = chase.Rotation * new Vector3(1.05f, -1.75f, 0) * (around * (1 - Weight));
+                    }
+                    Position += clearance;
                 }
                 Vector3 direction = focus - Position;
                 Quaternion memberView = direction.sqrMagnitude > 1e-6f ? Quaternion.LookRotation(direction, Vector3.up) : chase.Rotation;
-                Rotation = Quaternion.Slerp(chase.Rotation, memberView, aim);
+                // Lift the view slightly over the helmet in flight. Ease back onto the hands at the latch.
+                if (CloseFollow && CalmSwing) memberView *= Quaternion.AngleAxis(-ClosePitch * flightFraming * Weight, Vector3.right);
+                if (transfer && CalmSwing)
+                {
+                    memberView = FrameTether(dt, boarding, memberView, direction, tetherDestination, snap, reducedMotion);
+                    memberView = FrameHatch(dt, boarding, memberView, direction, hatchDestination, snap, reducedMotion);
+                }
+                Quaternion framed = Quaternion.Slerp(chase.Rotation, memberView, aim);
+                // As the hatch and suit separate, the shared aim can turn faster
+                // than either subject alone. Bound that final turn in real time.
+                bool leavingBay = transfer && wasOutside && hatchDestination.HasValue &&
+                    boarding.Phase == BoardingPhase.Deploying && !snap && !reducedMotion && CalmSwing;
+                Rotation = leavingBay
+                    ? Quaternion.RotateTowards(Rotation, framed, HatchDepartureDegreesPerSecond * dt)
+                    : framed;
             }
             else
             {
@@ -151,10 +197,53 @@ namespace SpaceDragon.Dogfight
             FieldOfView = Mathf.Lerp(chase.FieldOfView, MemberLens, Weight);
         }
 
+        Quaternion FrameTether(float dt, BoardingState boarding, Quaternion memberView, Vector3 toSuit,
+            Vector3? destination, bool snap, bool reducedMotion)
+        {
+            Vector3 forward = memberView * Vector3.forward;
+            Vector3 correction = Vector3.zero;
+            if (!reducedMotion && boarding.Phase == BoardingPhase.Flying && boarding.Tethered && destination.HasValue)
+            {
+                // Share the frame with the deck as the line tightens, with a fixed angular margin for the suit.
+                // Pull already eases in; the camera also filters the moving endpoint and the handoff to the deck view.
+                Vector3 suit = toSuit.normalized, deck = (destination.Value - Position).normalized;
+                Vector3 aimAt = Vector3.RotateTowards(suit, deck, TetherFrameLimit, 0);
+                correction = (aimAt - forward) * Mathf.SmoothStep(0, 1, boarding.Pull);
+            }
+            if (reducedMotion || snap) { tetherLook = correction; tetherLookVelocity = Vector3.zero; }
+            else if (dt > 0) tetherLook = Spring(tetherLook, ref tetherLookVelocity, correction, TetherAimResponse, dt);
+            if (tetherLook.sqrMagnitude < 1e-8f || toSuit.sqrMagnitude < 1e-6f) return memberView;
+            Vector3 view = Vector3.RotateTowards(toSuit.normalized, (forward + tetherLook).normalized, TetherFrameLimit, 0);
+            return Quaternion.LookRotation(view, Vector3.up);
+        }
+
+        Quaternion FrameHatch(float dt, BoardingState boarding, Quaternion memberView, Vector3 toSuit,
+            Vector3? hatch, bool snap, bool reducedMotion)
+        {
+            Vector3 correction = Vector3.zero;
+            if (!reducedMotion && hatch.HasValue && boarding.ShowTransfer && toSuit.sqrMagnitude > 1e-6f)
+            {
+                // Start before the doors have finished opening and keep half of the frame for the flyer.
+                // As the two subjects come together, their angular separation closes on its own.
+                Vector3 toHatch = hatch.Value - Position;
+                float near = BoardingState.Ramp(7, 3, (toHatch - toSuit).magnitude);
+                float weight = near * Mathf.Lerp(.35f, 1, boarding.Door);
+                Vector3 suitView = toSuit.normalized, portView = toHatch.normalized;
+                Vector3 shared = Vector3.RotateTowards(suitView, (suitView + portView).normalized, HatchFrameLimit, 0);
+                correction = (shared - memberView * Vector3.forward) * weight;
+            }
+            if (reducedMotion || snap) { hatchLook = correction; hatchLookVelocity = Vector3.zero; }
+            else if (dt > 0) hatchLook = Spring(hatchLook, ref hatchLookVelocity, correction, HatchAimResponse, dt);
+            if (hatchLook.sqrMagnitude < 1e-8f || toSuit.sqrMagnitude < 1e-6f) return memberView;
+            Vector3 view = Vector3.RotateTowards(toSuit.normalized,
+                (memberView * Vector3.forward + hatchLook).normalized, HatchFrameLimit, 0);
+            return Quaternion.LookRotation(view, Vector3.up);
+        }
+
         bool Circles(Vector3? memberFocus) => CalmSwing && CalmAim && memberFocus.HasValue;
 
         /// <summary>The seat behind the suit, kept as a direction from the suit and a distance, so its speed round the suit can be limited.</summary>
-        void Circle(float dt, ChaseCameraState chase, BoardingState boarding, bool snap)
+        void Circle(float dt, ChaseCameraState chase, BoardingState boarding, bool snap, Vector3 focus, Vector3? workSeat, bool reducedSeat)
         {
             if (!boarding.Outside)
             {
@@ -168,11 +257,26 @@ namespace SpaceDragon.Dogfight
             bool home = boarding.Phase == BoardingPhase.Returning || boarding.Phase == BoardingPhase.Boarding;
             Vector3 course = home ? boarding.Velocity + chase.Rotation * Vector3.forward * 15 : boarding.Facing;
             course = course.sqrMagnitude > 1e-4f ? course.normalized : boarding.Facing;
-            // The old seat trailed the suit's flight by its speed over FollowResponse. Keep that, it shows how fast they fly.
-            Vector3 place = Vector3.up * 5 - course * FollowDistance - boarding.Velocity / FollowResponse;
+            // Keep a constant distance even at return speed. Only widen when the suit reaches the hatch.
+            bool following = CloseFollow && boarding.Phase != BoardingPhase.Boarding && !workSeat.HasValue;
+            // Look down the line of the suit, raised just enough to see past
+            // the boots. The camera trails a taut line without rolling the horizon.
+            bool prone = CloseFollow && boarding.UseHatch;
+            Vector3 above = prone ? Vector3.up - course * course.y : Vector3.up;
+            if (prone) above = above * .74f + Vector3.Cross(Vector3.up, course) * .57f;
+            float trail = prone && !reducedSeat ? 1 + .13f * boarding.Yank : 1;
+            Vector3 place = following ? (above - course * (prone ? 2.05f : 3.4f)).normalized * (CloseDistance * trail) :
+                workSeat ?? (Vector3.up * 5 - course * FollowDistance - boarding.Velocity / FollowResponse);
+            if (CloseFollow)
+            {
+                float framing = following && boarding.Phase != BoardingPhase.Dismantling ? 1 : 0;
+                if (home) framing *= Mathf.Clamp01(((focus - chase.Anchor).magnitude - boarding.Tuning.BoardRange) / 24f);
+                if (snap) { flightFraming = framing; framingVelocity = 0; }
+                else flightFraming = Spring(flightFraming, ref framingVelocity, framing, SwingResponse, dt);
+            }
             float level = Mathf.Sqrt(place.x * place.x + place.z * place.z);
             // Flying straight up or down, stay on the side the camera is on already.
-            var to = new Vector2(level > 1 || snap ? Mathf.Atan2(place.x, place.z) * Mathf.Rad2Deg : way.x,
+            var to = new Vector2(level > (prone ? .12f : 1f) || snap ? Mathf.Atan2(place.x, place.z) * Mathf.Rad2Deg : way.x,
                 Mathf.Clamp(Mathf.Atan2(place.y, level) * Mathf.Rad2Deg, -SteepestView, SteepestView));
             if (snap) { way = to; reach = place.magnitude; wayVelocity = Vector2.zero; reachVelocity = 0; }
             else if (dt > 0)
@@ -187,7 +291,7 @@ namespace SpaceDragon.Dogfight
                 wayVelocity = new Vector2(x, y);
                 reach = Spring(reach, ref reachVelocity, place.magnitude, SwingResponse, dt);
             }
-            seat = boarding.Position + Quaternion.Euler(-way.y, way.x, 0) * Vector3.forward * reach;
+            seat = (CloseFollow ? focus : boarding.Position) + Quaternion.Euler(-way.y, way.x, 0) * Vector3.forward * reach;
             Vector3 fromChase = seat - chase.Position;
             coast = !snap && dt > 0 ? (fromChase - riding) / dt : Vector3.zero;
             riding = fromChase;

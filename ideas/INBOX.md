@@ -1,5 +1,11 @@
 # Ideas — put anything here
 
+**December 30, 2026 · Paul · SD-197 · CONFIRMED, in-progress.** “Lets get Convai working with Oscar in the latest VERANDA build. What do you need from me to get him talking naturally in his own voice and responding to my microphone?” [ECHO](../docs/reports/2026-12-30-oscar-echo/README.md) covers the adult setup and Windows relay. Account voice and microphone checks pending.
+
+**December 29, 2026 · Paul · SD-197 · CONFIRMED, in-progress.** “Integrate Convai into Space Dragon, beginning with Oscar as a fully interactive, voice-controlled copilot in the dragon cockpit.” “I want to physically speak into my microphone, have Oscar respond naturally in his own voice, and have him execute real maneuvers, navigate to destinations and participate in gameplay.” “Oscar, take us to Market Moon.” “Never substitute a spoken acknowledgement for actual execution.” “Do not purchase subscriptions or additional credits without approval.”
+
+Routed to the [character package](../docs/story/oscar/README.md), [action registry](../docs/plans/OSCAR_ACTIONS.md) and [Windows checks](../docs/reports/2026-12-29-oscar/README.md). The owner requested a provider-independent pilot, adult voice trials, interruption, orbital arrivals, an offline route and actual player video. Cloud speech and private provisioning await authorized access. Preserve the family and child-use safeguards.
+
 Write below in whatever order it occurs to you. Plain text is enough. You can also send ideas in chat or use the local prototype's idea notebook. Notebook entries receive a `NOTE-...` capture ID; agents connect them to `SD-###` tracking IDs when they process the inbox.
 
 ## New thoughts
@@ -2206,3 +2212,192 @@ Paul, the space-dragon channel, 11:19 PM ET on December 27:
 > Also the person jumping out of the dragon in dogfight doesn't look like the suit from the tutorial environment
 
 SD-169 · CONFIRMED request (real-looking houses and town); the designs, ranking and switches PROPOSED · [Receipt with old-beside-new pictures](../docs/reports/2026-12-28-town-realism/README.md), [the houses' source](../assets/source/houses/v1/README.md), master list TD-25 and TD-26, [prompt 19](../docs/plans/astra/19-visual-uplift-on-the-lenovo.md) parts G and H. Luke's arms and the boarding suit went to TETHER (prompt 22). The YouTube research (SD-166) is prompt 19 parts A to E, which the Lenovo hasn't run yet.
+
+## December 28, 2026 · The final boss is Morrow (SD-173)
+
+Paul, the space-dragon channel, 10:41 AM ET:
+
+> Final boss fight is against morrow with all 5 as adults with kids powers evolved. Lunas sticky goo has evolved into creating matter of any shape and size on command for example.  Coordinated attack of the space dragon vehicle (now back to a real organic dragon and the family flying around
+
+Then, 10:47 AM ET, asked how the sentence ended and which proposed grown-up powers should stay:
+
+> Just revise everything to fit the new vision. “Flying around” was the end… they are all battling morrow who is in a controlled area but can also fly. Thinking about it, the parents should be rescued by the kids in this act
+
+SD-173 · CONFIRMED (Morrow as the final boss, all five as adults, Luna's evolved power, the organic dragon, the coordinated attack, the controlled area, the kids rescuing the parents); the order of the act and the other grown-up powers PROPOSED · [Decision](../docs/decisions/2026-12-28-finale-against-morrow.md), [master list G15](../docs/plans/MASTER_LIST.md#g15--the-finale-morrow). Plan only: nothing is built until the story reaches it.
+
+## December 28, 2026 · The dragon is family, and goes free (SD-174, SD-175)
+
+Paul, the space-dragon channel, 10:58 AM ET, answering whether the dragon should fly on his own in the last fight:
+
+> The dragon is an unofficial family member … can be mounted more traditionally (let’s establish size of dragon so while mechanical, he fits the family inside of him with enough room for scenes) and also can be mounted behind the neck for this part too
+
+Then, 11:00 AM ET:
+
+> Working backwards from this scene, it would be nice if triggering the space dragon ‘s freedom from the quiet or stasis he has found as a machine imposed by his brother morrow he is now back to an organic, mortal being and it triggers the final showdown
+
+SD-174 · CONFIRMED (the dragon is an unofficial family member; while mechanical the family fits inside him with room for scenes; he can be ridden behind the neck in the finale); the sizes PROPOSED. SD-175 · CONFIRMED (he is Morrow's brother; Morrow's stasis made him a machine; freeing him makes him organic and mortal and starts the final showdown; this settles SD-146 as the brother); who frees him, how, and where it falls PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md) · [Master list G16](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: story drafts, asset contract, master list.
+
+## December 28, 2026 · How to make the family's characters (SD-176)
+
+Paul, the space-dragon channel, 11:55 AM ET:
+
+> Take a look at the game and the characters and make a checklist. Make a recommendation on how best to create our characters in the game. Full body front side back left right pics etc and how best to accomplish this
+
+SD-176 · CONFIRMED (the request); the route PROPOSED · [Characters plan](../docs/plans/CHARACTERS_PLAN.md), [phone shot list](../docs/plans/CHARACTER_PHOTO_SHOT_LIST.md), [turnarounds](../docs/reports/2026-12-28-character-turnarounds/README.md). Next: Paul decides whether to buy Character Creator 5 and Headshot 3 and whether his own photos go in first.
+
+Then, 12:31 PM ET, answering which route:
+
+> Use my Tripo to do the characters
+
+Made five figures in Paul's Tripo account from written descriptions (no photos), all off: [receipt](../docs/reports/2026-12-28-tripo-family/README.md), [prompt 24](../docs/plans/astra/24-tripo-family-figures.md).
+
+## December 28, 2026 · The dragon makes food, and the kids always order the same (SD-177)
+
+Paul, the space-dragon channel, 2:31 PM ET:
+
+> The dragon can materialize any food and the kids request their usual staples as an inside joke (chicken fingers and French fries) ice cream etc
+
+SD-177 · CONFIRMED (the dragon can make any food; the kids ask for their staples as an inside joke); where it recurs and the finale callback PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#food-out-of-thin-air-sd-177) · [Master list DR-06](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: the dragon decision, the galley notes in team-ups, master list. Practical effect on SD-144: the dragon's food never refills Mama's bag or gives a power-up, so the galley keeps its job.
+
+## December 28, 2026 · The dragon's food recharges you; out on a mission you craft (SD-178)
+
+Paul, the space-dragon channel, 2:50 PM ET, correcting the draft rule that the dragon's food never refills anything:
+
+> No they are the way you recharge between missions and stock up before you leave. Anything while out requires gathering and crafting
+
+SD-178 · CONFIRMED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#food-out-of-thin-air-sd-177) · [Master list SU-04, SU-05, DR-06](../docs/plans/MASTER_LIST.md#g12--mommys-block-and-supplies) · Routed: the dragon decision, team-ups (Mama's bag and the galley), the galley and supplies decisions, master list. Practical effect: SD-144's crafting from gathered elements moves from the galley aboard to the field; `MissionSupplies` keeps its before-you-leave rule unchanged.
+
+## December 28, 2026 · The dragon's voice warms over the game (SD-179)
+
+Paul, the space-dragon channel, 2:51 PM ET:
+
+> The dragons instructions to the family over the course of the game are cold and analytical at first and then through observing the family it regains the understanding of empathy and love and wants to return to mortal form
+
+SD-179 · CONFIRMED (cold and analytical at first; empathy and love come back from watching the family; he wants to return to mortal form); the six stages, the draft lines, and the Core as his voice PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-voice-cold-then-warm-sd-179) · [Master list DR-07](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: the dragon decision, story drafts, master list.
+
+## December 28, 2026 · The dragon teaches, remembers, and sent the SOS (SD-180)
+
+Paul, the space-dragon channel, 2:55 PM ET, answering whether the family can craft aboard from what they bring back:
+
+> Yes aboard too. The dragon should be guiding the family and instructing the player on how the game works indirectly. His memory returns gradually as a way to reveal to story of morrow casting him into machine form and his last act is the SOS that transports him to earth.
+
+SD-180 · CONFIRMED (crafting aboard too; the dragon guides the family and teaches the player indirectly; his memory returns gradually, revealing Morrow casting him into machine form; his last act is the SOS that carried him to Earth); the stage table and how the SOS carried him PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#what-he-teaches-and-what-he-remembers-sd-180) · [Master list DR-08, DR-09, SU-05](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: the dragon decision, front to back (Landfall), team-ups, master list. Practical effect: the SOS was his own call, not the shipwrights'; Rook's telling at Landfall confirms what he has just remembered.
+
+## December 28, 2026 · The dragon sends the SOS through the Forge, and needs a real name (SD-181)
+
+Paul, the space-dragon channel, 2:58 PM ET, on the shipwrights and the dragon both sending the SOS:
+
+> You can intertwine that in some way… space dragon sends it through forge. Should probably think of space dragons real name
+
+SD-181 · CONFIRMED (the dragon sends the SOS through the Forge; he needs a real name) · How it's intertwined PROPOSED; the name: Paul picked **Evenfall** at 3:10 PM ET from five options · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-real-name-evenfall-confirmed-december-28) · Routed: the dragon decision, front to back (the Crossing, the Forge, Landfall), master list DR-09.
+
+## December 28, 2026 · Weak spots a family member sabotages, part-by-part targeting, and the racer tether (SD-182)
+
+Paul, the space-dragon channel, 3:22 PM ET:
+
+> To justify the mechanic of getting out of the dragon to fly as a person, certain boss fights in the air require a weak spot sabotage that the dragons artillery can’t handle. You sabotage it and then target it. Work on the more specific targeting system on a larger craft like starfield
+
+3:27 PM ET:
+
+> Need tight animation on the family member flying onto the craft and sabotaging … Luna is good for these but all family members have their own ways
+
+3:35 PM ET:
+
+> This can also be used on particularly agile smaller crafts and you can lock on and sort of pull towards them as a flyer, then board and destroy in one sabotage
+
+SD-182 · CONFIRMED (some air boss fights need a weak spot the dragon's weapons can't break; a family member sabotages it and the dragon then targets it; targeting picks out a large craft's parts; tight animation for the flight on and the sabotage; Luna is good at it; everyone has their own way; agile small craft pull the flyer in and die to one sabotage) · The parts, numbers, keys, beats and four of the five ways PROPOSED; nothing is named after the game Paul mentioned · [Design](../docs/gameplay/SUBSYSTEM_TARGETING.md) · [Master list DF-18 to DF-23](../docs/plans/MASTER_LIST.md#g5--dogfight) · Routed: G5, Lenovo prompt 25 (SPANNER). Practical effect: the boarding mechanic (SD-164) now has a reason in boss fights; Lyla's scan (P12) marks the weak spot; turrets hold fire while a member is out, which also eases DF-17.
+
+## December 28, 2026 · The first parts mission is a race (SD-183)
+
+Paul, the space-dragon channel, 4:25 PM ET:
+
+> First mission of getting the dragon parts needs to be a time race to get all of them before discovered by mechanical aliens or government
+
+SD-183 · CONFIRMED (a time race; the mechanical aliens and the government as the ones who might find the parts) · Everything else PROPOSED, and whether the race is one mission or the whole hunt OPEN · [Decision](../docs/decisions/2026-12-28-the-parts-race.md) · [Master list G17](../docs/plans/MASTER_LIST.md#g17--the-parts-race) · Routed: Act I, front to back (new "The Race" before The Passenger), master list. Practical effect: the race can't be lost (V4); its result changes how each later recovery mission starts.
+
+## December 28, 2026 · Suits built at the dragon, and healing Evenfall (SD-184)
+
+Paul, the space-dragon channel, 6:44 PM ET:
+
+> The family uses the dragons crafting station to build up their suits and when evenfall is eventually mortal they heal him using the suits abilities
+
+Also 6:44 PM ET, in the master list thread, on SD-183's open question: "One opening mission".
+
+SD-184 · CONFIRMED (the crafting station builds up the suits; once mortal, Evenfall is healed with the suits' abilities); how both work PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-crafting-station-builds-the-suits-and-the-suits-heal-him-sd-184) · [Master list SU-06, FIN-18](../docs/plans/MASTER_LIST.md#g12--mommys-block-and-supplies) · Routed: the dragon decision, front to back (the last fight), machine god (the five-mission rhythm, the last fight), team-ups, master list. SD-183 settled as one opening mission.
+
+## December 28, 2026 · The full dogfight, the rapid laser, the burners and rumble (SD-185)
+
+Paul, the space-dragon channel, about 8:51 PM ET:
+
+> instead of one long beam, make it a rapid laser shot. not repeating.
+>
+> also, lets scope out gameplay of switching views from inside the dragon (for repairs and hyperspace travel, other operations mid-dogfight), regular dogfight behind the dragon and then deploying a person. we should encourage different playstyles and dynamic tasks. should be balanced and somewhat challenging (we can raise and lower difficulty and make the repairs little puzzles). also scope out a shield that maria can augment from inside with her suit.
+>
+> i really dont want to see the lazy visuals either in the dog fight. we now have tripo and the planet should also be high quality. do you understand the vision im after? lets make sure im not seeing lazy details and generalities when we have plenty of direction already established. i want dogfight (which is going well) inside repair puzzles) and an iron man like experience, acrobatic dodging when targetted, countermeasure deployment and a ticking clock when the person is deployed so that when there are a lot of enemies, you are incentivized to be quick or else the enemies will group target you and the plausible outcome would be that an individual would be overwhelmed by competent enemies
+
+Then, 8:55 PM to 9:08 PM ET:
+
+> gonna also need the cockpit view
+
+> https://www.youtube.com/watch?v=yGSkCalsisU lets borrow some details from this
+
+> the left burner on the dragon is asymmetrical with the one on the right.
+
+> Add rumble
+
+> so the more sophisticated combat should be done through the cockpit (multi targeting and additional information on the targets) where the 3rd person should be better for maneuvering and understanding where the dragon is in relation to the environment
+
+SD-185 · CONFIRMED (rapid single laser shot, no repeat; cockpit, chase, inside and flyer views; repair puzzles; hyperspace; Maria's shield augmented from inside; an Iron Man flyer with dodges, countermeasures and a clock before group targeting; difficulty settings; no lazy visuals, Tripo and a high-quality planet; cockpit for multi-target combat and target information, chase for manoeuvring; matching burners; rumble) · Numbers, keys, puzzles and names PROPOSED · The linked video is *Star Wars: Squadrons* gameplay; only its title could be read here, so the borrowed details are that game's known mechanics, not this commentary's · [Plan](../docs/plans/DOGFIGHT_PLAN.md) · [Master list DF-24 to DF-30](../docs/plans/MASTER_LIST.md#g5--dogfight) · Routed: laser, wings and rumble built outside Unity; Lenovo [prompt 26](../docs/plans/astra/26-rapid-laser-and-enemy-craft.md) (QUICKSILVER); five Tripo enemy craft made
+
+## December 28, 2026 · Luna rides out on Daddy's back (SD-186)
+
+Paul, the space-dragon channel, 9:15 PM ET:
+
+> in one of the deployments of a person, as a story point we should have luna on daddys back as hes deployed and shes not supposed to be. we will make it a funny voice acted and dad will make lemonade out of lemons and discover that her mayhem can be harnessed by sabotaging the enemy crafts in critical places
+
+Then, 9:16 PM ET:
+
+> not quite a stowaway. its more like "ok daddy is going out help...stay here, the hatch opens and hes about to go and she hits her propulsion "weeeee!" and jumps on my back
+
+SD-186 · CONFIRMED (the beat, its staging and its point: her mayhem harnessed for sabotage in critical places, voice acted and funny); placement in the Gravel Run, the lines and the piggyback rule PROPOSED · [Decision](../docs/decisions/2026-12-29-luna-rides-daddys-back.md) · [Master list DF-31](../docs/plans/MASTER_LIST.md#g5--dogfight) · Routed: front to back (the Gravel Run), subsystem targeting, the Dogfight plan, master list. Lines wait for Paul's keep or cut before the voice workshop speaks them.
+
+## December 29, 2026 · The sound list and sound design upgrades (SD-187)
+
+Paul, the space-dragon channel, 9:02 PM ET December 28:
+
+> make a list of the sound effects and sounds we are using in here and keep working on the sound design upgrading
+
+SD-187 · CONFIRMED (one list of every sound, and continued upgrades); every new cue's design PROPOSED until heard · [Sound list](../docs/plans/SOUND_LIST.md) · [Combat set](../assets/source/audio/open-combat/README.md) · [Playground and Arena set](../assets/source/audio/open-play/README.md) · Town Drive narrator directions · [Cockpit and arrivals](../assets/source/audio/open-cockpit/README.md) · [Town Drive car sounds](../assets/source/audio/open-drive/README.md) · [First Contact and The Hum](../assets/source/audio/open-contact/README.md) · [Master list DF-32](../docs/plans/MASTER_LIST.md#g5--dogfight) · Next: the Lenovo listens with [prompt 28](../docs/plans/astra/28-new-sounds-on-the-lenovo.md) (prompt 27 heard the earlier sounds).
+
+## December 28, 2026 · Luke and Maria missions (SD-188)
+
+Paul, the space-dragon channel, 10:05 PM ET:
+
+> luke and maria have missions where you play as luke primary and maria parry blocks and plays defense, provides powerups and health boosts
+
+SD-188 · CONFIRMED (Luke-and-Maria missions; you play Luke; Maria parries, plays defense, hands out power-ups and health boosts) · Which missions and how the parry works PROPOSED · [Decision](../docs/decisions/2026-12-29-luke-and-maria-missions.md) · [Master list PB-04, PB-05](../docs/plans/MASTER_LIST.md#g12--mommys-block-and-supplies) · Routed: team-ups (Mom and Luke), the party block decision, master list. Builds on SD-140's "she shields him".
+
+## December 29, 2026 · The Hum: the boom, Dad goes alone, and why home isn't safe (SD-189)
+
+Paul, the space-dragon channel, 9:17 AM ET:
+
+> The initial hum day 1 scene needs to change. Upon hitting the backyard ground. It needs to shake and make a loud boom noise. Dad tells the rest of the family (who is more in shock) to stay calm and he’ll go see what happened.
+> He tells the family to stay back and he investigates himself. Pick up from there and fill in the more plausible reaction that arrives at the family gaining their suits and receiving the SOS, accepting the challenge. I would think staying home being too dangerous is better so think through that. Staying home too dangerous and excusing the scavenger hunt is the problem that needs solving. Go
+
+SD-189 · CONFIRMED (the boom and shake on landing; Dad tells the shocked family to stay calm and stay back and investigates alone; home being too dangerous is what justifies the scavenger hunt) · The reasons, beats, lines and state PROPOSED · [Decision](../docs/decisions/2026-12-29-the-hum-why-home-is-unsafe.md) · [Script A1-00R](../docs/story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md) · [Master list HUM-17 to HUM-19](../docs/plans/MASTER_LIST.md#g1--chapter-one-the-hum) · [Sound list](../docs/plans/SOUND_LIST.md#the-hum-revised-landing-proposed-sd-189) · Routed: chapter 1 and A1-00 (pointers), the parts race decision, scripts index, order of operations. Next: Paul reads the draft; then the voice workshop, a scout model and The Hum's scenes 1 to 10.
+
+## December 29, 2026 · The family house's rooms, from a walkthrough (SD-190)
+
+Paul, the space-dragon channel, 9:18 to 9:46 AM ET, with three walkthrough clips in chat and six originals in Drive:
+
+> Also the house layout is wrong but we can fix iteratively
+> The rooms are incorrect
+> I will video again now that we are getting closer
+> I walk from the master bedroom to downstairs. The key difference is walking downstairs reveals the dining room which is connected open style to the main theater room with a big tv. The next is kitchen connected to kids playroom with a smaller tv on the wall which is in between the house playroom and yard
+
+December 29, 8:45 PM ET, with a clip of the room:
+
+> This is the inside of the room we are sitting in that faces the yard
+
+SD-190 · CONFIRMED (the room order in his note; fix the rooms to match the real house, iteratively) · Room sizes and the upstairs read from the clips PROPOSED · [House layout](../docs/plans/HOUSE_LAYOUT.md) · [Prompt 29](../docs/plans/astra/29-house-rooms-on-the-lenovo.md) · Routed: `src/game/home/blueprint.ts`, `ContactPlan.json`, the offline house film, master list FC-10. Next: the Lenovo walks the rebuilt plan; The Hum's one-floor stage gets the same order in its own pass; the three downstairs clips still in Drive.
+

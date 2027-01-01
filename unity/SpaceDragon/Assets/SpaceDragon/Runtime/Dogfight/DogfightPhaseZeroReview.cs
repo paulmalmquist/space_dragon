@@ -82,6 +82,11 @@ namespace SpaceDragon.Dogfight
                 StartCoroutine(FlyBoarding(Array.IndexOf(args, "-boardingUncapped") >= 0));
                 return;
             }
+            if (args[index + 1] == "sabotage" && largeCraft != null)
+            {
+                StartCoroutine(FlySabotage(Array.IndexOf(args, "-boardingUncapped") >= 0));
+                return;
+            }
             if (args[index + 1] == "clip") { StartCoroutine(FlyClipPath(ClipPath(args))); return; }
             if (args[index + 1] != "dogfight") return;
             BeginPathRecording(args);
@@ -194,7 +199,8 @@ namespace SpaceDragon.Dogfight
                     }
                     else if (combatArmed)
                     {
-                        fire = true;
+                        // SD-185: fire is one shot per press, so tap it about six times a second.
+                        fire = Time.frameCount % 10 < 5;
                         if (time % 9 > 7.5f) keys.Add(Key.LeftShift);
                         if (time >= nextRoll && Flight.EvasionEnergy >= 50 && !Flight.RollActive)
                         {

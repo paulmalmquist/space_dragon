@@ -17,6 +17,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private const int Rate = 22050, Passers = 4;
         private const float Range = 48;
         private enum Layer { Motor, Tires, Air, Passing }
+        private static readonly string[] RecordedLoops = { "motor-loop", "tires-loop", "air-loop", "passing-loop" };
         private readonly AudioClip[] clips = new AudioClip[4];
         private readonly AudioSource[] sources = new AudioSource[3 + Passers];
         private readonly Transform listener;
@@ -44,8 +45,10 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 for (int i = 0; i < clips.Length; i++)
                 {
-                    var samples = Bake((Layer)i);
-                    var clip = clips[i] = AudioClip.Create("Road." + (Layer)i, samples.Length, 1, Rate, false);
+                    // A recorded loop from Resources/TownDriveSound when there is one (SD-187).
+                    var recorded = TownDriveRecordings.Load(RecordedLoops[i]);
+                    var samples = recorded ?? Bake((Layer)i);
+                    var clip = clips[i] = AudioClip.Create("Road." + (Layer)i, samples.Length, 1, recorded != null ? TownDriveRecordings.Rate : Rate, false);
                     if (clip == null || !clip.SetData(samples, 0)) throw new NotSupportedException("PCM unavailable");
                 }
                 for (int i = 0; i < sources.Length; i++)

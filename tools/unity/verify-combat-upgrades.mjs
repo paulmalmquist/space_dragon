@@ -25,6 +25,14 @@ const output = feelOff ? path.join(outputBase, forceWebGL2 ? 'feel-off-webgl2' :
 const runId = new Date().toISOString().replace(/[:.]/g, '-');
 const runOutput = path.join(output, 'runs', runId);
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+// SD-185: one press is one shot and holding never repeats, so "keep firing" taps about six times a second.
+let stopFire = async () => {};
+function holdFire() {
+  let on = true;
+  const loop = (async () => { while (on && page && !page.isClosed()) { await page.mouse.down({ button: 'left' }); await delay(60); await page.mouse.up({ button: 'left' }); await delay(110); } })();
+  stopFire = async () => { on = false; await loop; };
+  return stopFire;
+}
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const living = state => state.enemies.filter(enemy => !enemy.dead);
@@ -126,6 +134,7 @@ async function releaseInputs() {
   if (!page || page.isClosed()) return;
   await page.evaluate(() => window.__verificationPad?.neutral());
   for (const key of inputs) await page.keyboard.up(key);
+  await stopFire();
   for (const button of ['left', 'middle', 'right']) await page.mouse.up({ button });
 }
 async function tap(key) { await page.keyboard.press(key, { delay: 65 }); }
@@ -277,9 +286,9 @@ test('racer-guided-missile-answer', async () => {
 test('gunship-front-shield-and-assisted-breath-answer', async () => {
   const before = await restart('role:Gunship'); const target = living(before)[0];
   assert.equal(target.shield, true); await aimAt(target.id);
-  await page.mouse.down({ button: 'left' });
+  await holdFire();
   const blocked = await trackUntil(target.id, s => s.shotsFired >= 3 && /SHIELDED/.test(s.toast), 'front primary fire blocked by shield');
-  await page.mouse.up({ button: 'left' });
+  await stopFire();
   assert.equal(enemyAt(blocked, target.id).health, target.health);
   await trackUntil(target.id, s => s.lockState === 'Locked', 'shielded Gunship missile lock');
   await tap('Enter');
@@ -288,9 +297,9 @@ test('gunship-front-shield-and-assisted-breath-answer', async () => {
   await capture('gunship-shielded');
   const broken = await breathAt(target.id);
   assert.equal(enemyAt(broken, target.id).shield, false); assert.equal(enemyAt(broken, target.id).health, target.health);
-  await aimAt(target.id); await page.mouse.down({ button: 'left' });
+  await aimAt(target.id); await holdFire();
   try { await trackUntil(target.id, s => enemyAt(s, target.id).health < target.health, 'ordinary damage after shield break'); }
-  finally { await page.mouse.up({ button: 'left' }); }
+  finally { await stopFire(); }
   const damaged = await snapshot(); await capture('gunship-shield-broken'); return { before, blocked, missile, broken, damaged };
 });
 
@@ -388,10 +397,10 @@ test('gas-pocket-primary-detonation-is-once-and-restarts', async () => {
   assert(pocket && !pocket.detonated && pocket.screenZ > 0);
   const box = await page.locator('#unity-canvas').boundingBox();
   await page.mouse.move(box.x + pocket.screenX * box.width, box.y + pocket.screenY * box.height);
-  await page.mouse.down({ button: 'left' });
+  await holdFire();
   const detonated = await waitState(s => s.gasDetonations === 1 && s.gas.find(item => item.id === pocket.id)?.detonated,
     'real twin laser hits gas asteroid and resolves explosion');
-  const repeat = await waitSim(.4); await page.mouse.up({ button: 'left' });
+  const repeat = await waitSim(.4); await stopFire();
   assert.equal(repeat.gasDetonations, 1); assert(repeat.shotsFired > 1);
   await capture('gas-pocket-detonated');
   const reset = await restart(); assert.equal(reset.gasDetonations, 0); assert.equal(reset.rockShots, 0);
@@ -509,10 +518,10 @@ test('typed-comeback-separate-word-protection-and-second-loss', async () => {
   assert.equal(recovered.selector, false, 'Recovery keeps the interrupted repair selector closed.');
   assert(recovered.enemies.every(enemy => enemy.threat === 0), 'Recovery breaks existing enemy tracking.');
   await waitSim(.15); // Neutral released input rearms normal combat after the tumble.
-  await page.mouse.down({ button: 'left' });
+  await holdFire();
   let normalFire;
   try { normalFire = await waitState(s => s.shotsFired > recovered.shotsFired, 'ordinary fire works after recovering with Tab released'); }
-  finally { await page.mouse.up({ button: 'left' }); }
+  finally { await stopFire(); }
   assert.equal(normalFire.selector, false);
   await fixture('comeback'); const protectedHit = await snapshot();
   assert.equal(protectedHit.hull, 30); assert.equal(protectedHit.dead, false);

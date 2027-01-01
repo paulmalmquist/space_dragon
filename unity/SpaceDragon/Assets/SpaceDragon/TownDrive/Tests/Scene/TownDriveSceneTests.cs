@@ -20,6 +20,94 @@ namespace SpaceDragon.TownDrive.Editor.Tests
         TownDriveSceneReceipt receipt;
         Transform[] nodes;
 
+        // The import receipts describe the original meshes. A preview keeps some
+        // of them in rollback bindings and adds separate LOD children. Inspect
+        // both representations without mutating the scene shared by the tests.
+        TownDriveHouseKit houses;
+        TownDriveCarKit cars;
+        Dictionary<MeshFilter, TownDriveHouseKit.Swap> houseMeshes;
+        Dictionary<Renderer, TownDriveHouseKit.Swap> houseMaterials;
+        HashSet<MeshFilter> addedMeshes;
+
+        void IndexOptionalModels()
+        {
+            var roots = scene.GetRootGameObjects();
+            houses = roots.SelectMany(root => root.GetComponentsInChildren<TownDriveHouseKit>(true)).SingleOrDefault();
+            cars = roots.SelectMany(root => root.GetComponentsInChildren<TownDriveCarKit>(true)).SingleOrDefault();
+            var swaps = houses ? houses.swaps : Array.Empty<TownDriveHouseKit.Swap>();
+            houseMeshes = swaps.ToDictionary(swap => swap.filter);
+            houseMaterials = swaps.ToDictionary(swap => (Renderer)swap.renderer);
+            addedMeshes = new HashSet<MeshFilter>();
+            if (houses) addedMeshes.UnionWith(houses.lotHouses.GetComponentsInChildren<MeshFilter>(true));
+            if (cars)
+                foreach (var entry in cars.entries)
+                    addedMeshes.UnionWith(entry.newBody.GetComponentsInChildren<MeshFilter>(true));
+        }
+
+        Mesh SourceMesh(MeshFilter filter)
+        {
+            if (!filter || addedMeshes.Contains(filter)) return null;
+            return houseMeshes.TryGetValue(filter, out var swap) ? swap.before : filter.sharedMesh;
+        }
+
+        Material[] SourceMaterials(Renderer renderer) =>
+            houseMaterials.TryGetValue(renderer, out var swap) ? swap.beforeMaterials : renderer.sharedMaterials;
+
+        [Serializable] sealed class ModelCounts
+        {
+            public string result = "";
+            public int placed = 0, variants = 0, swappedRenderers = 0, templates = 0, parked = 0;
+        }
+
+        [Test]
+        public void OptionalModelsKeepTheirLevelsAndOriginalBindings()
+        {
+            var lots = JsonUtility.FromJson<ModelCounts>(File.ReadAllText("Builds/town-drive-houses-receipt.json"));
+            var fleet = JsonUtility.FromJson<ModelCounts>(File.ReadAllText("Builds/town-drive-cars-receipt.json"));
+            Assert.That(houses != null, Is.EqualTo(lots.result == "Succeeded"));
+            Assert.That(cars != null, Is.EqualTo(fleet.result == "Succeeded"));
+            if (houses)
+            {
+                Assert.That(lots.placed, Is.EqualTo(83));
+                Assert.That(houses.lotHouses.transform.childCount, Is.EqualTo(lots.placed));
+                Assert.That(houses.variants.Length, Is.EqualTo(lots.variants));
+                Assert.That(houses.swaps.Length, Is.EqualTo(lots.swappedRenderers).And.Positive);
+                foreach (var swap in houses.swaps)
+                {
+                    Assert.That(swap.before, Is.Not.Null);
+                    Assert.That(swap.filter.sharedMesh, Is.EqualTo(swap.after));
+                    Assert.That(swap.renderer.sharedMaterials, Is.EqualTo(swap.afterMaterials));
+                    Assert.That(swap.renderer.enabled, Is.EqualTo(swap.afterEnabled));
+                    Assert.That(swap.beforeMaterials.All(material => material != null), Is.True);
+                }
+            }
+            if (cars)
+            {
+                Assert.That(cars.entries.Length, Is.EqualTo(fleet.templates + fleet.parked).And.Positive);
+                foreach (var entry in cars.entries)
+                {
+                    Assert.That(entry.oldBody.activeSelf, Is.False);
+                    Assert.That(entry.newBody.activeSelf, Is.True);
+                    Assert.That(entry.newBody.GetComponent<LODGroup>().enabled, Is.True);
+                    Assert.That(entry.newBody.GetComponentsInChildren<LODGroup>(true).Length, Is.EqualTo(1));
+                    Assert.That(entry.newBody.transform.parent, Is.SameAs(entry.oldBody.transform.parent));
+                    if (entry.oldGroup) Assert.That(entry.oldGroup.enabled, Is.False);
+                }
+            }
+            Assert.That(addedMeshes.Count, Is.EqualTo(2 * (lots.placed + fleet.templates + fleet.parked)));
+            foreach (var filter in addedMeshes)
+            {
+                Assert.That(filter.sharedMesh, Is.Not.Null);
+                Assert.That(filter.sharedMesh.vertexCount, Is.Positive);
+                var renderer = filter.GetComponent<MeshRenderer>();
+                Assert.That(renderer.sharedMaterials.Length, Is.EqualTo(filter.sharedMesh.subMeshCount));
+                Assert.That(renderer.sharedMaterials.All(material => material != null), Is.True);
+                var levels = filter.GetComponentInParent<LODGroup>(true).GetLODs();
+                Assert.That(levels.Length, Is.EqualTo(2));
+                Assert.That(levels.Count(level => level.renderers.Contains(renderer)), Is.EqualTo(1));
+            }
+        }
+
         [OneTimeSetUp]
         public void OpenGeneratedCandidate()
         {
@@ -30,6 +118,7 @@ namespace SpaceDragon.TownDrive.Editor.Tests
             scene = SceneManager.GetSceneByPath(TownDriveProject.ScenePath);
             if (!scene.IsValid() || !scene.isLoaded) { scene = EditorSceneManager.OpenScene(TownDriveProject.ScenePath, OpenSceneMode.Additive); openedScene = true; }
             nodes = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
+            IndexOptionalModels();
         }
         [OneTimeTearDown]
         public void CloseCandidate() { if (openedScene && scene.IsValid()) EditorSceneManager.CloseScene(scene, true); }
@@ -102,8 +191,13 @@ namespace SpaceDragon.TownDrive.Editor.Tests
             foreach (var asset in manifest.assets)
             {
                 var root = Node(asset.kind == "interior" ? "TownDrive.OptionalInterior" : "TownDrive.Asset." + asset.id).gameObject;
-                Assert.That(TownDriveProject.TriangleCount(root), Is.EqualTo(asset.expectedImportedTriangleCount), asset.id);
-                Assert.That(TownDriveProject.Meshes(root).Length, Is.EqualTo(asset.expectedImportedMeshCount), asset.id);
+                var imported = root.GetComponentsInChildren<MeshFilter>(true).Select(SourceMesh)
+                    .Concat(root.GetComponentsInChildren<SkinnedMeshRenderer>(true).Select(skin => skin.sharedMesh))
+                    .Where(mesh => mesh != null).ToArray();
+                long triangles = imported.Sum(mesh => Enumerable.Range(0, mesh.subMeshCount)
+                    .Where(index => mesh.GetTopology(index) == MeshTopology.Triangles).Sum(index => (long)mesh.GetIndexCount(index) / 3));
+                Assert.That(triangles, Is.EqualTo(asset.expectedImportedTriangleCount), asset.id);
+                Assert.That(imported.Length, Is.EqualTo(asset.expectedImportedMeshCount), asset.id);
             }
         }
 
@@ -222,7 +316,7 @@ namespace SpaceDragon.TownDrive.Editor.Tests
                     Assert.That(asset.HasProperty("_CastShadows"), Is.True, "Persistent URP shadow control: " + label);
                     Assert.That(asset.GetFloat("_CastShadows"), Is.Zero, "Serialized URP shadow control: " + label);
                     Assert.That(asset.GetShaderPassEnabled("ShadowCaster"), Is.False, "Serialized ShadowCaster pass: " + label);
-                    var users = sceneRenderers.Where(renderer => renderer.sharedMaterials.Contains(asset)).ToArray();
+                    var users = sceneRenderers.Where(renderer => SourceMaterials(renderer).Contains(asset)).ToArray();
                     Assert.That(users.Length, Is.GreaterThan(0), "Transparent material has no scene renderer: " + label);
                     foreach (var renderer in users)
                         Assert.That(renderer.shadowCastingMode, Is.EqualTo(ShadowCastingMode.Off), "Transparent renderer " + renderer.name + ": " + label);
@@ -249,8 +343,12 @@ namespace SpaceDragon.TownDrive.Editor.Tests
             }
             foreach (string kind in new[] { "sedan", "suv", "van" })
             {
-                var groups = Node("TownDrive.Asset.traffic-" + kind).GetComponentsInChildren<LODGroup>(true);
-                Assert.That(groups.Length, Is.EqualTo(8), "Traffic near/far parts must not overlap: " + kind);
+                var template = Node("TownDrive.Asset.traffic-" + kind);
+                var groups = template.GetComponentsInChildren<LODGroup>(true);
+                // The replacement has one LOD group of its own alongside the eight original groups.
+                var replacement = cars ? cars.entries.SingleOrDefault(entry => entry.newBody.transform.parent == template) : null;
+                var originalGroups = groups.Where(group => replacement == null || group.gameObject != replacement.newBody);
+                Assert.That(originalGroups.Count(), Is.EqualTo(8), "Traffic near/far parts must not overlap: " + kind);
                 Assert.That(groups.All(group => group.GetLODs().Length == 2), Is.True);
             }
             Assert.That(Node("TownDrive.ParkedVehicles").childCount, Is.EqualTo(manifest.parkedVehicles.Length));

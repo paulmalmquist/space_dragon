@@ -1,0 +1,58 @@
+{
+ "about": "SD-176. The family's figures made in Paul's Tripo Studio account (Paul, December 28: \"Use my Tripo to do the characters\"). Written descriptions only: no photo of anyone in the family was used, so none is a likeness. Off until Paul has seen them. The second set (\"realistic\" wording below) replaced the first, which came out cartoon-like, with two boys in Luke's model.",
+ "pipeline": "text to model (HD v3.5-20261108, PBR, 2K, de-lit, 60,000 face limit) -> rig (biped, Mixamo bone names) -> GLB export -> tools/tripo/relay -> tools/tripo/characters.py",
+ "figures": {
+  "paul": {
+   "height": 1.81,
+   "prompt": "fit man, early forties, 1.81 m, short dark brown hair, clean-shaven; cream cable-knit V-neck sweater, dark charcoal trousers, brown leather shoes; neutral A-pose",
+   "first_try": {
+    "model": "01a2bdb7-97c6-72a2-bee6-a0abeead5307",
+    "rigged": "01a2bdb8-689b-756f-ac68-8d55cdf05e22"
+   },
+   "model": "01a2bdc1-92a2-7589-9f87-9333b38ca695",
+   "rigged": "01a2bdc2-94a9-7ece-b64f-c46822ea58e3"
+  },
+  "maria": {
+   "height": 1.71,
+   "prompt": "woman, late thirties, 1.71 m, long straight dark brown hair; heather grey crew-neck t-shirt, blue jeans, brown belt, brown ankle boots; neutral A-pose",
+   "first_try": {
+    "model": "01a2bdb7-8875-74fe-8fcc-0324aee7f132",
+    "rigged": "01a2bdb8-a601-7474-94d7-4f60d031ad96"
+   },
+   "model": "01a2bdc6-17fa-73f9-ac0f-b22e1003c9bc",
+   "rigged": "01a2bdc6-e21f-7c05-a22a-07f971faaf59"
+  },
+  "luke": {
+   "height": 1.24,
+   "prompt": "seven-year-old boy, 1.24 m, short messy brown hair; navy pajamas, small rocket on the chest, small gold stars on the trousers, grey sneakers; neutral A-pose",
+   "first_try": {
+    "model": "01a2bdb8-3210-7475-85bf-8a9ed62afe62",
+    "rigged": "01a2bdba-2cfd-71b7-9acf-46d8790f1ee6"
+   },
+   "model": "01a2bdc1-8abd-718d-9c4d-315f2ffba82a",
+   "rigged": "01a2bdc2-a305-79d7-a7f5-e5ac58554815"
+  },
+  "luna": {
+   "height": 0.95,
+   "prompt": "three-year-old preschool girl, 0.95 m, light brown hair in one high ponytail; pink pajamas with small white dots, pink socks; neutral A-pose",
+   "first_try": {
+    "model": "01a2bdb7-ce6c-7b2f-aa92-ca3b236d53ae",
+    "rigged": "01a2bdb8-ac60-73cb-885c-24dff2ba1eed"
+   },
+   "model": "01a2bdc6-21e2-78ca-8e5d-334452a0cd0e",
+   "rigged": "01a2bdc7-079e-73d7-8c7e-78145fcf5bd0"
+  },
+  "lyla": {
+   "height": 0.95,
+   "prompt": "three-year-old preschool girl, 0.95 m, light brown hair in two short pigtails; pale yellow pajamas with white moons and stars, yellow socks; neutral A-pose",
+   "first_try": {
+    "model": "01a2bdb7-7f63-7660-834c-1d98fc67a67f",
+    "rigged": "01a2bdb8-c60c-7692-ad8f-a44a2d4d0917"
+   },
+   "model": "01a2bdc6-31cc-7126-89c9-65cebda25273",
+   "rigged": "01a2bdc6-e912-7cf0-bc97-d6d93dbf78e2"
+  }
+ },
+ "wording": "A single <person>, one person only, full body, realistic human proportions like a real photographed person (child: 'like a real photographed child'), <height>, <hair>, natural skin, wearing <clothes>. Standing alone in a neutral A-pose, arms 45 degrees out from the body, palms facing the thighs, feet slightly apart, facing forward. Realistic game character in the style of a modern open-world video game, not a cartoon. Negative: two people, group, duplicate, cartoon, Pixar style, stylized, big eyes, anime, chibi, toy, doll, figurine, statue, base, pedestal, text, logo, extra limbs, merged fingers, helmet, hat.",
+ "first_try_note": "First try used 'Full-body photorealistic 3D game character of ...' and came out stylized; Luke's held two boys."
+}

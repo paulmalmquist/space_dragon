@@ -63,8 +63,17 @@ namespace SpaceDragon.TownDrive.Runtime
             output.dopplerLevel=0;
             return output;
         }
+        private static readonly string[] Recorded = { "step-tile", "step-path", "door-latch", "door-close", "belt", "engine-start", "breeze-loop" };
         private static AudioClip Bake(Clip kind)
         {
+            // A recording from Resources/TownDriveSound when there is one (SD-187).
+            float[] take = TownDriveRecordings.Load(Recorded[(int)kind]);
+            if (take != null)
+            {
+                var recording = AudioClip.Create("Departure." + kind, take.Length, 1, TownDriveRecordings.Rate, false);
+                if (recording != null && recording.SetData(take, 0)) return recording;
+                if (recording != null) Object.Destroy(recording);
+            }
             double duration=kind==Clip.Breeze?4:kind==Clip.Start?.69:.33;
             float[] signal=new float[(int)(Rate*duration)];
             var random=new System.Random(392);

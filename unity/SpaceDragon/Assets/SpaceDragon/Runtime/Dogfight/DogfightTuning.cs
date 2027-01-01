@@ -104,6 +104,16 @@ namespace SpaceDragon.Dogfight
         public bool EnableBoarding = true;
         [Tooltip("SD-164 boarding numbers: hatch, flight, docking, dismantle time, help and return. PROPOSED.")]
         public BoardingTuning Boarding = new BoardingTuning();
+        [Tooltip("SD-182: a large craft with parts to pick off: shields, turrets, an engine and an armoured weak spot a family member must sabotage before the dragon can finish it. Off until it is tried on the Lenovo; -largeCraft turns it on.")]
+        public bool EnableLargeCraft = false;
+        [Tooltip("SD-182 large craft numbers: speed, shield share, open window, scan, selection, lock and turrets. PROPOSED.")]
+        public LargeCraftTuning LargeCraft = new LargeCraftTuning();
+        [Tooltip("SD-182: a member sent to an agile racer is pulled toward it on a tether once in range, then takes it apart in one sabotage, at their own pace. Off until it is tried on the Lenovo; -largeCraft turns it on too.")]
+        public bool EnableAgilePull = false;
+        [Tooltip("SD-182: who aboard scans the large craft. Lyla scans quickly; anyone else leaves it to the dragon's slower sensors, recorded as help.")]
+        public string LargeCraftScanner = "lyla";
+        [Tooltip("SD-182: who leaves the dragon to sabotage the weak spot in the lab when no party is set. Luna is quickest (Paul, December 28).")]
+        public string LargeCraftSaboteur = "luna";
         [Tooltip("Seconds to ease into and out of the perfect-roll slowdown instead of switching speed in one frame.")]
         public float PerfectRollEaseInSeconds = .06f, PerfectRollEaseOutSeconds = .16f;
         [Tooltip("Share of the ship's bank the chase camera follows, and its sway through a roll, in radians per radian.")]

@@ -1,0 +1,67 @@
+{
+ "note": "Originals for the Town Drive's car, door, belt, engine, road and footstep sounds (SD-187), fetched by the sound workshop into assets/source/audio/open-drive/raw. All CC0, read from each page's license field in the December 29 search (jwiese's engine loop is offered as CC0 or CC-BY 3.0; CC0 is used).",
+ "sources": [
+  {
+   "id": "oga-racing-car-engine-sound-loops-4",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "url": "https://opengameart.org/sites/default/files/loop_4_0.wav",
+   "license": "CC0",
+   "author": "domasx2"
+  },
+  {
+   "id": "oga-car-engine-start-01-a",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/car-engine-start-01",
+   "url": "https://opengameart.org/sites/default/files/generic_car_startengine.wav",
+   "license": "CC0",
+   "author": "looneybits"
+  },
+  {
+   "id": "oga-cardoorsfx-closing",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/cardoorsfx",
+   "url": "https://opengameart.org/sites/default/files/door_closing.wav",
+   "license": "CC0",
+   "author": "looneybits"
+  },
+  {
+   "id": "oga-cardoorsfx-opening",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/cardoorsfx",
+   "url": "https://opengameart.org/sites/default/files/door_opening.wav",
+   "license": "CC0",
+   "author": "looneybits"
+  },
+  {
+   "id": "oga-high-traffic-road-sounds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/high-traffic-road-sounds",
+   "url": "https://opengameart.org/sites/default/files/gatve%20Varniu_2.ogg",
+   "license": "CC0",
+   "author": "IgnasD"
+  },
+  {
+   "id": "oga-different-steps",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+   "url": "https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip",
+   "license": "CC0",
+   "author": "TinyWorlds",
+   "members": "*",
+   "members_used": [
+    "gravel.ogg",
+    "stone01.ogg",
+    "wood03.ogg"
+   ]
+  },
+  {
+   "id": "oga-enginemechanic-loop",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/enginemechanic-working-sound",
+   "url": "https://opengameart.org/sites/default/files/loop.flac",
+   "license": "CC0",
+   "author": "jwiese"
+  }
+ ]
+}

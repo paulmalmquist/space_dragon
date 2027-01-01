@@ -308,4 +308,5 @@ def main():
     print('HELMETS_BUILT', ' '.join(f'{m}:{facts[m]["triangles"]}' for m in members))
 
 
-main()
+if __name__ == "__main__":
+    main()
