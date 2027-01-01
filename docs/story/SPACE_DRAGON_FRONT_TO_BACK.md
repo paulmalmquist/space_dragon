@@ -31,9 +31,9 @@ A few threads run all the way through the story and pay off at the very end, so 
 
 *Day 1*
 
-It had been a normal day. Maria had done the shopping, and planted flowers by the front door, and picked up the twins, and been late for Luke, who had gone up a tree to look for her. Nothing had happened at all.
+It had been a normal day. Maria had done the shopping, and planted flowers by the front door, and picked up the twins, and been late for Luke, who had gone up a tree to look for her. At school, Luna had painted a puddle and jumped in it. Lyla had noticed that the hamster's door was open, and kept the tiny screw it had lost, because Daddy would know how it went. Luke had noticed that one paper snowflake was missing, and worked out where it had blown to, and climbed up and got it. Nothing had happened at all.
 
-Paul had been upstairs writing code since breakfast. When he finally came down, he got as far as the corner of the kitchen, and stopped, because nobody in the playroom had heard him, and looked. There was Maria with soil on her elbows, and Luna in one sock. There was Lyla on the rug, building the tallest tower of blocks in the history of the world. There was Luke with a leaf in his hair, keeping Paul's place on the sofa with one hand. This was the house where Luke learned to walk and the girls learned to climb out of their cribs. Nobody talked about that much. Paul took a picture of it, the kind you take without a camera.
+Paul had been upstairs writing code since breakfast. When he finally came down, he got as far as the corner of the kitchen, and stopped, because nobody in the playroom had heard him, and looked. There was Maria with soil on her elbows and a small pink handprint on the back of her hand, and Luna in one sock. There was Lyla on the rug, in Paul's old broken headset, building the tallest tower of blocks in the history of the world. There was Luke with a leaf in his hair, keeping Paul's place on the sofa with one hand. This was the house where Luke learned to walk and the girls learned to climb out of their cribs. Nobody talked about that much. Paul took a picture of it, the kind you take without a camera.
 
 Then he went back around the corner to the kitchen for Luna's milk, and opened the fridge, and the light in the fridge went out.
 

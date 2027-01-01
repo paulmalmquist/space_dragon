@@ -53,7 +53,7 @@ The words for beats 1 to 11 are [chapter 1's](../storybook/CH01_THE_HUM.md). Wha
 
 **[PLAY]** Three computer jobs, typed: put five lights in order (*go*), close an open bracket, and turn off something he didn't write (*off*). Any key types what Dad means, so nobody has to read or spell. How they work is in [the play-through](../../plans/OPENING_PLAYTHROUGH.md#dads-three-computer-jobs).
 
-**[SFX]** Downstairs, all through it: dinner, a bath, somebody laughing. A cup arrives by his elbow. Luke comes to the door. **[PLAY, optional]** Turn around.
+**[SFX]** Downstairs, all through it: dinner, a bath, somebody laughing. A cup arrives by his elbow, set down slowly with two hands. Luke comes to the door ("That's four five-more-minutes. I counted."). **[PLAY, optional]** Turn around: the cup was Lyla, and she's left him a tiny screw, standing on its head.
 
 In the third job, the symbol types itself across his screen, and the hum is there, very faint. **[PLAY, optional]** Drink the cup. Nothing starts until he stands up.
 
@@ -61,7 +61,7 @@ In the third job, the symbol types itself across his screen, and the hum is ther
 
 **[PLAY]** Walk down. The theater room and dining room are dark, and at the other end of the house a light is moving. Go toward it, through the kitchen. At the corner Dad stops by himself, and the whole playroom is there at once: the sofa, the small TV and the glass door. The TV is low: a cartoon about a snail who drives a bus (ours, original).
 
-**[PLAY]** Look around. Each person you look at does their small thing: Maria picks soil off her elbow, Luna pulls up her one sock, Lyla adds a block, Luke pats the empty cushion flat. There's no prompt, no meter and no limit. When you walk on, the picture is taken. **[MUSIC]** The family theme, one guitar.
+**[PLAY]** Look around. Each person you look at does their small thing: Maria picks soil off her elbow, and there's a small pink handprint on the back of her hand. Luna is drawing on her own knee, in one sock. Lyla adds a block, in Dad's old broken headset. Luke pats the empty cushion flat. There's no prompt, no meter and no limit. When you walk on, the picture is taken. **[MUSIC]** The family theme, one guitar.
 
 **[STATE]** `paul_picture_taken = true` (new, PROPOSED). It can't be missed. It returns in the ending's flip-book.
 
@@ -69,7 +69,7 @@ In the third job, the symbol types itself across his screen, and the hum is ther
 
 ## 3 · The playroom and the fridge
 
-**[PLAY]** One step in, and the toy piano goes *plink*. Sit down. Then wander: every person and a few things answer a press (the blocks, the cow cup, the glass door Lyla is looking at). **[HINT 2]** MARIA: "There's a plate for you in the fridge." **[PLAY]** Go back around the corner to the kitchen, and open the fridge. From here the TV and the glass door are out of sight. The call waits for that press, however long it takes, and comes by itself after a good while if nobody presses.
+**[PLAY]** One step in, and the toy piano goes *plink*. Lyla gets hold of his leg. He has her screw in his pocket, and it goes in the hamster. Sit down. Then wander: every person and a few things answer a press (the blocks, the cow cup, the glass door Lyla is looking at). **[HINT 2]** MARIA: "There's a plate for you in the fridge." **[PLAY]** Go back around the corner to the kitchen, and open the fridge. From here the TV and the glass door are out of sight. The call waits for that press, however long it takes, and comes by itself after a good while if nobody presses.
 
 Lyla's "It's *open*" lands here, and nobody listens.
 
@@ -113,7 +113,7 @@ Outside, the call starts again: one small voice, in their yard.
 >
 > LUKE: "You only just got here."
 
-Maria picks up her phone from the counter. **[PLAY]** Get the flashlight out of the kitchen drawer. Its light goes in Luke's hand for a second.
+Maria picks up her phone from the counter. **[PLAY]** Get the flashlight out of the kitchen drawer. Its light goes in Luke's hand for a second. Lyla holds out hers, and shuts her fingers on it.
 
 > PAUL: "As long as you can see the light, you know where I am."
 
@@ -171,7 +171,7 @@ A red line runs from his chest, through the fence, into the thing, and pulses wh
 
 **[CINE]** Luke has stayed back, as he was told. But he can't see Daddy. He can see the flashlight lying in the grass, and next to it something big and black with Daddy's voice.
 
-**[PLAY] You're Luke.** Go around behind the swings, which is further back, and climb the slide. Look out over the whole town, with streaks coming down all over it: one by his school, one across the street. Lean. He slips, and the four silver limbs catch him. **His suit.**
+**[PLAY] You're Luke.** Go around behind the swings, which is further back, and climb the slide. Look out over the whole town, with streaks coming down all over it: one by his school, one across the street. He counts eleven. Lean. He slips, and the four silver limbs catch him. **His suit.**
 
 **[CINE]** Dad turns, and the front of the helmet slides open, so it's his face. With the fence gone, the crack in the thing opens, white fire comes out, and it takes off around the yard like a balloon you've let go of.
 
@@ -181,7 +181,7 @@ A red line runs from his chest, through the fence, into the thing, and pulses wh
 
 ## 9 · Luna gets in front of Mama
 
-**[PLAY] You're Luna.** Run across the grass, stand against Mama's legs, and stomp. The puddle goes pink. The thing spins in it, slower and slower, and stops against her hands. **Her suit.**
+**[PLAY] You're Luna.** Run across the grass, stand against Mama's legs, and stomp, the same stomp as in the paint this afternoon. The puddle goes pink. The thing spins in it, slower and slower, and stops against her hands. **Her suit.**
 
 > LUNA: "NO! That's MY mama!"
 
@@ -189,7 +189,7 @@ If you wait, the thing circles the yard again. It never arrives before you do.
 
 ## 10 · Lyla stands still
 
-**[CINE]** Everybody is shouting and the thing is getting louder. **[PLAY] You're Lyla.** You can only look around. The shouting drops away. **[HINT 1]** By her foot, a small light blinks when the big one does. Press, and her visor comes down and draws a line from the piece to the hole. **Her suit.**
+**[CINE]** Everybody is shouting and the thing is getting louder. **[PLAY] You're Lyla.** You can only look around. The shouting drops away, the way it did with the headset. **[HINT 1]** By her foot, a small light blinks when the big one does. Press, and her visor comes down and draws a line from the piece to the hole. **Her suit.**
 
 > LYLA: "IT'S OPEN! IT NEEDS THIS ONE!"
 
@@ -205,7 +205,7 @@ If you wait, the thing circles the yard again. It never arrives before you do.
 >
 > PAUL: "It was weird."
 
-**[PLAY]** Try your suit, as anybody, for as long as you like: lift the fence, climb the slide, open the umbrella, splash, look at things. Sit down next to Dad when you're ready.
+**[PLAY]** Try your suit, as anybody, for as long as you like: lift the fence, climb the slide, open the umbrella, splash, look at things. Sit down next to Dad when you're ready. Lyla brings him the flashlight, held straight out in both hands, and keeps it.
 
 > PAUL: "I don't think they were calling us, bud. I think they were calling anybody. We were just the closest."
 >

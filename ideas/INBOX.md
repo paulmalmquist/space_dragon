@@ -71,6 +71,12 @@ And at 12:22 PM ET, Dad's suit scene (SD-204):
 > Dad  
 > Ok I can read something. It seems like the suit is connected to whatever just landed here
 
+At 2:38 and 2:41 PM ET, the kids in class and the test for the whole prologue (SD-205):
+
+> When Maria is on her way to school after shopping, you switch to playing as Luna and Lyla in a classroom. Same for Luke
+
+> The prologue has to get everyone to know the family and fill in gaps I know intuitively but a new player wouldnt
+
 Routed to the [decision](../docs/decisions/2027-01-01-a-normal-day-and-an-emergency.md), the [prologue](../docs/story/storybook/CH00_BEFORE_THE_HUM.md), [chapter 1](../docs/story/storybook/CH01_THE_HUM.md) and the [Day 1 script](../docs/story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md). The play order is in [the play-through](../docs/plans/OPENING_PLAYTHROUGH.md). Both girls' suit moments stay. Nothing is voiced or built.
 
 ### January 1, 2027 · Dad at home and no boxes (SD-201)

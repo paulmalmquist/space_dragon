@@ -20,7 +20,7 @@ One. Two. Four. Three. Five.
 
 "Five more minutes!" he shouted, down the stairs. Nobody had asked.
 
-Somebody put a cup down next to his elbow. "Thank you," said Paul, to the screen. By the time he looked around, there was only the cup.
+Somebody put a cup down next to his elbow. Whoever it was did it very slowly, with two hands. "Thank you," said Paul, to the screen. By the time he looked around, there was only the cup.
 
 The next part didn't work at all. It's nearly always something small. He went down the lines, one after another, past a hundred that were fine, and there it was. It was a bracket, which is a curved sort of mark that comes in two halves, like a buckle, and somebody had left this one open. It had been Paul.
 
@@ -32,7 +32,7 @@ Outside the window, it got dark. Somebody was having a bath, and it sounded as t
 
 "Five more minutes, bud."
 
-"You said that before."
+"That's four five-more-minutes," said Luke. "I counted."
 
 "This is a different five," said Paul, to the screen.
 
@@ -52,7 +52,9 @@ It blinked at him. Above it, the line he was on began to fill up by itself, with
 
 He typed *off*. The shape went, and the lights went, and he checked that it was off. Then he took off the headset, which left a line in his hair.
 
-The cup had something pink in it, and it took him a minute to work out that it had been ice cream. He drank it anyway, because somebody had carried it all the way up the stairs for him, and he hadn't even looked up. He had been coming down in five minutes for about an hour and a half.
+The cup had something pink in it, and it took him a minute to work out that it had been ice cream. He drank it anyway, because somebody had carried it all the way up the stairs for him, and he hadn't even looked up. Next to where it had been was a screw, a very small one, standing on its head. Nobody else in the house would have stood it on its head. He put it in his shirt pocket.
+
+He had been coming down in five minutes for about an hour and a half.
 
 He went down the stairs fast. It was dark at the bottom. The big TV was off, and there was nobody on the big sofa. Somebody had wiped the dining table, mostly, and the rest of it was pink. But at the other end of the house there was a light, and it was moving, the way it does when people are watching something.
 
@@ -62,7 +64,7 @@ Nobody had heard him.
 
 When you came around that corner, you got the whole playroom at once. There was the glass door to the yard, with the dark behind it, and next to it was the little TV, with the sound turned low. It was the one about the snail who drove a bus. And there, looking at it, with the light all over them, was everybody he had.
 
-There was Maria, with her shoes off, and soil on both her elbows. There was Luna, fitted in under Maria's arm, where she went, wearing one sock. There was Lyla on the rug, building the tallest tower of blocks in the history of the world, or at least of the rug. And there was Luke, with a leaf in his hair, sitting up very straight, with one hand flat on the cushion beside him, so that nobody could take it.
+There was Maria, with her shoes off, and soil on both her elbows, and a small pink hand printed on the back of one of hers. There was Luna, fitted in under Maria's arm, where she went, wearing one sock and drawing on her own knee. There was Lyla on the rug, building the tallest tower of blocks in the history of the world, or at least of the rug. She was wearing his old headset, the broken one, with the wire hanging down behind. And there was Luke, with a leaf in his hair, sitting up very straight, with one hand flat on the cushion beside him, so that nobody could take it.
 
 Nobody was sitting there. It was Paul's.
 
@@ -78,7 +80,15 @@ Then he took one step, and stepped on the toy piano.
 
 "DADDY!" said Luna.
 
-Luke didn't say anything. He looked at the place on Paul's head where the headset wasn't.
+Lyla didn't say anything. She had already got hold of his leg.
+
+"I've got it right here," Paul told her, and he patted his shirt pocket. "What does it go in?"
+
+"The *hamster*," said Lyla.
+
+Paul said they had better see to that, first thing. Lyla thought so, too, and she went back to her tower.
+
+Luke was looking at the place on Paul's head where the headset wasn't.
 
 "*All* the way done?" he said.
 
@@ -192,6 +202,8 @@ Paul had already turned to go. He didn't have a second to spare, and he came bac
 
 Paul wanted to say yes. But he didn't know, and Luke would have been able to tell. So he switched on the flashlight and put the light in Luke's hand, like a coin.
 
+Lyla held out her hand, too. So he put it in hers, and she shut her fingers on it, and held on.
+
 "Watch this," he said. "As long as you can see the light, you know where I am."
 
 They watched it go, over the back of the sofa. It went across the rug, in between the blocks, and it stopped at the glass door.
@@ -280,6 +292,8 @@ He went to the top.
 
 From the top of the slide, you could see everything. You could see a great big black knight, with red light all over him, holding up their fence. You could see the sky, and the sky was *full* of them, bright streaks, breaking apart and coming down all over town. There was one by his school. There was one right across the street. Luke leaned out to count them. You had to lean a long way.
 
+Luke didn't fall off things. He'd been to the top of everything there was, and he always knew where his feet were. But he'd got as far as eleven, and there was another one, and he was wondering where that one would land.
+
 His foot went.
 
 There was nothing under him. There was just time to think *oh*. And then something had hold of the rail, and it wasn't his hand.
@@ -360,7 +374,7 @@ There was a light in the grass. It was about the size of a block. When the big l
 
 Lyla squatted down and looked at it the way she looked at everything, which was completely.
 
-"Why's it *out?*" she said.
+"Why's it *out?*" she said. It had come out of something.
 
 *Click.* Something slid down in front of her eyes, as clear as a window, with one bright line drawn across it. The line started at the little light. It went over the grass, and in between everybody's legs, and it ended at the crack. And the crack, when you looked at it properly, wasn't a crack. It was a hole, and it was the shape of a block.
 
@@ -429,6 +443,8 @@ Luke nodded.
 The flashlight was still lying where Paul had put it, shining at nothing. He looked at it for a bit.
 
 "That one's on me," he said. He held out one big black arm, and Luke came and fitted himself in under it.
+
+It was Lyla who went and got the flashlight. She held it in both hands, straight out in front of her, and the light went all the way to the end of the yard. She looked at that for a while. Then she came and sat on Daddy's other side, and she didn't give it back.
 
 The thing in the goo had begun to hum. It was the same almost-tune, but nobody was calling it out now. It was the way you hum when you've been crying, and you've stopped.
 

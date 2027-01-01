@@ -12,18 +12,20 @@ Nothing here is a lesson screen, nothing has to be read, and nothing can be fail
 
 ## The afternoon (PROPOSED)
 
-**Story copy:** [Before the Hum](../story/storybook/CH00_BEFORE_THE_HUM.md) (SD-200 to SD-202, PROPOSED, waits for Paul's read) gives these stops their words. Paul, January 1: "I think the mental portrait of a normal day is what I'm after". So it's an ordinary afternoon: Dad is working upstairs and calls about nothing much, Maria runs late for Luke, and everyone ends up on the sofa. What the day leaves on them (soil, one sock, a leaf) is what Dad sees when he comes down ([decision](../decisions/2027-01-01-a-normal-day-and-an-emergency.md)). Paul also set how it starts (SD-203, CONFIRMED): New Game puts you in control of Maria, walking in third person from the kitchen and leaving from the garage, and Dad takes over once she's home with the kids ([play-through](../plans/OPENING_PLAYTHROUGH.md)).
+**Story copy:** [Before the Hum](../story/storybook/CH00_BEFORE_THE_HUM.md) (SD-200 to SD-205, PROPOSED, waits for Paul's read) gives these stops their words. Paul, January 1: "I think the mental portrait of a normal day is what I'm after". So it's an ordinary afternoon: Dad is working upstairs and calls about nothing much, Maria runs late for Luke, and everyone ends up on the sofa. What the day leaves on them (soil, a pink handprint, one sock, a leaf) is what Dad sees when he comes down ([decision](../decisions/2027-01-01-a-normal-day-and-an-emergency.md)). Paul also set how it starts (SD-203, CONFIRMED): New Game puts you in control of Maria, walking in third person from the kitchen and leaving from the garage, and Dad takes over once she's home with the kids ([play-through](../plans/OPENING_PLAYTHROUGH.md)).
 
 | Stop | What Maria does | Teaches | Who's aboard after |
 | --- | --- | --- | --- |
 | Home | Walks out to the van, backs out of the driveway, stops at the end of the court | Gas, brake, steering, the stop sign | Nobody |
 | The grocery store | Parks, carries two bags back, loads the trunk | Parking in a marked space, walking, the trunk | Nobody |
 | The Home Depot garden center | Picks up bags of soil (the dragon piece stays a later beat) | A signalled left turn, a busy lot | Nobody |
+| *On the way* | *You play Luna and Lyla in their classroom (SD-205)* | Stomping, looking, switching | |
 | The girls' school | Joins the pickup line, Luna and Lyla climb in, buckles them | Waiting in a queue, the buckling challenge | Luna, Lyla |
+| *On the way* | *You play Luke in his (SD-205)* | Running, climbing | |
 | Luke's school | Same, for Luke | The challenge again, faster | Luna, Lyla, Luke |
 | Home | Pulls into the driveway | Parking at home | Everyone |
 
-The schools are invented ("Use placeholders"): generic buildings with an invented name sign, at sites the [map pipeline](../../tools/osm_town/README.md) picks on plausible streets at least 1 km from every real school. No real school, its name, its layout or a route to it appears anywhere in the repository. School interiors, teachers and other children are not shown.
+The schools are invented ("Use placeholders"): generic buildings with an invented name sign, at sites the [map pipeline](../../tools/osm_town/README.md) picks on plausible streets at least 1 km from every real school. No real school, its name, its layout or a route to it appears anywhere in the repository. Two invented classrooms, with invented teachers and classmates, are shown since January 1, when Paul asked to play the kids in class while Maria drives ([SD-205](../decisions/2027-01-01-play-the-kids-in-class.md)). Nothing in them copies a real school.
 
 At real distances the whole afternoon is about 22 km, or 22 minutes at the speed limits (the pipeline's December 27 run). After the first leg, the player can skip ahead to the next stop with a short drive-by shot (PROPOSED); the first leg is always driven.
 
