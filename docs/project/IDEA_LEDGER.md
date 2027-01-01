@@ -1,5 +1,7 @@
 # Idea ledger
 
+**SD-088/SD-089 setup follow-up, November 18:** the owner's setup request is [captured in the inbox](../../ideas/INBOX.md). [Local evidence](../reports/2026-11-18-local-unity-playtest-setup.md) verifies generation, 31 Unity tests and both Windows builds for published `fcfebfad` plus scoped setup repairs. Native visual/input review and exact cloud `3c76fd6` remain open; the labs' overall work state is not promoted to verified play. This supports the existing entries and adds no creative decision.
+
 The owner supplies ideas in [the inbox](../../ideas/INBOX.md) or chat. Agents maintain this index. Keep the source wording in the inbox and put the full decision or design in its canonical destination.
 
 **Authority:** CONFIRMED = owner direction or explicitly authorized implementation choice; PROPOSED = suggestion; BOOKMARKED = established future capability; OPEN = unresolved. **Work state:** captured, planned, in-progress, verified, parked. Verification describes evidence for the named task, not completion of the entire idea.

@@ -351,6 +351,9 @@ namespace SpaceDragon.Playground.Editor
             if (EditorUserBuildSettings.activeBuildTarget != target)
                 throw new InvalidOperationException("Launch Unity with -buildTarget " + (target == BuildTarget.WebGL ? "WebGL" : "Win64") + " before this entry point; no mid-method domain reload is permitted.");
             SetupArena();
+            // The player needs URP global settings even when the shared project's
+            // default pipeline was unset before setup. Restore it after the build.
+            using var buildPipelineScope = new PipelineScope(AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(PipelinePath), new List<string>());
             string folder = target == BuildTarget.WebGL ? output : Path.GetDirectoryName(output);
             Directory.CreateDirectory(folder);
             // Only this scene is passed; the shared build settings list is left as it was.

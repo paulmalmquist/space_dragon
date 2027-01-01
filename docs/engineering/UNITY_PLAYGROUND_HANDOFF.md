@@ -1,6 +1,6 @@
 # Luke's Playground and Luke's Arena — Unity runbook (SD-088, SD-089)
 
-Status: **IMPLEMENTED; Unity import, play and builds NOT TESTED**, for both scenes. Written in cloud sessions with no Unity Editor. Read the [playground decision](../decisions/2026-11-15-unity-native-lukes-playground.md) and the [arena decision](../decisions/2026-11-16-lukes-arena-abilities-and-stealth.md) first. The arena has [its own section](#lukes-arena-sd-089) below; generate the playground first, because the arena reuses its pipeline and hero. Coordinate exclusive Editor ownership as for every other channel in `unity/SpaceDragon`.
+Status: **IMPLEMENTED; local setup, 31 Unity tests and both Windows builds VERIFIED for published `fcfebfad` plus scoped repairs; native visuals/input NOT VERIFIED.** The [November 18 receipt](../reports/2026-11-18-local-unity-playtest-setup.md) records the isolated workspace, exact commands, failures and limits. The newer cloud `3c76fd6` revision was unavailable and remains NOT TESTED. The original cloud authoring notes below retain their historical context. Read the [playground decision](../decisions/2026-11-15-unity-native-lukes-playground.md) and the [arena decision](../decisions/2026-11-16-lukes-arena-abilities-and-stealth.md) first. The arena has [its own section](#lukes-arena-sd-089) below; generate the playground first, because the arena reuses its pipeline and hero. Coordinate exclusive Editor ownership as for every other channel in `unity/SpaceDragon`.
 
 ## Run it (Windows, pinned Unity 6000.6.7f1)
 
@@ -109,7 +109,7 @@ Saves use PlayerPrefs key `space-dragon.arena.v1` with a backup key: stars, spar
 
 ## Not done
 
-- No Unity run of any kind; no device or performance measurement.
+- Native visual/input review remains open after the November 18 black capture and desktop activation failure. Both Windows builds and 31 Unity tests pass for the recorded local baseline; Web builds, sustained performance and physical controller remain NOT TESTED.
 - No story mission, family party or sidekick. Spider Climb, Tether Snare and Spider Pounce exist in the arena only; mechanical limbs do not exist.
 - No swings on the swing set, no marked climbing faces in the playground itself, no ambient audio.
 - The arena's robots are primitives, not authored models, and nothing in it has been tuned by play.

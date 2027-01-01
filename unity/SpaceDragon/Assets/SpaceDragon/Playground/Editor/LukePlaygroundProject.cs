@@ -191,6 +191,9 @@ namespace SpaceDragon.Playground.Editor
                 bool normal = path.EndsWith("-normal.png", StringComparison.Ordinal);
                 bool color = path.EndsWith("-color.png", StringComparison.Ordinal);
                 importer.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                // Minimal source metadata can upgrade to a cubemap on first import.
+                // The hero's UV maps must be Texture2D assets for glTFast and URP.
+                importer.textureShape = TextureImporterShape.Texture2D;
                 importer.sRGBTexture = color;
                 importer.mipmapEnabled = true;
                 importer.wrapMode = TextureWrapMode.Repeat;
@@ -235,7 +238,7 @@ namespace SpaceDragon.Playground.Editor
             Texture2D Load(string channel)
             {
                 string path = Characters + "/playground-kid-" + part + "-" + channel + ".png";
-                return AssetDatabase.LoadAssetAtPath<Texture2D>(path) ?? throw new FileNotFoundException("Missing hero texture.", path);
+                return AssetDatabase.LoadAssetAtPath<Texture2D>(path) ?? throw new FileNotFoundException("Missing hero Texture2D: " + path, path);
             }
             material.SetTexture("_BaseMap", Load("color"));
             material.SetTexture("_BumpMap", Load("normal"));
@@ -532,6 +535,9 @@ namespace SpaceDragon.Playground.Editor
             if (EditorUserBuildSettings.activeBuildTarget != target)
                 throw new InvalidOperationException("Launch Unity with -buildTarget " + (target == BuildTarget.WebGL ? "WebGL" : "Win64") + " before this entry point; no mid-method domain reload is permitted.");
             Setup();
+            // Keep URP selected through the build so Unity includes its global settings
+            // and shader variants. Setup restores the shared project to its prior pipeline.
+            using var buildPipelineScope = new PipelineScope(AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(PipelinePath), new List<string>());
             string folder = target == BuildTarget.WebGL ? output : Path.GetDirectoryName(output);
             Directory.CreateDirectory(folder);
             // Only this scene is passed; the shared build settings list is left as it was.

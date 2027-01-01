@@ -68,3 +68,9 @@ unity/SpaceDragon/Assets/SpaceDragon/Dogfight/oscar-export-receipt-v001.json -te
 unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/**/*.txt text eol=lf
 # Preserve the Blender receipt's hash-pinned original bytes across checkout.
 unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/v004/source-receipt.json -text whitespace=cr-at-eol
+
+# Playground hero provenance pins the generated glTF and original license bytes.
+unity/SpaceDragon/Assets/SpaceDragon/Playground/Imported/Characters/*.gltf text eol=lf
+unity/SpaceDragon/Assets/SpaceDragon/Playground/Imported/Characters/LICENSE-Microsoft-Rocketbox.txt text eol=lf
+public/assets/playground/hero/*.gltf text eol=lf
+public/assets/playground/hero/LICENSE-Microsoft-Rocketbox.txt text eol=lf

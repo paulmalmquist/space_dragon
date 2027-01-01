@@ -4,6 +4,14 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### November 18, 2026 — local Unity review setup (SD-088/SD-089 follow-up)
+
+Owner wording:
+
+> Can you please set up what we need there for my space_dragon repo
+
+Context: the supplied screenshot showed the cloud task blocked on in-player review of Luke at `refine/luke-controls@3c76fd6`, needing the pinned Editor or a playable build. Routing receipt: **CONFIRMED setup request / technically verified for named toolchain checks; play review open.** An isolated published baseline was used because that cloud revision and its patch were unavailable locally. [Evidence](../docs/reports/2026-11-18-local-unity-playtest-setup.md) records existing activation, scoped setup repairs, 31 Unity tests, native builds, the black-capture/window-activation blocker and preserved original files. No gameplay redesign, merge, push, upload or deployment. Next: obtain the exact cloud revision and finish visible native input review.
+
 ### October 31, 2026 — Google Vids with manual exports (SD-076)
 
 Owner wording:
