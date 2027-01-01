@@ -59,6 +59,8 @@ namespace SpaceDragon.TownDrive.Runtime
             var collisions=new List<string>();
             foreach (var c in UnityEngine.Object.FindObjectsByType<Collider>(FindObjectsInactive.Include,FindObjectsSortMode.None))
                 collisions.Add($"{c.name}|{c.GetType().Name}|{c.bounds.ToString("F5")}|{c.enabled}|{c.isTrigger}");
+            foreach(var c in sceneObstacles)
+                collisions.Add(FormattableString.Invariant($"{c.id}|{c.x:R}|{c.z:R}|{c.radius:R}"));
             collisions.Sort(StringComparer.Ordinal);
             File.WriteAllLines(Path.Combine(destination,"colliders.tsv"),collisions);
         }

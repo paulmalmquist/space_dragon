@@ -1,0 +1,35 @@
+SPACE DRAGON     /     SIDEWALK
+Local Windows preview · keep on this computer
+
+Open Start.cmd. Allow a moment for the street and both characters to load.
+The short walk starts beside the first bend. This review does not save a game.
+
+ON FOOT
+
+W / S      Walk along the sidewalk in either direction
+A / D      Move across it. D takes you toward the curb.
+Ctrl       Hold to jog
+Shift      Hold to run
+Tab        Switch between Luke and Lyla. Space works too.
+Q / E      Orbit the camera. C turns it a quarter turn.
+Wheel      Move the camera in or out
+
+VAN
+
+F          Switch between walking and driving
+W / S      Accelerate or brake and reverse
+A / D      Steer
+Space      Handbrake
+C          Cabin or chase camera
+Q / E      Look left or right
+
+P          Pause or resume. Press P after switching windows.
+R          Restart the preview position
+Esc        Quit
+
+The four silent films run for 30 seconds each. In Matched views, open Compare.html.
+Choose a camera or a face. Drag the divider or use the buttons below the image.
+
+These local studies are unfinished. The driver can leave the featured stretch.
+The walking area follows the continuous 37 m section with a grass strip and curb.
+The menu stamp belongs to the original Windows player. No account is needed.

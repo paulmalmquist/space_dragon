@@ -43,9 +43,20 @@ namespace SpaceDragon.TownDrive.Runtime
             if (lateral > 1)
                 p.y = lateral > 4.2f ? .014f : lateral > 3.96f ? .15f :
                     Mathf.Lerp(.08f,.025f,Mathf.InverseLerp(1,1.55f,lateral));
+            if(lateral>1 && lateral<4.2f && s>16)
+            {
+                foreach(var ramp in ramps)
+                {
+                    // Test the driveway and walk at the house on the active path.
+                    if(ramp.lot.position.x < -80 || ramp.lot.position.x > -40)continue;
+                    var q=Quaternion.Inverse(ramp.lot.rotation)*(p-ramp.lot.position);
+                    if(Mathf.Abs(q.x-ramp.x)>ramp.radius)continue;
+                    float height=Mathf.Lerp(.117f,.036f,Mathf.InverseLerp(ramp.near,ramp.far-.24f,-q.z));
+                    if(lateral<3.96f||ramp.radius>1)p.y=height;
+                }
+            }
             return p;
         }
-
 
         public static float Level(Vector3 point,float s)
         {

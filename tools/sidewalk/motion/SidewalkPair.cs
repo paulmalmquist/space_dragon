@@ -27,6 +27,9 @@ public sealed class SidewalkPair
     public float WorstSlideMm => Mathf.Max(LukeSlideMm, LylaSlideMm);
     public int PlantedSamples => LukeSamples + LylaSamples;
     public int CurbSteps => luke.steps + lyla.steps;
+    // When a sidewalk patrol is ahead, tuck in behind the leader.
+    // The caller supplies the local width available to pass.
+    public float SingleFile { get; set; }
     public float FollowerSpeed => B.speed;
 
     public SidewalkPair(SidewalkChild luke, SidewalkChild lyla, Func<float, float, Vector3> ground,
@@ -79,6 +82,12 @@ public sealed class SidewalkPair
         float flankSign = Mathf.Abs(offset) > .12f ? Mathf.Sign(offset) : (LeadLyla ? -1 : 1);
         Vector2 flank = normal * (.61f * flankSign);
         var target = Clamp(A.pos - drag * gap + flank);
+        if(SingleFile > 0f)
+        {
+            var behind = A.pos - drag * .99f;
+            behind.x = Mathf.Max(behind.x, .79f);
+            target = Clamp(target + (behind-target)*SingleFile);
+        }
         if ((target - A.pos).sqrMagnitude < .3f)
             target = Clamp(A.pos - drag * gap - flank);
         Vector2 error = target - B.pos;

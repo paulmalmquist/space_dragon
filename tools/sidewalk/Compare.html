@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; script-src 'unsafe-inline'">
+<title>Sidewalk · Matched views</title>
+<style>
+*{box-sizing:border-box}body{background:#111917;color:#f5f1e6;font:16px/1.4 "Segoe UI",sans-serif;margin:0 auto;padding:3vh 4vw;max-width:1640px}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(25px,3vw,42px);font-weight:520;margin:0}small{color:#b4c6be;letter-spacing:.09em;font-weight:650;text-transform:uppercase}
+button,select{font:inherit;color:inherit;padding:8px 14px;border:1px solid #45605a;border-radius:7px;background:#1e302b;cursor:pointer}
+button:hover,select:hover{border-color:#f8ba75}button:focus-visible,select:focus-visible{outline:2px solid #f8ba75}figure{position:relative;aspect-ratio:1366/768;background:#202c2b;margin:2vh 0;width:min(100%,124vh);overflow:hidden;border-radius:8px}
+img{width:100%;height:100%;position:absolute;inset:0}#current{clip-path:inset(0 0 0 var(--x))}
+figure:after{content:"";position:absolute;left:var(--x);width:2px;top:0;bottom:0;background:#ffe3a2;pointer-events:none}
+label{position:absolute;top:12px;padding:5px 11px;color:white;background:#0a171ad6;border-radius:5px;font-size:13px;font-weight:600}
+label:first-of-type{left:12px}label:last-of-type{right:12px}input{width:min(100%,124vh);margin:0;accent-color:#f9bc70}
+figcaption{color:#bbcec5;margin-bottom:12px}main{display:grid;justify-items:center}nav{margin-top:1ex}footer{justify-content:center}
+</style>
+<header><div><small>Space Dragon &nbsp; / &nbsp; local review</small><h1>Sidewalk</h1></div>
+<nav><button id="prev" aria-label="Previous view">←</button><select id="view" aria-label="Choose a view"></select><button id="next" aria-label="Next view">→</button></nav></header>
+<main><figure id="stage" style="--x:50%"><img id="prior" alt="SKYLINE"><img id="current" alt="SIDEWALK"><label>SKYLINE</label><label>SIDEWALK</label></figure>
+<input type="range" min="0" max="100" value="50" id="handle" aria-label="Percentage of earlier view">
+<p id="note"></p></main><footer><button id="old">Earlier view</button><button id="both">Split</button><button id="now">New view</button></footer>
+<script>
+const $=id=>document.getElementById(id), menu=$("view"), frames=[];
+for(const s of [55,65,103,131,32])for(const eye of ["Child","Adult"]){
+  const id=eye+s+".png";
+  frames.push([eye+" eye · "+s+" m","Before/"+id,"After/"+id,(eye==="Child"?"1.02":"1.62")+" m above the route-side walk · 60° vertical field of view"]);
+}
+for(const [id,label] of [["Cabin","Cabin · 55 m"],["Cabin103","Cabin · 103 m"],["Chase","Chase · 58 m"],["Chase120","Chase · 120 m"],["Post","Return · 308 m"]])
+ frames.push([label,"Before/"+id+".png","After/"+id+".png","Matched van position, camera rotation and field of view"]);
+for(const child of ["Luke","Lyla"])for(const deg of [0,38,90])
+ frames.push([child+" · "+deg+"°","Portraits/"+child+"-SKYLINE-"+deg+".png","Portraits/"+child+"-SIDEWALK-"+deg+".png","1.5 m from the eyes · matched lighting and lens · different rigs and poses"]);
+frames.forEach(([name],i)=>menu.add(new Option(name,i)));
+function show(index){
+ const i=(index+frames.length)%frames.length;menu.selectedIndex=i;
+ const [label,a,b,hint]=frames[i]; $("prior").src=a;$("current").src=b;$("note").textContent=hint;
+}
+function split(x){$("stage").style.setProperty("--x",x+"%");$("handle").value=x;}
+$("handle").oninput=e=>split(e.target.value);
+$("old").onclick=()=>split(100);$("both").onclick=()=>split(50);$("now").onclick=()=>split(0);
+menu.onchange=()=>show(menu.selectedIndex);
+$("prev").onclick=()=>show(menu.selectedIndex-1);$("next").onclick=()=>show(menu.selectedIndex+1);
+function drag(e){const r=$("stage").getBoundingClientRect();split(Math.round(100*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))))}
+$("stage").onpointerdown=e=>{$("stage").setPointerCapture(e.pointerId);drag(e)};
+$("stage").onpointermove=e=>{if(e.buttons===1)drag(e)};$("stage").ondragstart=()=>false;show(0);
+</script>
+</html>

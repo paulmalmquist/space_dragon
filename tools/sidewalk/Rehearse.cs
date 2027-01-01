@@ -28,6 +28,17 @@ namespace SpaceDragon.TownDrive.Runtime
             session.Advance(dt,controls);
             LookAtLot(House4);
             lookInput*=Mathf.SmoothStep(0,1,Mathf.InverseLerp(1,6,t))*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(11,14,t)));
+            if(!inside)
+            {
+                LookAtLot(House3);
+                lookInput*=.48f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(16,20,t))
+                    *(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(21,24,t)));
+                if(t>24)
+                {
+                    LookAtLot(new Vector3(-126.29f,0,-67.92f));
+                    lookInput*=.82f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(24,28,t));
+                }
+            }
             Render(dt,t==0);
         }
 
@@ -46,8 +57,9 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             azimuth=solo ? Mathf.SmoothStep(17,109,Mathf.InverseLerp(2,14,t))
                 +Mathf.SmoothStep(0,45,Mathf.InverseLerp(15,20,t))
-                -Mathf.SmoothStep(0,105,Mathf.InverseLerp(21,29,t)) : 52+32*Mathf.Sin(t*.29f);
-            range=solo?2.62f:3.78f;
+                -Mathf.SmoothStep(0,105,Mathf.InverseLerp(21,29,t)) :
+                67+24*Mathf.Sin(t*.26f)+Mathf.SmoothStep(0,35,Mathf.InverseLerp(10,18,t));
+            range=solo?2.72f:3.52f;
             Walk(dt,forward,side,run,swap,solo);
         }
 

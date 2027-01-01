@@ -21,8 +21,17 @@ namespace SpaceDragon.TownDrive.Runtime
         Material shade;
         Mesh shadowShape;
 
+        readonly Vector3[] streetFurniture=new Vector3[2];
         void People()
         {
+            for(int i=0;i<2;i++)
+            {
+                var road=session.Simulation.Route;
+                var marker=road.PointAtDistance(i==0?58:68);
+                float width=(float)DriveRoute.RoadHalfWidth(road.Data.sections[marker.sectionIndex])+1.36f;
+                streetFurniture[i]=new Vector3((float)marker.x,0,(float)marker.z)
+                    -new Vector3((float)Math.Cos(marker.yaw),0,-(float)Math.Sin(marker.yaw))*width;
+            }
             boy=new SidewalkChild(transform,true);
             girl=new SidewalkChild(transform,false);
             pair=new SidewalkPair(boy,girl,SidewalkStreet.Ground,1,SidewalkStreet.Length-1,StartAt);
@@ -91,6 +100,14 @@ namespace SpaceDragon.TownDrive.Runtime
 
         void Walk(float dt,float w,float d,float run,bool swap,bool solo=false)
         {
+            // Leave the local pedestrian on the original patrol. Fall into
+            // single file to pass on the outside. Explicit side input wins.
+            float pass=Mathf.Min(Mathf.InverseLerp(7.2f,11.9f,pair.Distance),
+                Mathf.InverseLerp(26.1f,22.3f,pair.Distance));
+            if(Mathf.Abs(d)>.02f||pair.Lateral>1.02f)pass=0;
+            pair.SingleFile=Mathf.MoveTowards(pair.SingleFile,pass,dt*2);
+            if(Mathf.Abs(w)>.1f && pass>0)
+                d=Mathf.Clamp((.815f-pair.Lateral)*1.46f,-.55f,.55f)*pass;
             pair.Tick(dt,w,d,run,swap);
             Contacts();
             // The van stays parked with the parking brake. The town's traffic and
@@ -105,6 +122,18 @@ namespace SpaceDragon.TownDrive.Runtime
             var delta=Quaternion.AngleAxis(azimuth,Vector3.up)*f;
             float spread=solo ? 0 : Mathf.Max(0,Vector3.Distance(pair.Leader.position,pair.Follower.position)-1.12f);
             var eye=focus+delta*(range+spread*.74f)+Vector3.up*(range*.115f);
+            // Clear the hydrant and mailbox on their existing curb line.
+            // Raise the camera before it reaches them, keeping both heads in shot.
+            float lift=0;
+            foreach(var post in streetFurniture)
+            {
+                var a=eye-focus; a.y=0;
+                var h=post-focus; h.y=0;
+                float u=Mathf.Clamp01(Vector3.Dot(h,a)/Mathf.Max(.01f,a.sqrMagnitude));
+                float radial=(h-a*u).magnitude;
+                lift=Mathf.Max(lift,Mathf.SmoothStep(0,1,Mathf.InverseLerp(2.35f,.65f,radial)));
+            }
+            eye.y+=lift*1.04f;
             Eye(eye,focus,36,dt);
         }
 
