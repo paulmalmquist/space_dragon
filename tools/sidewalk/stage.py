@@ -83,6 +83,7 @@ change('TownDriveLawn.Grade.cs', 'void Cap(Vector3 a,', '''public void Section(V
                 if (last) Quad(b,d,b-Vector3.up*.21f,d-Vector3.up*.21f);
             }
             void Cap(Vector3 a,''')
+change('TownDriveLawn.cs', 'Plant(host, lots, map, route);', 'Plant(host, lots, map, route); EdgeLeaves(host);')
 parts = [''] + ([] if '--street' in sys.argv else ['people','motion']) + ([] if '--early' in sys.argv else ['town'])
 for part in parts:
     for f in (here/part).glob('*.cs'):

@@ -21,9 +21,9 @@ def root_shadow(rig, basis, color, luke):
         brow = hair.name.startswith('Fitted brow')
         if brow:
             tint = np.array((80,46,27) if luke else (112,79,55))
-            width = .0029
+            width = .00245
         else:
-            tint = np.array((45,28,22) if luke else (92,62,38))
+            tint = np.array((60,39,29) if luke else (92,62,38))
             width = .0042
         transform = model @ hair.matrix_world
         tree = KDTree(len(hair.data.curves))
@@ -56,12 +56,15 @@ def root_shadow(rig, basis, color, luke):
             gap = np.array([tree.find(p)[2] for p in points])
             weight = np.clip((width-gap)/(width*.64),0.,1.)
             weight *= weight*(3.-2.*weight)
+            if not brow:
+                # Fade the short underlayer approaching temples and sideburns.
+                weight *= .67+.33*np.clip((points[:,1]-.979)/.047,0,1)
             pix = (y[pick],x[pick])
             opacity[pix] = np.maximum(opacity[pix],weight)
         for _ in range(2):
             opacity = .4*opacity + .15*(np.roll(opacity,1,0)+np.roll(opacity,-1,0)
                                        +np.roll(opacity,1,1)+np.roll(opacity,-1,1))
-        opacity *= .53 if brow else .958
+        opacity *= .31 if brow else .958
         copper = tint[None,None,:]*rng.uniform(.88,1.13,(size,size,1))
         color[:,:,:3] = color[:,:,:3]+(copper-color[:,:,:3])*opacity[:,:,None]
         print(hair.name,'root shadow coverage',np.count_nonzero(opacity>.28),flush=True)

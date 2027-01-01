@@ -46,6 +46,8 @@ namespace SpaceDragon.TownDrive.Runtime
             if (sidewalkMode==null) return;
             Application.logMessageReceived -= FailSidewalk;
 #if PEOPLE
+            if(shade)Destroy(shade);
+            if(shadowShape)Destroy(shadowShape);
             boy?.Dispose();
             girl?.Dispose();
 #endif
@@ -77,10 +79,11 @@ namespace SpaceDragon.TownDrive.Runtime
             Debug.Log($"SIDEWALK {Application.unityVersion} {SystemInfo.graphicsDeviceName} {SystemInfo.graphicsDeviceType} {Screen.width}x{Screen.height} {QualitySettings.names[QualitySettings.GetQualityLevel()]} scale={pipeline?.renderScale} msaa={pipeline?.msaaSampleCount} shadows={pipeline?.shadowDistance}");
 #if PEOPLE
             if(sidewalkMode=="views") {yield return Matched();Application.Quit(0);yield break;}
-            boy = new SidewalkChild(transform,true);
-            girl = new SidewalkChild(transform,false);
-            pair = new SidewalkPair(boy,girl,SidewalkStreet.Ground,1,SidewalkStreet.Length-1,StartAt);
-            yield return Study();
+            People();
+            if(sidewalkMode=="play")yield return Play();
+            else if(sidewalkMode=="input")yield return Exercise();
+            else if(sidewalkMode=="portraits")yield return Portraits();
+            else yield return RunSequence();
 #endif
             Debug.Log("SIDEWALK complete");
             Application.Quit(0);
@@ -101,29 +104,5 @@ namespace SpaceDragon.TownDrive.Runtime
             File.WriteAllBytes(Path.Combine(destination,name+".png"),tex.EncodeToPNG());
             Destroy(tex);
         }
-#if PEOPLE
-        SidewalkChild boy, girl;
-        SidewalkPair pair;
-
-        IEnumerator Study()
-        {
-            var end=new WaitForEndOfFrame();
-            for(int i=0;i<300;i++)
-            {
-                pair.Tick(1f/30,i<40 ? 0 : 1,0,i>150?1:0,false);
-                var c=i<20?boy:girl;
-                var f=SidewalkStreet.Along(pair.Distance);
-                var r=Vector3.Cross(Vector3.up,f);
-                var p=(pair.Leader.position+pair.Follower.position)*.5f;
-                p.y=.73f;
-                var at=c.Head.position;
-                if(i<40)Eye(at+f*1.5f+Vector3.up*.035f,at,30,0);
-                else Eye(p+f*(i>120 ? .75f : 3.3f)+r*(i>120 ? 3.4f : 1.2f)+Vector3.up*.42f,p,37,1f/30);
-                yield return end;
-                if(i==19||i==39||i==58||i==101||i==135||i==178||i==200||i==255||i==299)Still("shot"+i);
-            }
-            Debug.Log($"SIDEWALK tread {pair.LukeSlideMm} {pair.LylaSlideMm}, samples {pair.LukeSamples}, {pair.LylaSamples}");
-        }
-#endif
     }
 }

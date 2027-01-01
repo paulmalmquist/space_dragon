@@ -28,7 +28,7 @@ public sealed class SidewalkChild : IDisposable
     Matrix4x4[] bind;
     Vector3[] position, idlePos;
     Quaternion[] rotation, idleRot;
-    bool[] glance, hair;
+    bool[] glance, hair, eye;
     Transform chest, hem;
     const int FrameCount = 186;
 
@@ -116,6 +116,7 @@ public sealed class SidewalkChild : IDisposable
         idleRot = new Quaternion[n];
         glance = new bool[n];
         hair = new bool[n];
+        eye = new bool[n];
         for (int i=0;i<n;i++)
         {
             string name = r.ReadString();
@@ -128,6 +129,7 @@ public sealed class SidewalkChild : IDisposable
             byName.Add(name,t);
             glance[i] = name=="neck1" || name=="neck2" || name=="head" || name=="l_eye" || name=="r_eye";
             hair[i] = name=="ponytail";
+            eye[i] = name=="l_eye" || name=="r_eye";
         }
         Head = Bone("head");
         chest = Bone("spine3");
@@ -222,7 +224,7 @@ public sealed class SidewalkChild : IDisposable
         if (key=="Head" || key=="Eye" || key=="Arms")
         {
             mat.SetTexture("_EmissionMap",maps[key]);
-            mat.SetColor("_EmissionColor",key=="Eye" ? new Color(.19f,.19f,.19f)
+            mat.SetColor("_EmissionColor",key=="Eye" ? new Color(.11f,.11f,.11f)
                 : new Color(.115f,.106f,.097f));
             mat.EnableKeyword("_EMISSION");
         }
@@ -241,7 +243,7 @@ public sealed class SidewalkChild : IDisposable
         if (key=="Lash")
         {
             mat.SetFloat("_AlphaClip",1);
-            mat.SetFloat("_Cutoff",.32f);
+            mat.SetFloat("_Cutoff",.50f);
             mat.EnableKeyword("_ALPHATEST_ON");
             mat.SetOverrideTag("RenderType","TransparentCutout");
             mat.renderQueue = (int)RenderQueue.AlphaTest;
@@ -334,6 +336,7 @@ public sealed class SidewalkChild : IDisposable
                 p = Vector3.Lerp(p,idlePos[j],idleBlend);
                 q = Quaternion.Lerp(q,idleRot[j],idleBlend);
             }
+            if (eye[j]) q = Quaternion.Lerp(Quaternion.identity,q,.80f);
             if (hair[j])
                 q *= Quaternion.Euler(5*runWeight + 1.5f*breath,0,3.5f*Mathf.Sin(phase*.84f));
             bones[j].SetLocalPositionAndRotation(p,q);
@@ -345,7 +348,7 @@ public sealed class SidewalkChild : IDisposable
         float smile = Pulse(look,13,29,38,67)*(luke ? .72f : .56f)*(1-.42f*runWeight);
         foreach (var face in expressions)
         {
-            face.SetBlendShapeWeight(0,12+88*blink);
+            face.SetBlendShapeWeight(0,16+84*blink);
             face.SetBlendShapeWeight(1,100*smile*(1-blink*.16f));
         }
     }

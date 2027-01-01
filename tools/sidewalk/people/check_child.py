@@ -36,6 +36,15 @@ def inspect(path):
         key = data((186,n,7))
         assert np.allclose(np.linalg.norm(key[:,:,3:],axis=-1),1,atol=.00001)
         q = Rotation.from_quat(key[:,:,3:].reshape(-1,4)).as_matrix().reshape(186,n,3,3)
+        # First glance starts at frame 11. Compare local rotations to avoid
+        # counting the sway inherited from the spine as gaze onset.
+        def onset(joint):
+            r = q[:,names.index(joint)]
+            angles = Rotation.from_matrix(r@r[0].T).magnitude()
+            return int(np.flatnonzero(angles>np.radians(3))[0])
+        eyes = max(onset('l_eye'),onset('r_eye'))
+        head = onset('head')
+        assert eyes<head
         xyz = key[:,:,:3].astype(float)
         for i,p in enumerate(parents):
             if p!=-1:
@@ -47,6 +56,18 @@ def inspect(path):
             assert label not in tex and size in (256,512,1024)
             tex.add(label)
             image = data((size,size,4),'u1')
+            if label=='Eye':
+                # Test each fitted pupil, brown iris and outer white over
+                # small regions. The gaze offsets pull the pupils inwards.
+                for col in (size//4+10,3*size//4-10):
+                    y = 3*size//4-12
+                    assert image[y-8:y+8,col-8:col+8,:3].max() < 25
+                    iris = image[y-8:y+8,col-87:col-65,:3].mean((0,1))
+                    outer = image[y-8:y+8,col-158:col-148,:3].mean((0,1))
+                    assert iris[0]>65 and iris[0]>1.6*iris[2]
+                    assert outer[0]>130 and outer[2]>100
+            if label=='Head':
+                assert np.mean(image[:,:,0]<137) > .20, 'Missing groom root layer'
             if label=='Lash':
                 assert 0 < np.mean(image[:,:,3]>82) < .7
         assert tex=={'Head','Normal','Body','Arms','Eye','Check','Lash','Hair','Cloth'}
@@ -103,6 +124,7 @@ def inspect(path):
         assert stream.read()==b'DONE'
         print(path.name,path.stat().st_size,'bytes',hashlib.sha256(path.read_bytes()).hexdigest())
         print(n,'bones',totals,'triangles',round(crown-t[:,1].min(),3),'m rest height')
+        print('First eye/head local rotations >3 degrees at samples',eyes+1,head+1)
         print(pairs,'captured flat pairs, max adjacent tread displacement',round(max_slide,5),'mm')
 
 

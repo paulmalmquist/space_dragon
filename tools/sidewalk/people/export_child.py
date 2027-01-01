@@ -168,19 +168,30 @@ def maps():
     # whole 1:1 UDIM. Only the top row belongs to these fitted eye shells.
     iris[512:] = (iris[::2]+iris[1::2])*.5
     iris[:512,:,3] = 0
-    iris[:,:,:3] *= [.85,.58,.45] if luke else [.97,.78,.64]
-    whites[:,:,:3] *= [1.08,1.11,1.12]
+    y,x = np.mgrid[:1024,:1024]
+    # Enlarge the fitted iris under the lids and aim both visual axes at
+    # a common point ahead. Leave the full sclera and eye shell unchanged.
+    u,v = x%512-256 - np.where(x<512,10,-10), y-756
+    r = np.sqrt(u*u+v*v)
+    pull = .81 + .07*np.clip((r-60)/48,0,1)
+    xx = np.clip(np.rint(np.where(x<512,256,768)+pull*u),0,1023).astype(int)
+    yy = np.clip(np.rint(768+pull*v),0,1023).astype(int)
+    iris = iris[yy,xx]
+    iris[:,:,:3] *= [.78,.57,.43] if luke else [.90,.77,.61]
+    edge = np.exp(-((r-114)/18)**2)
+    iris[:,:,:3] *= (1.-.39*edge[:,:,None])
+    shade = .92-.22*np.clip((r-117)/65,0,1)
+    whites[:,:,:3] *= shade[:,:,None]*[1.,1.03,1.06]
     eye = (whites+(iris-whites)*iris[:,:,3:]/255.)
     # A small wet catch light in addition to the dynamic specular lobe.
-    y,x = np.mgrid[:1024,:1024]
-    d = ((x%512)-222)**2 + (y-804)**2
+    d = (u+40)**2 + (v-48)**2
     shine = np.minimum(1, .93*np.exp(-d/152.)+.21*np.exp(-d/720.))
     eye += (246.-eye)*shine[:,:,None]
     eye[:,:,3]=255
     tex('Eye',eye)
     lash = pixels('Genesis9_Eyelashes01_C',1024)
     lash[:,:,3] = lash[:,:,0]
-    lash[:,:,:3] = [38,19,10]
+    lash[:,:,:3] = [78,48,31] if luke else [85,57,39]
     tex('Lash',lash)
     # Sample the two interleaved stripes of the portrait's woven check.
     k = np.arange(256)/256.
@@ -207,7 +218,7 @@ def maps():
     # Parallel fine tones give each tapered strip several strands. Keep a
     # range of dark roots and pale ends, even after mip filtering.
     hair = np.full((256,256,4),255.)
-    base = [.029,.012,.005] if luke else [.184,.096,.035]
+    base = [.052,.022,.009] if luke else [.184,.096,.035]
     value = np.linspace(.46,1.56,256)[None,:]*rng.uniform(.58,1.4,(1,256))
     value = value*np.linspace(.78,1.19,256)[:,None]
     hair[:,:,:3] = srgb(value[:,:,None]*base)
@@ -336,6 +347,15 @@ def mesh(ob, far):
             continue
         key, fixed = surface(name)
         vertex = corners[loops]
+        if key=='Check' and ob.name.endswith('Shirt'):
+            # A collapsed front UV seam made the vertical thread zig-zag.
+            # Fit a continuous wrap to the rest-space torso after reduction.
+            x,y,z = xyz[vertex].T
+            angle = np.arctan2(-x,z*1.17)*8/(2*np.pi)
+            blend = np.clip((z-.025)/.04,0,1)*np.clip((.07-np.abs(x))/.03,0,1)
+            raw = uv[loops,0]
+            fitted = angle+8*np.round((raw-angle)/8)
+            uv[loops,0] = raw+(fitted-raw)*blend
         if fixed is None:
             merged = np.concatenate([vertex[:,None],uv[loops]],axis=1)
             _, keep, inv = np.unique(merged,axis=0,return_index=True,return_inverse=True)
@@ -368,7 +388,7 @@ def cards(ob, far):
         tail = not luke and n==22
         samples = min(n,3 if far else (8 if not luke and not brow else 5))
         use = np.flatnonzero(lengths==n)
-        budget = 145 if brow else (580 if far else 2350)
+        budget = 72 if brow else (580 if far else 2350)
         count = min(len(use),max(3,int(budget*len(use)/len(lengths))))
         roots = start[rng.choice(use,count,replace=False)]
         p = xyz[roots[:,None]+np.linspace(0,n-1,samples).round().astype(int)] @ np.array(pose.to_3x3()).T
@@ -384,7 +404,7 @@ def cards(ob, far):
         normal = unit(np.cross(side,tangent))
         # Seat the wider underlayer flush to the scalp. A second, finer layer
         # carries the outline so card ends don't read as blunt blocks.
-        width = .00018 if brow else (.0084 if far else .00270)
+        width = .00013 if brow else (.0084 if far else .00270)
         if not brow:
             center = np.array(bind['head'])+[0,.052,-.004]
             outward = unit((p-center)/[.075,.111,.087])
@@ -396,6 +416,13 @@ def cards(ob, far):
             half *= np.where(dense,1.10,.38)
             if not tail:
                 p -= outward*np.where(dense,.0012,-.00028)
+                if luke:
+                    # The fine layer carries the fringe. Shorten and taper the
+                    # broad underlayer before it reaches the forehead.
+                    front = np.clip((p[:,:,2:3]-.042)/.032,0,1)
+                    tips = np.linspace(0,1,samples)[None,:,None]**1.6
+                    half *= 1.-front*(.18+.74*tips)
+                    p[:,:,1:2] += front*tips*np.where(dense,.004,.001)
         coords = np.stack([p-half*side,p+half*side],axis=2).reshape(-1,3)
         normals = np.repeat(normal.reshape(-1,3),2,axis=0)
         if brow:

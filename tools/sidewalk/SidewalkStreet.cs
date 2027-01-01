@@ -47,6 +47,12 @@ namespace SpaceDragon.TownDrive.Runtime
         }
 
 
+        public static float Level(Vector3 point,float s)
+        {
+            float u=Vector3.Dot(point-Spine(s),Vector3.Cross(Vector3.up,Along(s)));
+            return Ground(s,u).y;
+        }
+
         static bool Selected(Transform lot)
         {
             string id = lot.name;
