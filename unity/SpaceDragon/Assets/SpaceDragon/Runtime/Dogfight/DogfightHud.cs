@@ -345,11 +345,11 @@ namespace SpaceDragon.Dogfight
             {
                 if (enemy.Dead) continue;
                 var v = encounter.GameCamera.WorldToViewportPoint(enemy.Position);
-                bool onScreen = v.z > 0 && v.x > .035f && v.x < .965f && v.y > .10f && v.y < .90f;
-                Vector2 p = onScreen ? new Vector2(v.x*width,(1-v.y)*height) : ViewportPoint(v);
+                bool onScreen = ContactCue.OnScreen(v, cockpit: false);
                 Color color = enemy.Id == encounter.Tactics.LockedTargetId ? Cyan : Amber;
                 if (onScreen)
                 {
+                    var p = new Vector2(v.x * width, (1 - v.y) * height);
                     Brackets(new Rect(p.x-22,p.y-20,44,40),color);
                     Text(new Rect(p.x-85,p.y-43,170,22),encounter.Tuning.EnableEnemyRoles?enemy.Combat.Role.ToString().ToUpperInvariant():enemy.Id.ToUpperInvariant(),color,center);
                     var locked=encounter.Breath.LockedIds;for(int mark=0;mark<locked.Length;mark++)if(locked[mark]==enemy.CombatId)
@@ -362,7 +362,7 @@ namespace SpaceDragon.Dogfight
                     Text(new Rect(p.x-55,p.y+25,110,22),Mathf.RoundToInt(distance)+" m",color,center);
                     if (enemy.Id == encounter.Tactics.TrackingTargetId) Bar(new Rect(p.x-22,p.y+20,44,3),encounter.Tactics.LockProgress,color);
                 }
-                else Diamond(p,5,color,1.5f);
+                else DrawContactCue(enemy.Position, color, cockpit: false);
             }
             DrawGasAndSalvage(true);
         }
@@ -433,8 +433,12 @@ namespace SpaceDragon.Dogfight
             {
                 if (enemy.Dead) continue;
                 var v = encounter.GameCamera.WorldToViewportPoint(enemy.Position);
-                bool onScreen = v.z > 0 && v.x > .035f && v.x < .965f && v.y > .10f && v.y < .90f;
-                if (!onScreen) { Diamond(ViewportPoint(v),5,enemy.Id == tactics.LockedTargetId ? Cyan : Amber,1.5f); continue; }
+                bool onScreen = ContactCue.OnScreen(v, cockpit: false);
+                if (!onScreen)
+                {
+                    DrawContactCue(enemy.Position, enemy.Id == tactics.LockedTargetId ? Cyan : Amber, cockpit: false);
+                    continue;
+                }
                 int mark = 0; for (int i=0;i<locked.Length;i++) if (locked[i]==enemy.CombatId) mark = i+1;
                 bool wounded = encounter.Tuning.EnableClawFinisher&&!enemy.Combat.ShieldIntact&&enemy.Health/enemy.Combat.MaximumHealth<encounter.Tuning.FinisherHealthFraction;
                 bool focus = enemy.Id == tactics.TrackingTargetId || enemy.Id == tactics.LockedTargetId;

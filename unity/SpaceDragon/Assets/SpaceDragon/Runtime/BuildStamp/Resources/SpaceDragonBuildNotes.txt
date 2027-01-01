@@ -2,9 +2,10 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: MOONRISE
+code word: SENTRY
 since: TRANSMIT
-earlier: PENDULUM, RETROJET, TRANSMIT, VELVET, ROSTER, BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+earlier: MOONRISE, PENDULUM, RETROJET, TRANSMIT, VELVET, ROSTER, BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Dogfight: Follow edge arrows to off-screen enemies. Two chevrons mean the contact is behind you.
 - Luke's Playground: The moon is brighter, so you can see the grass, the lake and the trees. The garage wall no longer glares.
 - The Hum: Luna and Lyla walk with their arms down. They used to run with their elbows out like wings.
 - The Hum: Children take shorter, quicker steps than the grown-ups.
