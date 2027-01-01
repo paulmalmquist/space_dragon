@@ -4,9 +4,9 @@
 
 *(PROPOSED, SD-202, January 1, 2027. Paul directed this scene himself: Dad comes down from coding, takes "somewhat of a mental snapshot of his family", does "something innocuous", and then the SOS arrives and "should read more like an emergency rather than a cute curiosity". He investigates first, Luke slips out to see, and Maria runs out to protect ([decision](../../decisions/2027-01-01-a-normal-day-and-an-emergency.md)). Then he set how it plays from New Game, with a few typed commands at Dad's computer (SD-203, [play-through](../../plans/OPENING_PLAYTHROUGH.md)). The girls' two suits, Luke's fall, what Dad types and every line are ours. Everything up to "We're here now" is also in the Claude Doc [Before the Hum](https://claude.ai/artifact/DuLUPy6EqKSNymGThGJgpH), which wins where the two differ. The rest of the chapter is the December text, changed only to fit. Why home isn't safe (SD-189) is still only in the [revised Day 1](../scripts/A1-00R_THE_HUM_DAY_1_REVISED.md), beats 13 to 17, and joins this chapter once he keeps it. It follows the [prologue](CH00_BEFORE_THE_HUM.md).)*
 
-*Crash*, went something, downstairs.
+Under the floor, the garage door came down, complaining.
 
-"IT WAS LIKE THAT!" called Luna's voice.
+"It's SOUP!" said Luna's voice, delighted.
 
 Upstairs, at the desk in the corner of the bedroom, Paul lifted his head. That meant they were home. He'd go down in five minutes. He only had to finish this.
 
@@ -54,23 +54,27 @@ He typed *off*. The shape went, and the lights went, and he checked that it was 
 
 The cup had something pink in it, and it took him a minute to work out that it had been ice cream. He drank it anyway, because somebody had carried it all the way up the stairs for him, and he hadn't even looked up. He had been coming down in five minutes for about an hour and a half.
 
-He went down the stairs fast, and halfway down, he stopped.
+He went down the stairs fast. It was dark at the bottom. The big TV was off, and there was nobody on the big sofa. Somebody had wiped the dining table, mostly, and the rest of it was pink. But at the other end of the house there was a light, and it was moving, the way it does when people are watching something.
+
+He went toward it, through the kitchen, and at the corner he stopped.
 
 Nobody had heard him.
 
-The big TV was on, with the sound turned low. It was the one about the snail who drove a bus. In front of it was the sofa, and from up here he could see over the back of it, and there was everybody he had.
+When you came around that corner, you got the whole playroom at once. There was the glass door to the yard, with the dark behind it, and next to it was the little TV, with the sound turned low. It was the one about the snail who drove a bus. And there, looking at it, with the light all over them, was everybody he had.
 
 There was Maria, with her shoes off, and soil on both her elbows. There was Luna, fitted in under Maria's arm, where she went, wearing one sock. There was Lyla on the rug, building the tallest tower of blocks in the history of the world, or at least of the rug. And there was Luke, with a leaf in his hair, sitting up very straight, with one hand flat on the cushion beside him, so that nobody could take it.
 
 Nobody was sitting there. It was Paul's.
 
-He knew about the sock. He didn't know where the leaf had come from, or what had gone *crash*, or whose idea it had been to drink the ice cream. They'd had a whole day without him, and there it was, all over them. Nothing was going on. Nobody was even talking. The snail went around a corner.
+He knew about the sock. He didn't know where the leaf had come from, or how you got soil on both elbows, or whose idea it had been to drink the ice cream. They'd had a whole day without him, and there it was, all over them. Nothing was going on. Nobody was even talking. The snail went around a corner.
 
-This was the house where Luke had learned to walk. He'd done it right there, from the sofa to the little table, four steps, and then he'd sat down and looked furious. The girls had learned to climb out of their cribs in the room at the top of these stairs, and had come down them one bump at a time. Nobody talked about that much.
+This was the house where Luke had learned to walk. He'd done it right there, from the sofa to the little table, four steps, and then he'd sat down and looked furious. The girls had learned to climb out of their cribs in the room at the top of the stairs, and had come down one bump at a time. Nobody talked about that much.
 
-Paul's phone was on the desk, and he didn't go back for it. He stood with his hand on the rail and looked, until he was sure he had all of it: the lamp, the sock, the leaf, the hand on the cushion. You can take a picture that way, if you stand still enough. He had a feeling that he'd want this one.
+Paul's phone was on the desk, and he didn't go back for it. He stood in the dark with his hand on the counter and looked, until he was sure he had all of it: the lamp, the sock, the leaf, the hand on the cushion. You can take a picture that way, if you stand still enough. He had a feeling that he'd want this one.
 
-Then the stair creaked.
+Then he took one step, and stepped on the toy piano.
+
+*Plink.*
 
 "DADDY!" said Luna.
 
@@ -86,7 +90,7 @@ Luke didn't say anything. He looked at the place on Paul's head where the headse
 
 Luke thought it over. Then he took his hand off the cushion, and Paul sat down in his place. It was warm, from the hand.
 
-"Mama," said Lyla. She had a block in her hand, and she'd stopped with it halfway. She was looking at the back window. It was all dark out there now. You couldn't see the yard, or the piece of the fence that Paul kept meaning to fix. You could only see the lamp, and the five of them, looking back. "It's *open*."
+"Mama," said Lyla. She had a block in her hand, and she'd stopped with it halfway. She was looking at the glass door. It was all dark out there now. You couldn't see the yard, or the piece of the fence that Paul kept meaning to fix. You could only see the lamp, and the five of them, looking back. "It's *open*."
 
 "What's open, baby?" said Maria.
 
@@ -94,13 +98,13 @@ But Luna wanted milk, and she wanted it in the cow cup, and Maria was saying, "T
 
 ---
 
-It was quiet in the kitchen. Over the stove, the clock ticked. Paul opened the fridge, and the light came out and lay down across the floor.
+It was only around the corner, but it was quiet in the kitchen, even so. You couldn't see the snail from there. You could only hear him. Over the stove, the clock ticked. Paul opened the fridge, and the light came out and lay down across the floor.
 
 There was the milk. There was the plate, and on it were five chicken fingers. Somebody had taken one very small bite out of every single one.
 
 He stood there in the light and ate one. It was cold, and it was the best thing that had happened to him all day.
 
-"Daddy!" shouted Luke, from the other room. "It's the BRIDGE!"
+"Daddy!" shouted Luke, from the sofa. "It's the BRIDGE!"
 
 "I'm coming!"
 
@@ -114,11 +118,11 @@ The light in the fridge went out.
 
 Everything went out. The lamp went, and the porch lights, and all the little lights that you never notice because they're always on. The fridge had been humming that whole time, and you only knew it because now it wasn't. In the entire house, the only thing still going was the clock.
 
-But the TV had stuck. The snail was halfway across the bridge with its mouth open, shivering.
+But the TV hadn't gone out. It had stuck. Paul couldn't see it from the fridge. He could only see one end of the sofa, and the wall behind it, and the light on the wall, shivering.
 
 Then came the sound.
 
-It didn't only come out of the TV. It came out of Maria's phone, and out of the toy piano in the playroom, and out of the computer at the top of the stairs, which Paul had turned off himself. It came out of everything they owned that had a voice. There was static, and under the static was a hum, going up and down, almost a tune. And inside the hum, somebody was calling.
+It didn't only come out of the TV. It came out of Maria's phone, on the kitchen counter, and out of the toy piano, and out of the computer at the top of the stairs, which Paul had turned off himself. It came out of everything they owned that had a voice. There was static, and under the static was a hum, going up and down, almost a tune. And inside the hum, somebody was calling.
 
 You couldn't understand one word. You didn't need to. It was the way you'd call if you had been calling for a very long time, and you were running out.
 
@@ -126,37 +130,59 @@ You couldn't understand one word. You didn't need to. It was the way you'd call 
 
 "It *is* off," said Paul.
 
-On the screen, the snail came apart into little squares. Behind it was a sky that was the wrong color, with something bright falling down through it, and then the shape from upstairs, the small circle, with the line curving back into it. The calling got higher, and louder, and then all of it stopped, every speaker at once, in the middle of a word.
+"There's a sky," said Luke's voice. It had gone small. "Dad? The snail came apart, and there's a sky, and it's the wrong color. There's something falling down it."
+
+"There's a circle," said Lyla. "With a line in it."
+
+Paul knew that circle. He had rubbed it out, and it had come back.
+
+The calling got higher, and louder, and then all of it stopped, every speaker at once, in the middle of a word.
 
 One low note went on in the dark. It was perfectly steady, and it didn't sound like anybody at all.
 
-Then the back windows turned white.
+"Mama," said Lyla. "It's not on the TV anymore."
 
-"Get down," said Paul. "*Down!*"
+"What isn't, baby?"
 
-He dropped the plate. Maria already had the girls. She got Luke by the back of his pajamas and pulled, and Paul came over the sofa and on top of all of them, and
+"It's *there*."
+
+She meant the glass door. Paul couldn't see that, either. What he could see was the wall behind the sofa, and it was turning white. It went white all the way up to the ceiling, and there were four shadows on it, and the shadows were getting blacker.
+
+"Get down!" he shouted, and he dropped the plate. "*Down!*"
+
+He saw the biggest shadow grab the other three, and
 
 ***BOOM.***
 
-The house jumped. It came up through the floor and went through everybody's teeth. Every cupboard in the kitchen flew open. A picture came off the wall. Lyla's tower went over all at once, and the blocks rolled away into the dark.
+The house jumped. The floor came up and hit him. Every cupboard in the kitchen flew open at once, over his head. Around the corner, something banged, and something fell, and Lyla's blocks came rolling out across the kitchen floor in the dark.
 
-Then, for about as long as it takes to breathe in, there was no sound at all.
+Then, for about as long as it takes to breathe in, there was no sound at all. He couldn't hear any of them.
 
-Down the street, a car alarm started, and a dog, and another dog. Luna began to cry.
+Down the street, a car alarm started, and a dog, and another dog. And Luna began to cry. Paul had never been so glad to hear anybody cry.
 
-"I've got them," said Maria. "I've got all three. Is anybody hurt? Show me your hands."
+He was already running. He came around the corner, and he didn't look at the TV, and he didn't look at the door. He looked for them.
+
+They were on the floor in front of the sofa, all in one heap, and Maria was the top of it.
+
+"I've got them," she said. "I've got all three. Is anybody hurt? Show me your hands."
 
 They held up their hands. There were six, and they were all fine.
 
-The back windows weren't white anymore. They were orange, and the orange was moving.
+But nobody was looking at their hands. They were all looking the same way, past Paul, and there was orange light on their faces, and it was moving.
 
-And out there, past the glass, the calling started again. There was only one voice now. It was small, and it was in their backyard.
+"It came down," said Luke. "Dad. It came down right *there*."
 
-Paul stood up.
+So Paul turned around.
 
-"Okay," he said, in his calm voice, the one for splinters. "Everybody stay calm, and everybody stay *here*. I'm going to go and see."
+The glass had held. On the other side of it, the yard wasn't dark anymore. Something was burning at the far end.
 
-He took the flashlight out of the kitchen drawer. He said the next part quietly, and only to Maria.
+And out there, the calling started again. There was only one voice now. It was small, and it was in their backyard.
+
+Paul stood up. He stood so that he was in between.
+
+"Okay," he said, in his calm voice, the one for splinters. "Everybody stay calm. Everybody behind the sofa, and everybody stay *there*. I'm going to go and see."
+
+He got the flashlight out of the kitchen drawer. He said the next part quietly, and only to Maria.
 
 "If I yell, take them out the front. Don't stop for shoes."
 
@@ -164,13 +190,17 @@ Maria looked at him. Then she nodded.
 
 "You only just got here," said Luke.
 
-Paul came back. He didn't have a second to spare, and he came back anyway, and got down low.
+Paul had already turned to go. He didn't have a second to spare, and he came back anyway, and got down low.
 
 "Are you going to be okay?" said Luke.
 
 Paul wanted to say yes. But he didn't know, and Luke would have been able to tell. So he switched on the flashlight and put the light in Luke's hand, like a coin.
 
 "Watch this," he said. "As long as you can see the light, you know where I am."
+
+They watched it go, over the back of the sofa. It went across the rug, in between the blocks, and it stopped at the glass door.
+
+Then the door slid open, and the light went out into the yard, and the door slid shut.
 
 ---
 
@@ -208,15 +238,15 @@ Then he stood up, and the whole burning fence came up with him, over his head, a
 
 She had Luna on her hip and Lyla by the hand. She was already moving, and she was already counting them, the way she did in parking lots. One. Two.
 
-She stopped.
+She stopped. She looked back, down the whole length of the house.
 
-The door to the yard was open. It was open just about as wide as Luke.
+At the other end, past the kitchen and the playroom, the glass door was open. Paul had shut it behind him. Now it was open just about as wide as Luke.
 
 ---
 
 Luke had only wanted to see.
 
-He had watched the light, the way Daddy said. It had gone down the yard, bobbing, and then it had gone down into the grass and stayed there. You couldn't see why from the door. You couldn't see who was calling, either. So he'd gone out on the patio, and you couldn't see from there. So he did what he always did when you couldn't see from the bottom.
+He had watched the light, the way Daddy said. It had gone down the yard, bobbing, and then it had gone down into the grass and stayed there. You couldn't see why from behind the sofa. So he'd gone as far as the rug, and you couldn't see from there. You couldn't see from the door, either. So he'd gone out on the patio, and you still couldn't see who was calling. So he did what he always did when you couldn't see from the bottom.
 
 He went to the top.
 
@@ -240,7 +270,7 @@ It had a crack all the way down one side, and the fence had been holding the cra
 
 ---
 
-Maria put the girls down on the patio and said, "*Stay*," and that was the last thing she decided. After that, she was just running.
+Maria went back through the dark house with both girls, past the table, and the kitchen, and the playroom, faster than she had ever gone through it. She put them down on the patio and said, "*Stay*," and that was the last thing she decided. After that, she was just running.
 
 She got there first. It was coming straight at her, and it was on fire, and behind her was her son, hanging upside down. She didn't have anything. She had her two hands. She put them out.
 
@@ -495,10 +525,11 @@ Nobody was awake. Nobody heard.
 | Moment | You are | What you do | Room to breathe |
 | --- | --- | --- | --- |
 | The desk | Dad | Three small computer jobs, typed ([how](../../plans/OPENING_PLAYTHROUGH.md#dads-three-computer-jobs)) | Yes, between jobs, while the evening goes on downstairs |
-| The stairs | Dad | Walk down, stop, look at each of them | **The longest one.** Each person you look at does their small thing, and it lasts as long as you like |
-| The TV room | Dad | Sit down, wander, talk to anybody, open the fridge | Yes. The SOS waits until the fridge is open |
-| The call and the boom | Dad | Get everybody down | One held breath of silence, straight after |
-| The door | Dad | Take the flashlight out of the drawer | A few seconds, with Luke |
+| The stairs, and the light | Dad | Walk down, and through the dark theater room and dining room toward the light | Yes |
+| The corner of the kitchen | Dad | Stop, look at each of them in the playroom | **The longest one.** Each person you look at does their small thing, and it lasts as long as you like |
+| The playroom, then the fridge | Dad | Sit down, wander, talk to anybody, go back to the kitchen and open the fridge | Yes. The SOS waits until the fridge is open |
+| The call and the crash in the yard | Dad, still in the kitchen | Move around in the dark. You can't see the TV or the glass door. You hear the family see it coming. Shout to them | One held breath of silence, straight after |
+| Around the corner | Dad | Run into the playroom. Find your family first, then turn and see what they're looking at. Send them behind the sofa, and get the flashlight | A few seconds, with Luke |
 | The backyard | Dad | Walk, look, lift the fence. **His suit** | The walk, alone in the dark |
 | The slide | Luke | Climb, lean out. **His suit** | One look over the whole town |
 | In between | Maria | Run, hold up your hands. **Her suit** | None |
@@ -512,15 +543,15 @@ Nothing can be lost: the thing in the yard goes around again if you wait, and ev
 | | |
 | --- | --- |
 | **Party** | The prologue is the one scene where all five act at home. Dad leads, and each of them leads their own suit. |
-| **Where** | Upstairs at the desk, down the stairs into the TV room, the kitchen, then the backyard at night and the sky over the street. The stairs look down on the sofa, as they do in [the house layout](../../plans/HOUSE_LAYOUT.md). |
+| **Where** | Upstairs at the desk, down the stairs by the dark theater room and dining room, through the kitchen to the kids' playroom (the small TV and the glass door), then the backyard at night and the sky over the street. Paul set the rooms and who can see what on January 1 ([house layout](../../plans/HOUSE_LAYOUT.md#who-can-see-what-january-1)). |
 | **Companion puzzle** | ***We* do it.** One piece goes back where it belongs, and it takes all five: Lyla sees where, Luke reaches, Maria holds off the fire, Luna holds it still, Paul knits it shut. It's the whole of Act I in one small job. It replaces the five glowing spots of **Five Together**. Afterward, **Lyla's Scan** steadies the picture and opens the map. |
 | **Learning stop** | Counting the porch lights in the prologue, with Luke, and Dad's five lights, smallest to biggest. They're participation only and never recorded. |
 | **Combat** | None. It's an emergency, and nobody is an enemy: the thing in the yard is hurt and frightened. |
 | **New powers** | All five suits, Earth form (machine), and **flight, each suit its own way** (SD-127): Paul's rocket-fast thrusters, Maria's floating bubble, Luke's swinging, Luna's bouncy bursts and Lyla's light-wings. Paul's **Repulsor Grip** and **Knit Repair**; Maria's **Family Shield**, **Healing Pulse** and **Soothe**; Luke's **Spider Climb**, **Tether** and **Safety Catch**; Luna's **Splat**, **Unstick** and **Slip 'n Slide**; Lyla's **Scan**, **Record** and **Holo Replay**. |
 | **Hidden clue** | The note that keeps humming after the screen goes dark. It's already in the house ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
 | **The move** | Only hinted at: "Nobody talked about that much", and Maria's last look at the room (Paul, January 1: "The family move can be implied in conversation"; no boxes in the house, SD-201). The neighbor says it out loud in [chapter 8](CH08_ACROSS_THE_STREET.md), and Maria in [chapter 9](CH09_THE_ANSWER.md). Leaving this house was always going to happen ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
-| **Shared moment** | The picture Paul takes from the stairs, and then five hands in a pile: "*We* do it." Then the first flight: five in a line in the air, holding hands, and "Not tonight, bud." See [family arcs](../FAMILY_ARCS.md). |
-| **Keepsake** | The symbol and the hum, Lyla's first card, and Paul's picture from the stairs, which has no card, because he took it himself. Both return in the ending's flip-book. |
+| **Shared moment** | The picture Paul takes from the corner of the kitchen, and then five hands in a pile: "*We* do it." Then the first flight: five in a line in the air, holding hands, and "Not tonight, bud." See [family arcs](../FAMILY_ARCS.md). |
+| **Keepsake** | The symbol and the hum, Lyla's first card, and Paul's picture of the five of them, which has no card, because he took it himself. Both return in the ending's flip-book. |
 | **Script** | [A1-00R: The Hum, Day 1, revised](../scripts/A1-00R_THE_HUM_DAY_1_REVISED.md), [suit reveals](../SUIT_REVEALS_AND_STARTING_ABILITIES.md) |
 
 ## The girls' suits

@@ -11,7 +11,7 @@ And December 29, which still stands:
 
 > Upon hitting the backyard ground. It needs to shake and make a loud boom noise. Dad tells the rest of the family (who is more in shock) to stay calm and he'll go see what happened. He tells the family to stay back and he investigates himself. [...] Staying home too dangerous and excusing the scavenger hunt is the problem that needs solving.
 
-**Where it happens (SD-190, [the house layout](../../plans/HOUSE_LAYOUT.md)):** Dad starts upstairs, at the desk in the corner of the bedroom. The stairs come down behind the sofa of the **theater room** (the big TV), so from halfway he looks over the back of it at everybody. The **kitchen** and its fridge are next, then the **kids' playroom**, whose glass door opens on the yard. The theater room has curtained glass to the patio, so the white light and then the orange come in there.
+**Where it happens (SD-190, [the house layout](../../plans/HOUSE_LAYOUT.md#who-can-see-what-january-1)):** Dad starts upstairs, at the desk in the corner of the bedroom. The stairs come down by the **theater room** and the **dining room**, both dark. He goes through the **kitchen**, and around its corner is the **kids' playroom**, where the family is on the sofa. They face the small TV and the glass door to the yard. From the fridge Dad can see neither one (Paul, January 1).
 
 Tags as in [A1-00](A1-00_FIRST_CONTACT.md#conventions): **[CINE]**, **[PLAY]**, **[HINT 1/2/3]**, **[SFX]**, **[STATE]**. Every line is a placeholder for the voice workshop. Nothing has to be read, nothing can be lost, and every wait finishes by itself (V4).
 
@@ -24,10 +24,10 @@ The Core hums to call its scattered pieces home, and every piece hums back, so e
 | # | Beat | You are | Build scene it changes |
 | --- | --- | --- | --- |
 | 1 | The desk | Dad | Replaces 1, the countdown |
-| 2 | **The stairs: the picture he takes** | Dad | New |
-| 3 | The TV room and the fridge | Dad | New |
+| 2 | **The stairs, and the picture he takes** | Dad | New |
+| 3 | The playroom and the fridge | Dad | New |
 | 4 | **The call** | Dad | 1 (the signal) |
-| 5 | The boom, and "stay here" | Dad | 1 (end) to 2 |
+| 5 | The boom, and around the corner | Dad | 1 (end) to 2 |
 | 6 | Dad alone in the yard. **His suit** | Dad | 2 and 3 |
 | 7 | Luke goes to the top. **His suit** | Luke | 5 |
 | 8 | Maria gets in between. **Her suit** | Maria | 4 |
@@ -49,7 +49,7 @@ The words for beats 1 to 11 are [chapter 1's](../storybook/CH01_THE_HUM.md). Wha
 
 ## 1 · The desk
 
-**[CINE]** *Crash.* The same one Maria just heard, from upstairs. Control passes to Dad. Dusk outside the bedroom window, going dark as the jobs get done.
+**[CINE]** The garage door comes down, heard from upstairs, and then the kids' voices. Control passes to Dad. Nothing crashes until the SOS lands (Paul, January 1). Dusk outside the bedroom window, going dark as the jobs get done.
 
 **[PLAY]** Three computer jobs, typed: put five lights in order (*go*), close an open bracket, and turn off something he didn't write (*off*). Any key types what Dad means, so nobody has to read or spell. How they work is in [the play-through](../../plans/OPENING_PLAYTHROUGH.md#dads-three-computer-jobs).
 
@@ -57,9 +57,9 @@ The words for beats 1 to 11 are [chapter 1's](../storybook/CH01_THE_HUM.md). Wha
 
 In the third job, the symbol types itself across his screen, and the hum is there, very faint. **[PLAY, optional]** Drink the cup. Nothing starts until he stands up.
 
-## 2 · The stairs
+## 2 · The stairs, and the picture he takes
 
-**[PLAY]** Walk down. Halfway, Dad stops by himself and the camera settles over the back of the sofa. The TV is low: a cartoon about a snail who drives a bus (ours, original).
+**[PLAY]** Walk down. The theater room and dining room are dark, and at the other end of the house a light is moving. Go toward it, through the kitchen. At the corner Dad stops by himself, and the whole playroom is there at once: the sofa, the small TV and the glass door. The TV is low: a cartoon about a snail who drives a bus (ours, original).
 
 **[PLAY]** Look around. Each person you look at does their small thing: Maria picks soil off her elbow, Luna pulls up her one sock, Lyla adds a block, Luke pats the empty cushion flat. There's no prompt, no meter and no limit. When you walk on, the picture is taken. **[MUSIC]** The family theme, one guitar.
 
@@ -67,17 +67,23 @@ In the third job, the symbol types itself across his screen, and the hum is ther
 
 **Why it's here:** it's the last minute of the life they have. The player should want it back.
 
-## 3 · The TV room and the fridge
+## 3 · The playroom and the fridge
 
-**[PLAY]** Sit down. Then wander: every person and a few things answer a press (the blocks, the cow cup, the window Lyla is looking out of). **[HINT 2]** MARIA: "There's a plate for you in the fridge." **[PLAY]** Open the fridge. The call waits for that press, however long it takes, and comes by itself after a good while if nobody presses.
+**[PLAY]** One step in, and the toy piano goes *plink*. Sit down. Then wander: every person and a few things answer a press (the blocks, the cow cup, the glass door Lyla is looking at). **[HINT 2]** MARIA: "There's a plate for you in the fridge." **[PLAY]** Go back around the corner to the kitchen, and open the fridge. From here the TV and the glass door are out of sight. The call waits for that press, however long it takes, and comes by itself after a good while if nobody presses.
 
 Lyla's "It's *open*" lands here, and nobody listens.
 
 ## 4 · The call
 
-**[SFX]** The fridge's hum stops. That's the first sign, and it's a silence. **[CINE]** Every light in the house and the street goes, and the kitchen clock ticks on. The TV sticks on the snail, halfway over its bridge.
+**[SFX]** The fridge's hum stops. That's the first sign, and it's a silence. **[CINE]** Every light in the house and the street goes, and the kitchen clock ticks on. The TV sticks on the snail, halfway over its bridge. Dad can't see it. He sees its light shivering on the wall behind the sofa.
 
-**[SFX]** The call comes out of everything with a speaker, each from its own place in the house: static, the hum that's almost a tune, and a voice in it, running out. No word can be understood, and the feeling can. **[CINE]** On the screen, the picture comes apart into a sky the wrong color, something falling, and **the symbol**.
+**[SFX]** The call comes out of everything with a speaker, each from its own place in the house: static, the hum that's almost a tune, and a voice in it, running out. No word can be understood, and the feeling can. The player can walk about the kitchen through all of it. If they head for the corner, the white light comes before they reach it, so nobody sees the landing as Dad. **[CINE]** On the TV, the picture comes apart into a sky the wrong color, something falling, and **the symbol**. Dad gets it from the kids.
+
+> LUKE (off): "Dad? The snail came apart, and there's a sky, and it's the wrong color. There's something falling down it."
+>
+> LYLA (off): "There's a circle. With a line in it."
+
+He rubbed that one out upstairs, and it came back.
 
 It cuts off in the middle of a word. **[SFX]** One low steady note goes on in the dark. *(Morrow's note, the Long Note. Nobody knows that yet. See the [villain arc](../VILLAIN_ARC.md).)*
 
@@ -85,27 +91,37 @@ It cuts off in the middle of a word. **[SFX]** One low steady note goes on in th
 
 **Tone:** an emergency. No jokes from here to beat 11, and no music but the note.
 
-## 5 · The boom, and "stay here"
+## 5 · The boom, and around the corner
 
-**[CINE]** The back windows go white. **[PLAY]** One press: Dad gets everybody down.
+> LYLA (off): "Mama. It's not on the TV anymore."
+>
+> MARIA (off): "What isn't, baby?"
+>
+> LYLA (off): "It's *there*."
 
-**[SFX] [CAMERA]** **BOOM.** The house shakes for about a second and a half, as the [sound list](../../plans/SOUND_LIST.md#the-hum-revised-landing-proposed-sd-189) has it. Cupboards fly open, a picture falls, Lyla's tower goes over. Then one held breath with no sound at all. Then a car alarm, a dog, Luna crying, and orange light moving on the ceiling.
+**[CINE]** The family sees it come down through the glass door. Dad, in the kitchen, sees the wall behind the sofa go white, with four shadows on it. **Never cut to the yard here.** **[PLAY]** One press: Dad shouts "Get down!", and the biggest shadow grabs the other three.
+
+**[SFX] [CAMERA]** **BOOM.** It's the only crash in the opening. The house shakes for about a second and a half, as the [sound list](../../plans/SOUND_LIST.md#the-hum-revised-landing-proposed-sd-189) has it. Dad goes down, cupboards fly open over him, and Lyla's blocks roll out across the kitchen floor. Then one held breath with no sound at all. Then a car alarm, a dog, and Luna crying.
+
+**[PLAY]** **Run around the corner.** First you find them: one heap in front of the sofa, Maria on top, six hands, all fine. Then you see that they're all looking past you, with orange light on their faces. **[PLAY]** Turn around. The glass held. Something is burning at the far end of the yard. **[HINT 3]** Dad runs, and turns, by himself.
+
+> LUKE: "It came down. Dad. It came down right *there*."
 
 Outside, the call starts again: one small voice, in their yard.
 
-> PAUL: "Okay. Everybody stay calm, and everybody stay *here*. I'm going to go and see."
+> PAUL: "Okay. Everybody stay calm. Everybody behind the sofa, and everybody stay *there*. I'm going to go and see."
 >
 > PAUL (only to Maria): "If I yell, take them out the front. Don't stop for shoes."
 >
 > LUKE: "You only just got here."
 
-**[PLAY]** Take the flashlight out of the drawer. Its light goes in Luke's hand for a second.
+**[PLAY]** Get the flashlight out of the kitchen drawer. Its light goes in Luke's hand for a second.
 
 > PAUL: "As long as you can see the light, you know where I am."
 
 ## 6 · Dad alone in the yard
 
-**[PLAY]** Walk down the yard. It's slow and quiet, with the fire at one end and four faces in the glass at the other. **[STATE]** `a1_backyard_reached = true` → **[SAVE cp_a1_01_backyard]**.
+**[PLAY]** Walk down the yard. It's slow and quiet, with the fire at one end and, behind the glass, four faces over the back of the sofa at the other. **[STATE]** `a1_backyard_reached = true` → **[SAVE cp_a1_01_backyard]**.
 
 The thing is under the burning fence, and it's calling, and each call is smaller. The symbol is on its side. The fire is small, and the burst sprinkler pipe is already putting it out.
 
@@ -113,7 +129,7 @@ The thing is under the burning fence, and it's calling, and each call is smaller
 
 ## 7 · Luke goes to the top
 
-**[CINE]** Inside, Maria counts two. The door is open about as wide as Luke.
+**[CINE]** Inside, Maria is on her way to the front with the girls. She counts two. At the other end of the house, the glass door is open about as wide as Luke.
 
 **[PLAY] You're Luke.** Climb the slide. Look out over the whole town, with streaks coming down all over it: one by his school, one across the street. Lean. He slips, and the four silver limbs catch him. **His suit.**
 
@@ -400,7 +416,7 @@ Not to be built until Paul has read this (owner gate: no new story on a scene be
 
 - **Length:** the quiet beats (1 to 3 and 11) are as long as the player likes, about two minutes if it plays itself. HUM-01's seven-minute limit would need to rise to about eleven.
 - **What goes:** the launch stream, the countdown and its voices, the three close looks (HUM-13) and the walk out holding hands. The full list is in the [January 1 decision](../../decisions/2027-01-01-a-normal-day-and-an-emergency.md#what-the-built-game-still-holds).
-- **New beats:** the desk, the stairs, the free minute in the TV room, the fridge, the call from every speaker, the boom, Dad's solo walk, the thing loose in the yard, a turn as each person, "*We* do it", the wet grass, then the message, the scout, the van and hands in.
+- **New beats:** the desk, the stairs, the free minute in the playroom, the fridge, the call from every speaker, the boom, Dad's solo walk, the thing loose in the yard, a turn as each person, "*We* do it", the wet grass, then the message, the scout, the van and hands in.
 - **New voices:** nearly every line in beats 1 to 11, the neighbor, and the Core's voice (stage 1, [SD-179](../../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-voice-cold-then-warm-sd-179)).
-- **New models:** the upstairs desk corner and the stairs as a place to stand, a fridge that opens, the block-sized piece, a cartoon to put on the TV, a gold scout (one of the five Tripo enemy craft may fit; unjudged), the gold sprinkler and bucket, and the white van with a dish.
+- **New models:** the upstairs desk corner and stairs you can walk, a fridge that opens, the block-sized piece, a cartoon to put on the TV, a gold scout (one of the five Tripo enemy craft may fit; unjudged), the gold sprinkler and bucket, and the white van with a dish.
 - **New state and saves:** `paul_picture_taken`, `sos_heard_first`, `core_words`, `archive_card_scout`, `a1_scout_passed`, `challenge_accepted`, `mission_race_available`; one new checkpoint, `cp_a1_02b_scout`. Each applied once and safe to replay, as today.

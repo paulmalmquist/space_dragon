@@ -41,6 +41,26 @@ This page is the one record of how the real house is laid out, for every scene t
 5. **Kids playroom**, open to the kitchen, with a smaller TV on the wall, a grey checked accent wall, a rug and a window. Paul's clip of this room, sent the evening of December 29, ("the room we are sitting in that faces the yard") shows big painted squares, pale grey and white, about 0.4 m each, on both walls of the TV corner; the TV hung with its cables loose below it; the girls' pink play kitchen under the TV, not a console; toy cars lined along the baseboard; a red toy rocket; a faded grey-blue rug; beige tile; and a window with a white curtain beside the corner. It sits between the house and the yard; the glass door out back is here.
 6. **Yard**: a long covered patio with white posts and ceiling fans (wicker chairs, a folding table), a curved pool with a rock waterfall behind a black mesh safety fence, lawn, a hoop and tall tropical planting by a white wall, and a white lattice fence at the back with open grass and houses beyond. No water shows past the fence in these stills; the October notes say water.
 
+## Who can see what (January 1)
+
+Paul, placing the first night in the house:
+
+> The stairs are near dining room and theater room
+
+> you are in the kitchen when this happens, which is connected to the playroom
+
+> they are watching tv in the playroom. There is a tv in the play room
+
+> Where they are situated in the couch, they are facing the tv and the glass door revealing the yard.  From dads perspective you can’t see the crash
+
+| From | You can see | You can't see |
+| --- | --- | --- |
+| The playroom sofa | The small TV and the glass door to the yard, both ahead | |
+| The kitchen, at the fridge | INFERRED: one end of the sofa and the wall behind it | The glass door, and the yard |
+| The corner where the kitchen meets the playroom | INFERRED: the whole playroom | |
+
+**What doesn't match yet in The Hum's set (`set_room.py`, read January 1, not seen in Unity):** the opening from the kitchen looks straight at the glass door, so a landing would show from the fridge. The sofa faces only the TV wall, with the glass door off to its side. Both wait until Paul has read the story.
+
 ## What each scene draws
 
 | Scene | Now | Status |

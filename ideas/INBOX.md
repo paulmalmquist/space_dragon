@@ -24,6 +24,20 @@ And at 11:55 AM ET, how it plays (SD-203):
 
 > Yeah so from “New Game” play, you assume control of Maria. Walking in third person from kitchen to leave from the garage. She then proceeds to run errands including picking up the kids. Upon returning home from picking up the kids, you assume control of dad in front of the computer. You type a few commands and solve some basic computer tasks. He then walks down the stairs… this connects to the rest of what we’ve decided
 
+And at 12:00 PM ET, told that something crashes as Maria gets in (SD-203):
+
+> No the crash occurs when you are dad
+
+And over the next minutes, putting the scene in his own house:
+
+> And you are in the kitchen when this happens, which is connected to the playroom
+
+> The stairs are near dining room and theater room
+
+> No they are watching tv in the playroom. There is a tv in the play room
+
+> Where they are situated in the couch, they are facing the tv and the glass door revealing the yard.  From dads perspective you can’t see the crash but you jump in to see what’s happened
+
 Routed to the [decision](../docs/decisions/2027-01-01-a-normal-day-and-an-emergency.md), the [prologue](../docs/story/storybook/CH00_BEFORE_THE_HUM.md), [chapter 1](../docs/story/storybook/CH01_THE_HUM.md) and the [Day 1 script](../docs/story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md). The play order is in [the play-through](../docs/plans/OPENING_PLAYTHROUGH.md). Both girls' suit moments stay. Nothing is voiced or built.
 
 ### January 1, 2027 · Dad at home and no boxes (SD-201)

@@ -17,23 +17,28 @@
 | 5 | The girls' school | Maria | Buckle Luna, with her hand under yours | Timing one press | |
 | 6 | Luke's school | Maria | Look for him by the fence, then up | Looking up | One breath when he isn't there |
 | 7 | Their own street | Maria | Drive home slowly while Luke calls the porch lights | Nothing new | **Yes.** The end of the day |
-| 8 | The rose | Maria | Carry it down the driveway. *Crash* | | The neighbor doesn't turn around |
-| | **The crash hands you to Dad** | | Same sound, heard from upstairs | | |
+| 8 | The rose | Maria | Carry it down the driveway. Luna calls you in. Close the garage door | | The neighbor doesn't turn around |
+| | **The garage door hands you to Dad** | | He hears it come down, from upstairs, and then the kids' voices | | |
 | 9 | Dad's desk | Dad | Three computer jobs, typed | Any key works; finding the odd one out | **Yes.** The evening goes on downstairs, and you can look up or not |
-| 10 | The stairs | Dad | Walk down, stop, look at each of them | Nothing. This is what it's all for | **The longest one** |
-| 11 | The TV room and the fridge | Dad | Sit, wander, open the fridge | The press that lifts the fence | **Yes.** The SOS waits for the fridge |
-| 12 | The call and the boom | Dad | Get everybody down, take the flashlight | | One held breath |
-| 13 | The backyard | Dad | Walk, look, lift. **His suit** | | The walk |
-| 14 | The slide | Luke | Climb, lean. **His suit** | Climbing | One look over town |
-| 15 | In between | Maria | Run, hands up. **Her suit** | The shield | |
-| 16 | The puddle | Luna | Get in front of Mama, stomp. **Her suit** | Goo | |
-| 17 | The light in the grass | Lyla | Look down, point. **Her suit** | Scanning | The shouting drops away |
-| 18 | Putting it back | Everybody | Hands in a pile | Doing it together | |
-| 19 | The wet grass | Anybody | Try your suit | What each suit does | **Yes** |
+| 10 | The stairs | Dad | Walk down, past the dark theater room and dining room, toward the moving light | | **Yes** |
+| 11 | The corner of the kitchen | Dad | Stop, and look at each of them in the playroom | Nothing. This is what it's all for | **The longest one** |
+| 12 | The playroom | Dad | Sit, wander, talk to anybody | | **Yes** |
+| 13 | The fridge | Dad | Back around the corner, and open it | The press that lifts the fence | **Yes.** The SOS waits for the fridge |
+| 14 | The call, and the crash in the yard | Dad, still in the kitchen | Move around in the dark. You can't see the TV or the glass door. You hear the family see it coming, and the wall behind them goes white. Shout | | One held breath |
+| 15 | **Around the corner** | Dad | Run into the playroom. Find your family first, then turn and see what they're looking at. Send them behind the sofa, and get the flashlight | | A few seconds with Luke |
+| 16 | The backyard | Dad | Out by the glass door. Walk, look, lift. **His suit** | | The walk |
+| 17 | The slide | Luke | Slip out after the light. Climb, lean. **His suit** | Climbing | One look over town |
+| 18 | In between | Maria | Run, hands up. **Her suit** | The shield | |
+| 19 | The puddle | Luna | Get in front of Mama, stomp. **Her suit** | Goo | |
+| 20 | The light in the grass | Lyla | Look down, point. **Her suit** | Scanning | The shouting drops away |
+| 21 | Putting it back | Everybody | Hands in a pile | Doing it together | |
+| 22 | The wet grass | Anybody | Try your suit | What each suit does | **Yes** |
+
+**Who can see what (Paul, January 1, CONFIRMED).** "Where they are situated in the couch, they are facing the tv and the glass door revealing the yard. From dads perspective you can't see the crash but you jump in to see what's happened". So the landing is never shown while you're Dad. You get the sound, the shake, the white light on the wall and what they say. If you head for the corner early, it lands before you get there. The run around the corner is yours to make, and the camera lets you look at your family before the door.
 
 **How long:** Paul hasn't set a length. We'd aim for the SOS inside 15 minutes, so the drives after the first can skip ahead to the next stop, as the [prologue plan](../world/PROLOGUE_DRIVE.md) already allows. Nothing can be failed, and nothing has to be read.
 
-**Two handovers only, and then a quick run of them.** Maria to Dad happens on a sound, the crash. After the boom, control goes to each person for the one thing that starts their suit.
+**Two handovers only, and then a quick run of them.** Maria to Dad is quiet: the garage door comes down and he hears it from upstairs. Nothing crashes, breaks or bangs before the SOS lands. Paul, January 1: "No the crash occurs when you are dad" (CONFIRMED). After the landing, control goes to each person for the one thing that starts their suit.
 
 ## Dad's three computer jobs
 
@@ -47,7 +52,7 @@ They're the three things a programmer really does: run it, find the mistake, and
 | 2 | **Find the mistake.** A long page of matching lines, and one is open at the end | The other half of a bracket, one key with its shape on it | Go down the lines to the odd one, and close it. *Click* | The buckle this afternoon. "It's *open*" tonight, and the piece that goes back with a *click* |
 | 3 | **That's not mine.** It works, and then a sixth light comes on, and a line types itself in one shape, over and over | *off* | Hold down the key that rubs out. It comes back. Turn it off | The trouble. The shape is the one on the screen and on the thing in the yard, and the hum is the call |
 
-Between jobs, the evening reaches him through the door: a cup by his elbow, a bath, "Are you done yet?" You can turn around each time. If you don't, you'll see what you missed from the stairs.
+Between jobs, the evening reaches him through the door: a cup by his elbow, a bath, "Are you done yet?" You can turn around each time. If you don't, you'll see what you missed when you come down.
 
 The sixth light is never explained here.
 
@@ -56,7 +61,7 @@ The sixth light is never explained here.
 | The opening needs | Today |
 | --- | --- |
 | **Maria and Dad walking, third person, indoors** | Not built. They're figures in story scenes. A shoulder camera and a walk exist for a stand-in in the old First Contact room, and for Luke in his Playground. The fitted family is on `lenovo/shared-cast`, not in the combined game |
-| **Downstairs: kitchen, playroom, dining, TV room** | Modeled and baked for The Hum's fixed cameras, with 11 boxes still in it. Nobody can walk through it freely yet |
+| **Downstairs: theater room, dining room, kitchen, playroom** | Modeled and baked in Paul's order, with the family at the playroom TV. It's for fixed cameras, so nobody can walk through it freely yet. The glass door can be seen straight from the kitchen, and the sofa only faces the TV. Both need turning ([who can see what](HOUSE_LAYOUT.md#who-can-see-what-january-1)). 11 boxes are still in it |
 | **The garage** | Only its door is in that room. The garage is in the two-floor plan, as a small cutaway |
 | **The upstairs desk and a real flight of stairs** | The stairs are in the baked room, as scenery. The desk corner is only in the plan |
 | **The errands** | Built and filmed on Windows: both errands, both pickups, the buckles and home. It starts and ends outside, with no walk from the kitchen. The calls, the bread shelf, the rose and the porch lights in order aren't there |

@@ -254,13 +254,13 @@ They went in through the garage, all at the same time, with the milk, and the sh
 
 The neighbor was out watering her roses, with her back to everybody. Maria picked up the little pot, and got as far as the end of the driveway.
 
-Then something in the house went *crash*.
-
-"IT WAS LIKE THAT," said Luna's voice.
+"Mama," called Luna, from inside. "The ice cream needs you."
 
 Maria looked at the neighbor. She looked at the house. She set the pot down by the front step.
 
-"Tomorrow," she told it, and she went in.
+"Tomorrow," she told it.
+
+She went in the way she'd gone out, and the garage door came down behind her, complaining.
 
 ---
 
@@ -270,7 +270,7 @@ Maria looked at the neighbor. She looked at the house. She set the pot down by t
 
 ## What you play
 
-You're Maria from New Game until she's home with the kids. Then the crash hands you over to Dad. The whole opening, step by step, is in [the play-through](../../plans/OPENING_PLAYTHROUGH.md).
+You're Maria from New Game until she's home with the kids. Then the garage door comes down, Dad hears it from upstairs, and you're Dad. He's who you are when the SOS lands, and that's the only crash in the opening. The whole opening, step by step, is in [the play-through](../../plans/OPENING_PLAYTHROUGH.md).
 
 ## Choices for Paul
 
