@@ -51,6 +51,7 @@ public sealed class SidewalkPair
     public void Reset(float startDistance, bool leadLyla = false)
     {
         LeadLyla = leadLyla;
+        SingleFile = 0f;
         var at = Mathf.Clamp(startDistance, min, max);
         float side = leadLyla ? .31f : -.31f;
         A.Place(new Vector2(side, at));
@@ -97,6 +98,22 @@ public sealed class SidewalkPair
         Vector2 follow = error * 2.05f + drag * A.speed;
         if (A.speed < .06f && (error.sqrMagnitude == 0 || n < .075f)) follow = Vector2.zero;
         var away = B.pos - A.pos;
+        // A reversal or a lead change in single file puts the companion
+        // directly in the player's new path. Step clear before closing the gap.
+        // Use input intent while the lead foot is still planted for the turn.
+        if (Mathf.Abs(axes.y)>.5f && Mathf.Abs(axes.x)<.65f)
+        {
+            float direction=Mathf.Sign(axes.y);
+            float ahead=away.y*direction;
+            if(ahead>-.51f && ahead<1.76f && Mathf.Abs(away.x)<.85f)
+            {
+                float side=A.pos.x>.38f ? -1 : (A.pos.x<-.38f ? 1 :
+                    (Mathf.Abs(away.x)>.16f ? Mathf.Sign(away.x) : -1));
+                float across=A.pos.x+side*.69f-B.pos.x;
+                follow.x=Mathf.Clamp(across*4.1f,-1.79f,1.79f);
+                follow.y=direction*Mathf.Lerp(.04f,A.speed*.45f, Ease((Mathf.Abs(away.x)-.24f)/.38f));
+            }
+        }
         if (away.magnitude < .58f)
         {
             var outwards = away.sqrMagnitude > .001f ? away.normalized : flank.normalized;

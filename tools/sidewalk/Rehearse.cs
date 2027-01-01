@@ -65,7 +65,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
         struct Sample
         {
-            public double wall,ms,s;
+            public double wall,ms,s,gap;
             public int draws,triangles;
             public bool both,focus,hit;
         }
@@ -96,14 +96,14 @@ namespace SpaceDragon.TownDrive.Runtime
                 prior=cycle;
                 yield return end;
                 double now=Time.realtimeSinceStartupAsDouble;
-                rows.Add(new Sample{wall=now-start,ms=(now-previous)*1000,s=pair.Distance,
+                rows.Add(new Sample{wall=now-start,ms=(now-previous)*1000,s=pair.Distance,gap=Vector3.Distance(pair.Leader.position,pair.Follower.position),
                     draws=(int)draws.LastValue,triangles=(int)tris.LastValue,both=Visible(boy)&&Visible(girl),
                     focus=Application.isFocused,hit=session.State.bonkSeconds>0});
                 previous=now;
             }
             using var file=File.CreateText(Path.Combine(destination,"timing.csv"));
-            file.WriteLine("wall,ms,distance,draws,triangles,both,focus,hit");
-            foreach(var r in rows)file.WriteLine(FormattableString.Invariant($"{r.wall:F7},{r.ms:F5},{r.s:F4},{r.draws},{r.triangles},{r.both},{r.focus},{r.hit}"));
+            file.WriteLine("wall,ms,distance,draws,triangles,both,focus,hit,gap");
+            foreach(var r in rows)file.WriteLine(FormattableString.Invariant($"{r.wall:F7},{r.ms:F5},{r.s:F4},{r.draws},{r.triangles},{r.both},{r.focus},{r.hit},{r.gap:F5}"));
             Debug.Log($"SIDEWALK timed {rows.Count} frames in {previous-start} s");
         }
 
@@ -137,7 +137,7 @@ namespace SpaceDragon.TownDrive.Runtime
             using var enc=new Process();
             Stream pipe=null;
             Texture2D tex=null;
-            var table=new StringBuilder("frame,station,lateral,speed,lyla,visible,slideLuke,slideLyla,bonk\n");
+            var table=new StringBuilder("frame,station,lateral,speed,lyla,visible,slideLuke,slideLyla,bonk,gap\n");
             if(movie)
             {
                 enc.StartInfo=new ProcessStartInfo {
@@ -165,7 +165,7 @@ namespace SpaceDragon.TownDrive.Runtime
                     }
                     else if(i%30==15)Still($"frame{i:000}");
                     bool visible=solo?Visible(pair.LeadLyla?girl:boy):Visible(boy)&&Visible(girl);
-                    table.AppendLine(FormattableString.Invariant($"{i},{(drive?session.State.routeS:pair.Distance):F5},{pair.Lateral:F4},{(drive?session.State.speed:pair.Speed):F4},{pair.LeadLyla},{visible},{pair.LukeSlideMm:F5},{pair.LylaSlideMm:F5},{session.State.bonkSeconds>0}"));
+                    table.AppendLine(FormattableString.Invariant($"{i},{(drive?session.State.routeS:pair.Distance):F5},{pair.Lateral:F4},{(drive?session.State.speed:pair.Speed):F4},{pair.LeadLyla},{visible},{pair.LukeSlideMm:F5},{pair.LylaSlideMm:F5},{session.State.bonkSeconds>0},{Vector3.Distance(pair.Leader.position,pair.Follower.position):F5}"));
                 }
             }
             finally {if(tex)Destroy(tex);pipe?.Close();}

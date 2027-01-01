@@ -45,6 +45,7 @@ def assess(folder):
           p99=percentiles[1], tail=st.mean(vals[-math.ceil(n*.01):]), worst=vals[-1],
           under16_7=under, over33=over, both=visible,
           focused=sum(r['focus']=='True' for r in rows), hits=sum(r['hit']=='True' for r in rows),
+          minimum_gap=min(float(r["gap"]) for r in rows) if "gap" in rows[0] else None,
           pass_frame_budget=visible == n and under >= n*.95 and over == 0), indent=2))
 
 

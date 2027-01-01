@@ -1,4 +1,4 @@
-# SIDEWALK Â· private Windows review
+# SIDEWALK · private Windows review
 
 Run the **original launcher in the staged local folder**, not from this repository. See [controls](Controls.txt) and the [receipt](../../docs/reports/SIDEWALK.md). Source only here. Keep the receipts with full paths, private inputs, media, caches and Windows assemblies outside all worktrees.
 
@@ -31,4 +31,4 @@ For observation, replace play with the mode, append `-evidence ABSOLUTE_NEW_FOLD
 | steps | | Curb sequence, trace and one still per second |
 | Luke, Lyla, Together, Drive | -film | 900 frames each at 30 Hz. Set SD_FFMPEG to the local FFmpeg executable. |
 
-The matching test uses `python -B tools/sidewalk/check_review.py BEFORE AFTER TIMING_FOLDER ...`. Use `python -B tools/sidewalk/review.py MOVIE.mp4 ...` for real-time paced local decode and frame-change measurements. Inspect the image sequences separately. The private package script expects the folder names in the receipt and a review.txt from each decode. Before sharing any source change, check that no assets, images, videos, local logs or private location details are staged. No release authorization.
+The matching test uses `python -B tools/sidewalk/check_review.py BEFORE AFTER TIMING_FOLDER ...`. Use `python -B tools/sidewalk/review.py MOVIE.mp4 ...` with NumPy and Pillow for paced local decoding and frame-change measurements. Inspect the three ten-second sample sheets per clip separately. One row covers one second. The private package script expects the folder names in the receipt and a review.txt from each decode. Before sharing any source change, check that no assets, images, videos, local logs or private location details are staged. No release authorization.

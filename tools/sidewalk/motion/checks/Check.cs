@@ -204,13 +204,42 @@ static class Check
         Require(!pair.LeadLyla && pair.WorstSlideMm == 0 && pair.PlantedSamples == 0, "Reset");
     }
 
+    // Replay the two handovers and both reversals in the pair camera take.
+    static void Passing(int hz, SidewalkChild luke, SidewalkChild lyla)
+    {
+        var pair = new SidewalkPair(luke, lyla, Ground, 1, 36.26886f, 6);
+        float dt = 1f/hz;
+        float[] closest = { 5,5,5 };
+        for (int i = 0; i < 30*hz; i++)
+        {
+            float t=(float)i/hz;
+            float w=t<1.3f?0:t<15.3f?1:t<17.3f?0:t<24.6f?-1:t<26?0:t<29.2f?1:0;
+            float run=t<7?0:t<9.5f?.5f:t<14.5f?1:t<19?0:t<22.8f?1:t<25?.5f:0;
+            float pass=Mathf.Clamp01(Mathf.Min((pair.Distance-7.2f)/4.7f,(26.1f-pair.Distance)/3.8f));
+            if(pair.Lateral>1.02f)pass=0;
+            pair.SingleFile=Mathf.MoveTowards(pair.SingleFile,pass,dt*2);
+            float d=w==0?0:Mathf.Clamp((.815f-pair.Lateral)*1.46f,-.55f,.55f)*pass;
+            pair.Tick(dt,w,d,run,i==7*hz||i==18*hz);
+            int k=t<14?0:t<25?1:2;
+            float gap=Vector3.Distance(pair.Leader.position,pair.Follower.position);
+            closest[k]=Mathf.Min(closest[k],gap);
+        }
+        Console.WriteLine($"{hz} Hz   minimum root gap {closest[0]:F3} / {closest[1]:F3} / {closest[2]:F3} m   slide {pair.WorstSlideMm:F3} mm");
+        foreach (var gap in closest) Require(gap >= .50f, "Passing clearance");
+        Require(pair.WorstSlideMm < 5, "Slide while passing");
+    }
+
     static void Main(string[] args)
     {
         if (args.Length != 1) throw new ArgumentException("Supply the private StreamingAssets directory");
         Application.streamingAssetsPath = args[0];
         string folder = Path.Combine(args[0], "TownDriveLocal");
         foreach (int hz in new[] { 30, 60, 120 })
+        {
+            Passing(hz, new SidewalkChild(Path.Combine(folder, "luke.bin")),
+                new SidewalkChild(Path.Combine(folder, "lyla.bin")));
             Rehearse(hz, new SidewalkChild(Path.Combine(folder, "luke.bin")),
                 new SidewalkChild(Path.Combine(folder, "lyla.bin")));
+        }
     }
 }

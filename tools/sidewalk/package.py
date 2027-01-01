@@ -43,7 +43,7 @@ for old, new, count in [('newBefore','Before',15), ('lake','After',15), ('faces5
     for image in images:
         put(image, review/new/image.name)
 for title in ('Drive','Luke','Lyla','Together'):
-    source = root/('take'+title)
+    source = root/('clear'+title)
     report = (source/'review.txt').read_text(encoding='utf-8-sig')
     assert 'duplicate frames 0 ' in report and report.startswith(title)
     with (source/'trace.csv').open() as f:
@@ -51,6 +51,8 @@ for title in ('Drive','Luke','Lyla','Together'):
     assert len(rows) == 900
     for r in rows:
         assert r['bonk'] == 'False'
+        if title == 'Together':
+            assert float(r['gap']) >= .50
         if title != 'Drive':
             assert r['visible'] == 'True'
             assert max(float(r['slideLuke']),float(r['slideLyla'])) < 5
