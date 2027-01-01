@@ -10,6 +10,18 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### January 1, 2027 · Dad at home and no boxes (SD-201)
+
+Paul, the space-dragon channel, 11:11 AM ET, answering what should hurt most in Maria's afternoon:
+
+> Dad is working on the computer during this time and we can introduce either phone calls or whatever to set the stage more. I also don’t want boxes in the house.
+
+And at 11:13 AM ET:
+
+> The family will gather later after dads done with work
+
+**CONFIRMED · in-progress.** [Decision](../docs/decisions/2027-01-01-no-boxes-and-dad-at-work.md). Story text changed on a draft branch. The built playroom's 11 boxes and narrator line `n02` wait for his read. Assumed: the move stays, with nothing packed.
+
 ### January 1, 2027 · The prologue's story copy (SD-200)
 
 Paul, the space-dragon channel, 10:42 AM ET:

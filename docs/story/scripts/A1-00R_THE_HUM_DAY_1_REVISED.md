@@ -46,7 +46,7 @@ Unchanged from [A1-00a and A1-00b](A1-00_FIRST_CONTACT.md#a1-00a--launch-night-s
 
 **[CINE]** The back window goes white-blue as the streak crosses it, and a rushing sound grows overhead for about a second. Then nothing for half a beat.
 
-**[SFX] [CAMERA]** **BOOM.** The house shakes for about a second and a half: the window buzzes in its frame, the lamp swings, a stack of moving boxes slumps, a picture frame drops off the shelf, the lights dip and come back. Lyla's tower falls (unchanged). Then, outside, a car alarm a few houses away, a dog barking, and under it a hiss. The full cue and the shake are in the [sound list](../../plans/SOUND_LIST.md#the-hum-revised-landing-proposed-sd-189).
+**[SFX] [CAMERA]** **BOOM.** The house shakes for about a second and a half: the window buzzes in its frame, the lamp swings, a row of toys rattles off its shelf, a picture frame drops off the shelf, the lights dip and come back. Lyla's tower falls (unchanged). Then, outside, a car alarm a few houses away, a dog barking, and under it a hiss. The full cue and the shake are in the [sound list](../../plans/SOUND_LIST.md#the-hum-revised-landing-proposed-sd-189).
 
 **[CINE]** Nobody moves. Luna has her face in Maria's shirt. Lyla holds a block in each hand and doesn't put either down. Luke is the first one up, at the glass.
 

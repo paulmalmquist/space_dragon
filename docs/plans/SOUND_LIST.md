@@ -197,7 +197,7 @@ Paul, December 29: on landing "It needs to shake and make a loud boom noise". No
 | --- | --- | --- | --- | --- |
 | `boom` (replaces `whump` in scene 1) | The pod hits the yard | Layered, about 2.5 s: 0.9 s of rushing air growing overhead (today's `streak`), a 60 ms gap, then the hit: a sub thump at 35 to 60 Hz, a dirt-and-sod crack with energy at 1 to 3 kHz so it still reads on the Lenovo's small speakers, a short low rumble tail, then dirt pattering down. Peak at −1 dBTP, about 10 dB louder than anything before it in the chapter; the music is already cut at the signal | Not made | — |
 | `houseshake` | Under the boom, 1.5 s | The window buzzing in its frame, a hanging lamp chain, glasses ticking in a cabinet, a creak in the roof, starting 40 ms after the hit and settling | Not made | — |
-| `boxfall`, `framedrop` | The boxes slump and a picture frame drops | A cardboard slump and a light frame on a wooden floor, one take each, timed to the animation | Not made | — |
+| `toyfall`, `framedrop` | Toys rattle off a shelf and a picture frame drops | A few small wooden and plastic toys and a light frame on a hard floor, one take each, timed to the animation | Not made | — |
 | `lightsdip` | The lights dip and come back | A soft electrical tick and a falling then rising buzz from the lamp | Not made | — |
 | `alarm_far`, `dogs_far` | After the boom, through the walls | A car alarm three houses away, low-passed through the wall, stopping after about 8 s; one dog barking, then another farther off | Not made | — |
 | `sprinkler_burst`, `valve` | Dad in the yard | A burst sprinkler line hissing as a little fountain, and a metal valve turning, the fountain sinking to a dribble | Not made | — |
@@ -211,7 +211,7 @@ Paul, December 29: on landing "It needs to shake and make a loud boom noise". No
 **The shake (camera and controller, PROPOSED):**
 
 - **Camera:** starts on the hit, not before. A strong jolt that fades over 1.4 s: up to 3 cm of movement and 1.5° of tilt at its peak, shaking at about 10 to 14 times a second, then two small aftershocks at 0.6 s and 1.1 s. Nothing in the room moves before the sound.
-- **The room moves too:** the lamp swings, the boxes slump and the frame drops, timed to `houseshake`, so it reads as the house shaking and not only the camera.
+- **The room moves too:** the lamp swings, the toys fall and the frame drops, timed to `houseshake`, so it reads as the house shaking and not only the camera.
 - **Comfort:** a Reduce motion setting cuts the shake to a quarter; the sound stays the same. Following [VR readiness](../engineering/VR_READINESS.md) (R2 and its shake row), the shake goes on the camera rig's presentation layer, never on gameplay's camera pose, so a later VR mode can swap it for haptics and a flash.
 - **Rumble:** on the controller rumble that already exists (Full, Half or Off): the heavy motor at 0.9 for 0.4 s, falling to nothing by 1.2 s.
 - **Check when built:** the boom reads as loud on the Lenovo's own speakers and on headphones; the first line after it ("Something's in the backyard!") is heard clearly; nothing in the frame moves before the sound.

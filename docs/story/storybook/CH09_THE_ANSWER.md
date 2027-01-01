@@ -138,9 +138,9 @@ Paul's first, and a low brass note answered him. Then Maria's, and a cello joine
 
 Paul looked at Maria. "If we go," he said, "we'd be leaving the house."
 
-Maria looked back at the windows. At the living room, lamplight on the boxes stacked against the wall, the couch, the place where the tower of blocks had fallen over on the very first night.
+Maria looked back at the windows. At the living room, lamplight on the toys and the pictures on the walls, the couch, the place where the tower of blocks had fallen over on the very first night.
 
-"We were already packed," she said.
+"We were already leaving," she said.
 
 Luke looked from one to the other. "Are we going?"
 
@@ -164,13 +164,13 @@ The man with the big truck said he'd keep the lawn mowed till the new folks move
 
 Before they climbed in, Maria went back into the house one last time.
 
-She stood in the doorway of the living room, the way she had on the first night. The boxes. The couch. The computer, dark now. The rug where Lyla had built her tower. Lyla came and stood next to her, and without anyone asking, she lifted her gauntlet and looked at the room, all of it, slowly, so she wouldn't miss anything.
+She stood in the doorway of the living room, the way she had on the first night. The pictures. The couch. The computer, dark now. The rug where Lyla had built her tower. Lyla came and stood next to her, and without anyone asking, she lifted her gauntlet and looked at the room, all of it, slowly, so she wouldn't miss anything.
 
 *Ding.*
 
 "Got it," Lyla said.
 
-On her way out, Maria stopped in the kitchen and took the clock off the wall, the round one with the cracked rim that had hung over the stove since before Luke was born, with a crayon still rattling around inside it from the morning the twins took it apart. It wasn't packed. It was the last thing that wasn't.
+On her way out, Maria stopped in the kitchen and took the clock off the wall, the round one with the cracked rim that had hung over the stove since before Luke was born, with a crayon still rattling around inside it from the morning the twins took it apart. It was the only thing she took.
 
 "So we know what time it is at home," she said, and tucked it under her arm.
 
@@ -215,9 +215,9 @@ And then it opened, like a door, into a ring of light.
 | **Combat** | **The send-off dogfight** (optional, recommended): the neighbor's **Mosquito Squadron** on autopilot. Breath and Seeker Sparks pop them, and each one floats down on a tiny parachute. The optional **Swamp Blimp** has a weak spot marked by Lyla. The dragon never crashes, and there are no crew roles. |
 | **New powers** | **The dragon wakes.** **Flight** at Cadet, Pilot or Ace (an assistance setting, not a learning record), with **Breath**, **Boost**, **Seeker Sparks**, **flares** and **Dragon Roar**. |
 | **Hidden clue** | The "sunrise" on the edge of the little blue planet in the message. It's really [Earth's Keep](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list). |
-| **The move** | "We were already packed." Lyla's last archive card of the living room is the one the family can visit later, and only in memory ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
+| **The move** | "We were already leaving." Lyla's last archive card of the living room is the one the family can visit later, and only in memory ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
 | **Seeds** | A few drones fly off toward the star on their own: Earth's machines already hear his note ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). The neighbor stays behind on her porch to keep an eye on things, which is where the secret act finds her (SD-128). |
-| **Shared moment** | Five hands on the Core, deciding together. "We were already packed." "Why *not*?" Big decisions made together, and leaving a home. See [family arcs](../FAMILY_ARCS.md). |
+| **Shared moment** | Five hands on the Core, deciding together. "We were already leaving." "Why *not*?" Big decisions made together, and leaving a home. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | The living room on the last night, the card the family can visit later. It returns in the ending's flip-book. |
 | **The kitchen clock** | Maria takes it "so we know what time it is at home." It hangs in the dragon's galley, set to Earth time: the start of [the time reveal](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-time-reveal-the-same-day) (SD-134). |
 | **Script** | [A1-07 and A1-08: The Answer](../scripts/A1-07_THE_ANSWER.md) |

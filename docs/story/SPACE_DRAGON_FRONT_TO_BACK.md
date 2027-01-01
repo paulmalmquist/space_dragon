@@ -4,7 +4,7 @@
 
 ## Before we begin
 
-Space Dragon is a game about one family, and the family plays as themselves. Paul is Dad. Maria is Mom. Luke is five. Luna and Lyla are three-year-old twins. When the story starts, they live in a house on a cul-de-sac in Florida, and half of that house is already packed into boxes, because they're moving.
+Space Dragon is a game about one family, and the family plays as themselves. Paul is Dad. Maria is Mom. Luke is five. Luna and Lyla are three-year-old twins. When the story starts, they live in a house on a cul-de-sac in Florida, and they're moving out of it soon, though nothing is packed and nobody talks about it much.
 
 Everything that follows is the story the game tells. But it's also a map of what you'd actually play, so here's how to hear the game inside it.
 
@@ -33,7 +33,7 @@ A few threads run all the way through the story and pay off at the very end, so 
 
 The rocket was going to launch at seven-fifteen, and Luke had been counting since six.
 
-The living room was full of lamplight. Paul and Luke had the computer pulled close, with a launch stream on the screen: a tall white rocket on a pad somewhere far away. Maria was on the couch with Luna tucked under one arm. Lyla sat on the rug, building the tallest tower of blocks in the history of the world. Half the room was boxes, labeled in Maria's handwriting. In a few weeks a truck would come, and this house, where Luke learned to walk and the girls learned to climb out of their cribs, would be somebody else's. Nobody talked about that much.
+The living room was full of lamplight. Paul and Luke had the computer pulled close, with a launch stream on the screen: a tall white rocket on a pad somewhere far away. Maria was on the couch with Luna tucked under one arm. Lyla sat on the rug, building the tallest tower of blocks in the history of the world. Nothing was packed. But in a few weeks a truck would come, and this house, where Luke learned to walk and the girls learned to climb out of their cribs, would be somebody else's. Nobody talked about that much.
 
 "T-minus ten," said the stream, and everybody counted, even Lyla, who said "seven" at every number.
 
@@ -319,7 +319,7 @@ They put their hands on the Core, one at a time, and each hand made a note: a lo
 
 "If we go," Paul said, "we'd be leaving the house."
 
-Maria looked back at the living room, the lamplight on the boxes. "We were already packed."
+Maria looked back at the living room, the lamplight on the toys. "We were already leaving."
 
 Luke said, "They need somebody." Luna said, "The passenger wants to go HOME." And Lyla considered it all the way, the way she considers everything, and said something she had never said before in her whole life.
 
@@ -969,7 +969,7 @@ The dragon heard him, and remembered. *(SD-180, PROPOSED: his memory had been co
 
 It wasn't broken. Maria could feel that much. She sat beside it with her wand and kept it breathing, softly, but when she said *Evigila*, nothing happened. Whatever was holding the dragon was older and deeper than anything she'd woken before.
 
-This is the lowest point in the story. The family sat close together in the dark on a strange world, with no way home and a dragon that wouldn't wake. The grey of the Quiet pressed in from every side. Then Lyla did the only thing she could think of. She played the card she'd kept of the living room, on the last night on Earth: the lamplight, the boxes, the block tower, the couch. It spread out around them, glowing, and wherever it reached, the grey pushed back a little.
+This is the lowest point in the story. The family sat close together in the dark on a strange world, with no way home and a dragon that wouldn't wake. The grey of the Quiet pressed in from every side. Then Lyla did the only thing she could think of. She played the card she'd kept of the living room, on the last night on Earth: the lamplight, the toys, the block tower, the couch. It spread out around them, glowing, and wherever it reached, the grey pushed back a little.
 
 And Lyla, being Lyla, didn't stop there. She tilted her visor, the way she'd figured out on the third day of the whole adventure, and looked *into* the dragon.
 
@@ -1003,7 +1003,7 @@ The **Departure Halls** were a terminal so big it had weather. And it was full o
 
 Nobody here had said goodbye in an age. Morrow had made sure they'd never have to.
 
-This is where the family's own story was hiding, and they knew it. They were travelers too. They had left a house full of boxes and a street full of neighbors, and a lamp switched off in a living room. So the family decided, together, the way they do at home, that goodbyes are allowed. Lyla asked the board *why* until it flickered. Luke read the one word on it that mattered, GO, which only showed when the board was still. Paul and Maria held the doors. And one gold traveler at a time, the goodbyes finished: the hug that had stopped halfway finished, the wave finished, the child got lifted the rest of the way up to see.
+This is where the family's own story was hiding, and they knew it. They were travelers too. They had left a house full of their own things and a street full of neighbors, and a lamp switched off in a living room. So the family decided, together, the way they do at home, that goodbyes are allowed. Lyla asked the board *why* until it flickered. Luke read the one word on it that mattered, GO, which only showed when the board was still. Paul and Maria held the doors. And one gold traveler at a time, the goodbyes finished: the hug that had stopped halfway finished, the wave finished, the child got lifted the rest of the way up to see.
 
 Then came **the Roosts**, the old star-dragon nests, and the path down to the center.
 
@@ -1099,7 +1099,7 @@ The Bridge went back into his chest. The Lanemother sang a lane, glowing and ste
 
 "Hold them. And then let them go. Both. That is the whole song."
 
-Ferro stayed on Viera as the dragon's mechanic. She asks *why* about everything now, and Lyla finds this very satisfying. Nera flies the lanes again with blankets for anyone who needs them. And the family moved to Viera. It had always been the plan that they were moving, ever since the boxes in the living room. They'd just gone a little farther than anyone expected.
+Ferro stayed on Viera as the dragon's mechanic. She asks *why* about everything now, and Lyla finds this very satisfying. Nera flies the lanes again with blankets for anyone who needs them. And the family moved to Viera. It had always been the plan that they were moving, ever since the first night in the living room. They'd just gone a little farther than anyone expected.
 
 Their new house in Farport had a window that looked out at the lanes. Maria hung the kitchen clock from home on the kitchen wall. It still said the minute they'd left, and it still didn't move. Nobody worried about it anymore.
 
@@ -1143,7 +1143,7 @@ Above Earth, gold drones came up to meet them, Morrow's drones. The family fough
 
 *Day 47*
 
-They landed in the cul-de-sac at dusk, and it was the same evening they'd left. The same light. The same cars. The stacked boxes in their own front window. The neighbor in her lawn chair on her porch, robot iguana in her lap, exactly as they'd left her. Even the kitchen clock matched the street, for once.
+They landed in the cul-de-sac at dusk, and it was the same evening they'd left. The same light. The same cars. The lamp in their own front window. The neighbor in her lawn chair on her porch, robot iguana in her lap, exactly as they'd left her. Even the kitchen clock matched the street, for once.
 
 "We made it back the *same night*!" said Luke.
 
@@ -1183,7 +1183,7 @@ Her machines fought on the family's side now: the iguanas, the drones, even the 
 
 The house wasn't theirs anymore. It had been sold a long time ago, and another family lived there now.
 
-But Morrow had wrapped it in gold, and inside, it was playing back the night the SOS came, the way every Keep plays back the moment it took. The computer on, with the rocket on the screen. The couch. The half-packed boxes. Toys on the floor, and the block tower, standing. It was perfect, and warm. Outside: thirty years. Inside: that night, forever.
+But Morrow had wrapped it in gold, and inside, it was playing back the night the SOS came, the way every Keep plays back the moment it took. The computer on, with the rocket on the screen. The couch. The pictures on the walls. Toys on the floor, and the block tower, standing. It was perfect, and warm. Outside: thirty years. Inside: that night, forever.
 
 He was doing what he had always done: keeping a home so nobody ever leaves it. And studying it, to find where the family kept the thing he lacked.
 
@@ -1291,7 +1291,7 @@ The cost is that the kids won't remember the blink. The parents will. They're th
 
 The Long Way isn't the temptation, even though the kids are small again. Morrow offered stopped time: *always today, always this small.* The Long Way gives the time back to be lived. The kids still grow up, just slowly, with their parents there for every day of it. Held is not the same as given.
 
-**After either ending,** nothing is lost. The family can go back to the living room and choose the other ending, and Lyla's archive keeps both. They can travel freely between all the worlds they set free. And there's one more place they can always go: the old living room on the night of the SOS, through Lyla's archive. The lamplight, the boxes, the block tower, the rocket on the screen. You can walk in whenever you like, and you can always walk out.
+**After either ending,** nothing is lost. The family can go back to the living room and choose the other ending, and Lyla's archive keeps both. They can travel freely between all the worlds they set free. And there's one more place they can always go: the old living room on the night of the SOS, through Lyla's archive. The lamplight, the toys, the block tower, the rocket on the screen. You can walk in whenever you like, and you can always walk out.
 
 That's the difference, in the end, between the villain and the family. Morrow replayed a moment so you'd stay in it. Lyla replays a moment so you can visit, and leave.
 

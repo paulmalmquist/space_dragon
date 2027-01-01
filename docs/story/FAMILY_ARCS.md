@@ -66,7 +66,7 @@ This thread runs under all three kids' arcs (PROPOSED):
 | [6 Parking Lot Chase](storybook/CH06_PARKING_LOT_CHASE.md) | Lyla on Dad's shoulders, steering him by the helmet to the drip in the cart-return roof: "Left. LEFT. *THERE*." | The moment a parent learns the smallest one knows the way, and trusts her | Paul is carried, and Lyla leads | Dad in the air over the parking lot. It's the one she keeps without the visor. |
 | [7 Countdown](storybook/CH07_COUNTDOWN.md) | Take-your-kid-to-work day, and Luke calling the countdown that finally reaches zero | Showing your child your world, and handing them the moment | Paul lets Luke lead, and Luke's patience pays off | Luke's face at the bunker window at zero |
 | [8 Across the Street](storybook/CH08_ACROSS_THE_STREET.md) | Saying sorry: Luna's apology, and Maria's for not coming over that night | Grown-ups apologize too, and grumpy can mean lonely | Luna moves from "myself" toward "in here" | The neighbor's hands and Luna's, both on the glowing Bridge |
-| [9 The Answer](storybook/CH09_THE_ANSWER.md) | Five hands on the Core, deciding together. "We were already packed." "Why *not*?" | Big family decisions made together, and leaving a home | All five, and Lyla moves from "why?" to "why not?" | The living room on the last night, which the family can visit later |
+| [9 The Answer](storybook/CH09_THE_ANSWER.md) | Five hands on the Core, deciding together. "We were already leaving." "Why *not*?" | Big family decisions made together, and leaving a home | All five, and Lyla moves from "why?" to "why not?" | The living room on the last night, which the family can visit later |
 
 ## Act II: the Crossing and the Market Moon
 
