@@ -2401,3 +2401,14 @@ December 29, 8:45 PM ET, with a clip of the room:
 
 SD-190 · CONFIRMED (the room order in his note; fix the rooms to match the real house, iteratively) · Room sizes and the upstairs read from the clips PROPOSED · [House layout](../docs/plans/HOUSE_LAYOUT.md) · [Prompt 29](../docs/plans/astra/29-house-rooms-on-the-lenovo.md) · Routed: `src/game/home/blueprint.ts`, `ContactPlan.json`, the offline house film, master list FC-10. Next: the Lenovo walks the rebuilt plan; The Hum's one-floor stage gets the same order in its own pass; the three downstairs clips still in Drive.
 
+## January 1, 2027 · The twins switch places automatically, and three more link powers (SD-206)
+
+Paul, the space-dragon channel, 1:14 PM ET:
+
+> Mid game ability that can unlock is the twins switching places automatically … we can flesh out more twin telepathy abilities too
+
+Offered Hand-off, Echo and Borrow, he answered at 1:17 PM ET:
+
+> Keep all three
+
+SD-206 · CONFIRMED (automatic place-switching as a mid-game unlock; Hand-off, Echo and Borrow, in that order, Borrow saved for a big late fight) · What "automatically" triggers on, the numbers and the unlock worlds PROPOSED · [Team-ups](../docs/story/TEAM_UPS.md#the-twins-link-sd-141) · [Master list G18](../docs/plans/MASTER_LIST.md#g18--the-twins-link). SD-205 is left for the prologue thread's next record.

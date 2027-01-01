@@ -59,6 +59,19 @@
 - **It's for the two of them,** never used to separate a child from the party's grown-up. Swap works only within one area of one mission.
 - **One button,** and a single player can trigger it. At the couch, it can be both girls pressing together.
 
+**Mid-game unlocks (SD-206, January 1, 2027).** Paul: "Mid game ability that can unlock is the twins switching places automatically … we can flesh out more twin telepathy abilities too". Offered three more, he answered "Keep all three". CONFIRMED: the twins switch places automatically as a mid-game unlock, and three more link powers, Hand-off, Echo and Borrow, unlocked in that order with Borrow saved for a big late fight. PROPOSED: what "automatically" means, the numbers and which worlds they unlock on.
+
+| Power | What it does | Unlocks (PROPOSED) | Authority |
+| --- | --- | --- | --- |
+| **Hand-off** | One twin picks something up, and the other pulls it out of her own hands, anywhere in the same area. The thing travels between them in a sparkle. | The Hatchery | CONFIRMED power; details PROPOSED |
+| **Automatic Swap** | Swap fires by itself when one twin is about to be hit or grabbed: the other lands in her place, facing the danger and ready to act (Luna with goo, Lyla with her scan). Slip the Hold becomes part of it. The button Swap stays, for swapping on purpose. | The Climbing Spires, the middle of the game | CONFIRMED that it's automatic and mid-game; the trigger PROPOSED |
+| **Echo** | What one twin does, both do at once: one stomp puts goo in two places, one scan rings from two spots. | The Forge Ring | CONFIRMED power; details PROPOSED |
+| **Borrow** | For a few seconds they trade powers, so Lyla throws goo and Luna scans. | Viera, saved for a big late fight (PROPOSED: the Last Hold) | CONFIRMED power and its late place; which fight PROPOSED |
+
+**Numbers to try (PROPOSED):** automatic Swap sees a hit or a grab coming 0.3 s ahead and then rests 4 s, so it can't chain; Hand-off carries one thing at a time and lands it in under 0.5 s; Echo copies one move and rests 3 s; Borrow lasts 8 s and comes back once a minute.
+
+**The same guardrails hold for all of them:** only between the two of them, only inside one area of one mission, never moving anyone on or off a mission or away from the party's grown-up; one button (automatic Swap needs none); warm, never eerie; no fail state, and no mission needs any of them. An automatic Swap never lands a twin somewhere she couldn't walk to.
+
 ## Mama's bag (SD-142)
 
 **CONFIRMED:** Mom carries the equivalent of health packs and power-up buffs.
