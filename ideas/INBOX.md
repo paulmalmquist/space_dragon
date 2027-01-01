@@ -10,6 +10,14 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### January 1, 2027 · The prologue's story copy (SD-200)
+
+Paul, the space-dragon channel, 10:42 AM ET:
+
+> Can you link me to the story copy of the prologue, Maria shopping and picking up the kids? I’d like to flesh that out a bit more to introduce a bit more drama and set the table into the landing of the sos
+
+**CONFIRMED request; the story is PROPOSED · in-progress.** No story copy existed, only the [prologue plan](../docs/world/PROLOGUE_DRIVE.md). First draft: [Before the Hum](../docs/story/storybook/CH00_BEFORE_THE_HUM.md), edited by Paul in its Claude Doc. Next: his read and his four choices.
+
 ### December 28, 2026 — Town Drive graphics defaults (SD-171)
 
 Owner, chat (Lenovo local date)

@@ -12,6 +12,8 @@ Nothing here is a lesson screen, nothing has to be read, and nothing can be fail
 
 ## The afternoon (PROPOSED)
 
+**Story copy:** [Before the Hum](../story/storybook/CH00_BEFORE_THE_HUM.md) (SD-200, PROPOSED, waits for Paul's read) gives these stops a story: the move gets a date, Maria runs late, and Luke hears about it by accident.
+
 | Stop | What Maria does | Teaches | Who's aboard after |
 | --- | --- | --- | --- |
 | Home | Walks out to the van, backs out of the driveway, stops at the end of the court | Gas, brake, steering, the stop sign | Nobody |
