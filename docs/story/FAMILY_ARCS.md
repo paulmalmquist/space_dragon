@@ -42,6 +42,20 @@ Paul's arc is the theme at family size. His first instinct is the machine god's 
 
 **Everyone flies** (SD-127), so no lesson here depends on someone being unable to get up or across. Where an earlier moment did (Luke pulling Maria up a wall), it has been rewritten around speed, distance, size or trust instead.
 
+## Who the kids are (SD-208)
+
+**CONFIRMED,** Paul, January 1, 2027:
+
+> In prologue we need to establish everyone’s personality better. Luna creative and messy. Lyla daddy’s girl (will eventually have a light saber herself) and pays attention, Luke is athletic and detail oriented along with inquisitive
+
+| Who | In Paul's words |
+| --- | --- |
+| **Luna** | Creative and messy |
+| **Lyla** | Daddy's girl, pays attention, and will eventually have a blade of light herself |
+| **Luke** | Athletic and detail-oriented, and inquisitive |
+
+The prologue has to establish all three. **PROPOSED:** Lyla asks *why*, Luke asks *how*; Luna's creativity is where her finale power comes from; Luke is fast with his body and careful with his eyes, which sits beside his impatience in the arc above. Lyla's blade: [the decision](../decisions/2027-01-01-lylas-blade-and-the-kids-traits.md).
+
 ## From a handful to helpers
 
 **CONFIRMED (SD-133):** the kids go on missions because left aboard the dragon they unplug and mess with everything, and they need to explore, so the parents put them to use. At first they're a handful and easily distracted. Given direction, they're helpful. [Decision](../decisions/2026-12-20-kids-go-on-missions.md).

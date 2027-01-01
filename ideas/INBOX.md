@@ -2426,3 +2426,11 @@ Asked whether only the person who ran out goes back, Paul answered at 2:35 PM ET
 > Everyone goes back
 
 SD-207 update · CONFIRMED: when one person's suit runs out, the whole party on the mission goes back to the dragon together. The dogfight pilot and the finale stay PROPOSED in [the decision](../docs/decisions/2027-01-01-the-suit-brings-you-home.md).
+
+## January 1, 2027 · Who the kids are, and Lyla's blade of light (SD-208)
+
+Paul, the space-dragon channel, 2:37 PM ET:
+
+> In prologue we need to establish everyone’s personality better. Luna creative and messy. Lyla daddy’s girl (will eventually have a light saber herself) and pays attention, Luke is athletic and detail oriented along with inquisitive
+
+SD-208 · CONFIRMED (the three kids' traits in his words; Lyla eventually gets a blade of light like Dad's) · Its name (the Glint), when and how she earns it, machines only, and how the traits fit the arcs PROPOSED · [Decision](../docs/decisions/2027-01-01-lylas-blade-and-the-kids-traits.md) · [Family arcs](../docs/story/FAMILY_ARCS.md#who-the-kids-are-sd-208) · Master list LY-08. The prologue itself is another thread's draft.
