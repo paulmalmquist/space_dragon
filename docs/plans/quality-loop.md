@@ -587,4 +587,18 @@ The kit is still off, so nothing a player sees changed: no new code word (DAYSTA
 
 **For the story thread:** this changed how people move in `Runtime/Story`: `StoryMoves`, `StoryRig`, `StoryRig.Feet`, `StoryCast`, `StoryStage`, `StoryStage.Hands` and two lines of `StoryNight.Home`. No lines, voices or beats changed, and every scene ends within a tenth of a second of where it did.
 
-Checks outside Unity: 65 of 65 walking, camera and hand checks (11 new) and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED in Unity: all of it. No cloud build, no new assets or licenses. Unity half: [prompt 20](astra/20-calm-hands-on-the-lenovo.md). Next for the cloud: the walk that Maria and the girls play surges forward on every step.
+Checks outside Unity: 65 of 65 walking, camera and hand checks (11 new) and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED in Unity: all of it. No cloud build, no new assets or licenses. Unity half: [prompt 20](astra/20-calm-hands-on-the-lenovo.md). Next for the cloud, once Paul's pause for real-looking assets ends ([SD-198](../research/2026-12-31-real-looking-assets.md)): the walk that Maria and the girls play surges forward on every step.
+
+**For the Lenovo, before `lenovo/shared-cast` comes in.** Tried in a scratch copy, nothing pushed. This change adds three small conflicts to that branch and to `lenovo/cadence`. What works:
+
+- `StoryRig`'s constructor: take the shared cast's side, and keep the line `arm = Array.ConvertAll(…)`.
+- `StoryCast`'s constructor: take the shared cast's side, but give Luna and Lyla `GirlsWalk` and `GirlsRun` instead of `member.Walk` and `member.Run`.
+- `Goodnight()` in `StoryNight.Home.cs`: keep this side.
+
+**That branch fails 16 of its 61 walking checks without this change too.** Nobody saw it, because its commits skip GitHub's checks. The biggest, in seconds of the chapter at 60 frames a second:
+
+- 315.7: Luna's hand flies at 10 m/s to the dragon's core. `Goodnight()` sets `luna.right.speed = 9`.
+- 144.8: Luke, by the lake, stops or starts a turn of 220 degrees a second in a single frame.
+- One planted foot slides 2.7 cm, where 2 is the limit. In the air, Maria's and Luna's joined hands sink up to 18 mm into each other, where 8 is the limit.
+
+`tools/unity/walk-meter/run.sh` shows them all in two minutes, without Unity.
