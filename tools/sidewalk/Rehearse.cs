@@ -107,6 +107,48 @@ namespace SpaceDragon.TownDrive.Runtime
             Debug.Log($"SIDEWALK timed {rows.Count} frames in {previous-start} s");
         }
 
+        // The center sample is compared with the segment between its two
+        // neighbors at a fixed cadence. Record peaks for visual inspection.
+        // Rapid flexion can be intentional, so there is no arbitrary pass score.
+        sealed class KneeTrace
+        {
+            readonly Transform hip, knee, ankle;
+            readonly string label;
+            Vector3 prior, older;
+            float angle, peak, change;
+            int at, angularAt;
+
+            public KneeTrace(SidewalkChild child, string side)
+            {
+                hip=child.Bone(side+"thigh");
+                knee=child.Bone(side+"shin");
+                ankle=child.Bone(side+"foot");
+                label=child.Root.name+" "+side;
+            }
+
+            public void Read(int frame)
+            {
+                var point=knee.position;
+                float bend=Vector3.Angle(point-hip.position,ankle.position-point);
+                if(frame>0 && Mathf.Abs(angle-bend)>change)
+                {
+                    change=Mathf.Abs(angle-bend);
+                    angularAt=frame;
+                }
+                if(frame>1)
+                {
+                    float deviation=1000f*Vector3.Distance(prior,(point+older)*.5f);
+                    if(deviation>peak){peak=deviation;at=frame-1;}
+                }
+                older=prior;
+                prior=point;
+                angle=bend;
+            }
+
+            public void Report() =>
+                Debug.Log($"SIDEWALK knee {label} peak {peak:F2} mm at {at} delta {change:F2} degrees at {angularAt}");
+        }
+
         IEnumerator RunSequence()
         {
             bool solo=sidewalkMode=="Luke"||sidewalkMode=="Lyla";
@@ -137,6 +179,14 @@ namespace SpaceDragon.TownDrive.Runtime
             using var enc=new Process();
             Stream pipe=null;
             Texture2D tex=null;
+            var knees=new List<KneeTrace>();
+            if(!drive)
+                foreach(var actor in new[]{boy,girl})
+                    if(actor.Root.gameObject.activeSelf)
+                    {
+                        knees.Add(new KneeTrace(actor,"l_"));
+                        knees.Add(new KneeTrace(actor,"r_"));
+                    }
             var table=new StringBuilder("frame,station,lateral,speed,lyla,visible,slideLuke,slideLyla,bonk,gap\n");
             if(movie)
             {
@@ -157,6 +207,7 @@ namespace SpaceDragon.TownDrive.Runtime
                     if(drive)TakeDrive(i/30f,1f/30);
                     else TakeWalk(i/30f,(i-1)/30f,1f/30,solo,steps);
                     yield return end;
+                    foreach(var knee in knees)knee.Read(i);
                     if(movie)
                     {
                         tex.ReadPixels(new Rect(0,0,tex.width,tex.height),0,0,false);
@@ -170,6 +221,7 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             finally {if(tex)Destroy(tex);pipe?.Close();}
             if(movie&&(!enc.WaitForExit(30000)||enc.ExitCode!=0))throw new IOException("Encoder failed");
+            foreach(var knee in knees)knee.Report();
             File.WriteAllText(Path.Combine(destination,"trace.csv"),table.ToString());
             Results();
         }

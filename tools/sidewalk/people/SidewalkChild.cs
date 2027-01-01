@@ -29,7 +29,9 @@ public sealed class SidewalkChild : IDisposable
     Vector3[] position, idlePos;
     Quaternion[] rotation, idleRot;
     bool[] glance, hair, eye;
-    Transform chest, hem;
+    Transform chest, hem, leftEye, rightEye;
+    readonly List<Vector3> details = new List<Vector3>();
+    int lastLook = -1, focusIndex = -1;
     const int FrameCount = 186;
 
     static readonly Dictionary<HumanBodyBones, string> humanoid = new Dictionary<HumanBodyBones, string>
@@ -132,6 +134,20 @@ public sealed class SidewalkChild : IDisposable
             eye[i] = name=="l_eye" || name=="r_eye";
         }
         Head = Bone("head");
+        leftEye = Bone("l_eye");
+        rightEye = Bone("r_eye");
+        // Cache static points on the installed frontages once. The original
+        // route, marker positions and person controllers stay independent.
+        var street = GameObject.Find("Sidewalk.SixFrontages");
+        if (street)
+            foreach (var detail in street.GetComponentsInChildren<Transform>())
+            {
+                string label = detail.name;
+                if (label.StartsWith("periwinkle_",StringComparison.Ordinal))
+                    details.Add(detail.position+Vector3.up*.25f);
+                else if (label=="tree" || label=="Parked glass")
+                    details.Add(detail.position+Vector3.up*(label=="tree" ? 1.65f : .93f));
+            }
         chest = Bone("spine3");
         hem = Bone("hem");
         for (int i=0;i<position.Length;i++)
@@ -269,6 +285,10 @@ public sealed class SidewalkChild : IDisposable
                          * Mathf.InverseLerp(1.027f,.993f,root.y);
             if (part+temple<.01f) continue;
             float phase = (i/stride*73%101)/101f;
+            // Distinguish hair swept into the elastic from the vertical locks
+            // in front of the ears. The lowest sweep used to cross the ear.
+            bool swept = !luke && temple>.12f &&
+                .5f*(points[i+4].z+points[i+5].z)<root.z-.012f;
             for (int j=0;j<stride;j+=2)
             {
                 int a = i+j;
@@ -281,15 +301,33 @@ public sealed class SidewalkChild : IDisposable
                     center += new Vector3(.0013f*Mathf.Sign(root.x),
                         -.002f-.0032f*phase,.0008f)*edge;
                     half *= 1-.65f*edge;
-                    float sweep = temple*Mathf.Max(0,1-2*t);
-                    center.y += .004f*sweep;
-                    half *= 1-.42f*sweep;
+                    if (swept)
+                    {
+                        // Carry the low strands over the pinna, then ease them
+                        // back into the main mass before the tie. Thin only
+                        // the roots that would otherwise leave a flat shelf.
+                        float reach = 1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.16f,.60f,t));
+                        float edgeHeight = 1.0085f+.004f*phase-.013f*t;
+                        center.y += reach*Mathf.Max(0,edgeHeight-center.y);
+                        center.x -= Mathf.Sign(root.x)*reach*.0026f;
+                        center.z -= reach*(.001f+.004f*phase);
+                        half *= 1-reach*(.61f-.19f*phase);
+                    }
                 }
                 else
                 {
                     // Ease the abrupt vertical edge above each ear.
                     center.y += .0025f*temple*t;
                     half *= 1-.32f*temple*t;
+                    // Very thin tapered ends break into isolated dark pixels
+                    // at the close camera. Keep a short, rounded tuft instead.
+                    float tip = part*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.37f,1,t));
+                    center.y += tip*(.0009f+.0022f*phase);
+                    if (tip>0 && half.sqrMagnitude>1e-12f)
+                    {
+                        float width = half.magnitude;
+                        half *= Mathf.Lerp(1,Mathf.Max(1,.00036f/width),tip);
+                    }
                 }
                 points[a]=center-half;
                 points[a+1]=center+half;
@@ -408,12 +446,56 @@ public sealed class SidewalkChild : IDisposable
         return t*t*(3f-2f*t);
     }
 
+    // Brief attention to a detail ahead. Fix one world point for a whole
+    // glance, including the eye lead and the slower head release. When
+    // passing a subject or running, fade out before it pulls the head back.
+    void Notice(float time, float running)
+    {
+        if (details.Count==0) return;
+        float period = luke ? 4.83f : 5.57f;
+        int cycle = Mathf.FloorToInt(time/period);
+        float elapsed = time-cycle*period-(luke ? 2.1f : 3.32f);
+        if (elapsed<0 || elapsed>1.45f)
+        {
+            if (elapsed<0) lastLook=-1;
+            return;
+        }
+        if (lastLook!=cycle)
+        {
+            lastLook = cycle;
+            int previous = focusIndex;
+            focusIndex = -1;
+            float best = float.MaxValue;
+            for (int i=0;i<details.Count;i++)
+            {
+                var local = Root.InverseTransformPoint(details[i]);
+                if (local.z<1.15f || local.z>9 || Mathf.Abs(local.x)>local.z*1.36f) continue;
+                float score = local.sqrMagnitude + (i==previous ? 10 : 0);
+                if (score<best) { focusIndex=i; best=score; }
+            }
+        }
+        if (focusIndex<0) return;
+        var delta = Head.InverseTransformDirection(details[focusIndex]-Head.position);
+        float strength = Mathf.InverseLerp(.28f,1.7f,delta.z)*(1-.66f*running);
+        float yaw = Mathf.Clamp(Mathf.Atan2(delta.x,delta.z)*Mathf.Rad2Deg,-18,18);
+        float pitch = Mathf.Clamp(-Mathf.Atan2(delta.y,delta.z)*Mathf.Rad2Deg,-8,9);
+        float eyes = strength*Pulse(elapsed,0,.11f,.86f,1.18f);
+        float head = strength*Pulse(elapsed,.13f,.55f,.95f,1.45f);
+        float aim = .49f*eyes-.19f*head;
+        var shift = Quaternion.Euler(pitch*aim,yaw*aim,0);
+        leftEye.localRotation = shift*leftEye.localRotation;
+        rightEye.localRotation = shift*rightEye.localRotation;
+        Head.localRotation *= Quaternion.Euler(pitch*head*.47f,yaw*head*.46f,0);
+    }
+
     // walkFrame 0..62 is the distance-driven two-stride clip. The head and
     // expression have their own clock so they continue when the child stops.
     public void Pose(float walkFrame, float time, float idleBlend, float runWeight)
     {
         float gait = Mathf.Repeat(walkFrame,62);
-        float look = Mathf.Repeat(time*(luke ? 34.6f : 31.8f)+(luke ? 0 : 83),FrameCount);
+        float habit = Mathf.Max(0,time-3);
+        float drift = 5.2f*Mathf.Sin(habit*(luke ? 1.13f : .86f))+3.3f*Mathf.Sin(habit*.51f);
+        float look = Mathf.Repeat(time*(luke ? 34.6f : 31.8f)+(luke ? 0 : 83)+drift,FrameCount);
         float phase = time*(luke ? 2.20f : 1.95f) + (luke ? 0 : 2.2f);
         float breath = Mathf.Sin(phase) + .17f*Mathf.Sin(2*phase);
         int n = bones.Length;
@@ -435,6 +517,7 @@ public sealed class SidewalkChild : IDisposable
                 q *= Quaternion.Euler(5*runWeight + 1.5f*breath,0,3.5f*Mathf.Sin(phase*.84f));
             bones[j].SetLocalPositionAndRotation(p,q);
         }
+        Notice(time,runWeight);
         chest.localRotation *= Quaternion.Euler(-breath*(.55f+.24f*runWeight),0,0);
         float follow = Mathf.Sin((gait-2.4f)*Mathf.PI/15.5f)*(1-idleBlend);
         hem.localRotation *= Quaternion.Euler(follow*(1.7f+1.4f*runWeight),0,1.4f*follow);

@@ -322,8 +322,8 @@ public sealed class SidewalkPair
 
         static float SoftMin(float a, float b)
         {
-            float blend = Mathf.Max(0, .009f - Mathf.Abs(a - b));
-            return Mathf.Min(a, b) - blend * blend / .036f;
+            float blend = Mathf.Max(0, .024f - Mathf.Abs(a - b));
+            return Mathf.Min(a, b) - blend * blend / .096f;
         }
 
         sealed class Leg
@@ -416,7 +416,7 @@ public sealed class SidewalkPair
                 var rawToes = flat * toes.localRotation * Quaternion.Inverse(flat);
                 float toeBend = Mathf.Asin(Mathf.Clamp((rawToes * Vector3.forward).y, -1, 1));
                 toeBend = Mathf.Lerp(toeBend, Mathf.Max(0f, pitch) * (1 - Ease((p-.24f)/.20f)), w.running);
-                float heel = Mathf.Lerp(.174f, Mathf.Lerp(.118f, .135f, w.sprint), w.running)
+                float heel = Mathf.Lerp(.174f, Mathf.Lerp(.101f, .110f, w.sprint), w.running)
                     * Mathf.Clamp01(w.stride / .74494f);
                 bool newPlant = !placed || (lastPhase > .72f && p < .23f && !holding);
                 var idleMark = Landing(0);
@@ -433,7 +433,7 @@ public sealed class SidewalkPair
                 bool needsStep = (idleMark - anchor).sqrMagnitude > .0025f ||
                     Quaternion.Angle(w.facing, plantYaw) > 19;
                 float reach = Vector3.Distance(w.root.position, lastAnkle);
-                if (holding && (p >= end || (!newPlant && p > .14f && reach > .232f)) && p < .88f &&
+                if (holding && (p >= end || (!newPlant && p > .14f && reach > .196f)) && p < .88f &&
                     (w.moving || (w.settle > 1.01f - p && needsStep)))
                 {
                     release = Mathf.Clamp(end, p - .055f, p);
@@ -494,10 +494,10 @@ public sealed class SidewalkPair
                 var arc = w.root.position + w.facing * offset;
                 // The captured middle of swing is free. Blend to the measured
                 // contact and forecast landing, including in-place pivot steps.
-                float free = Ease(u / .24f) * Ease((1f-u) / .21f);
+                float free = Ease(u / .32f) * Ease((1f-u) / .35f);
                 var bridge = Vector3.Lerp(lastAnkle, future, Ease(u));
-                target = Vector3.Lerp(bridge, arc, free * Mathf.Clamp01(w.speed / .72f) * (committed ? .35f : 1f));
-                var runHeight = .054f + w.Clip(left ? 13 : 16) * .55f;
+                target = Vector3.Lerp(bridge, arc, free * Mathf.Clamp01(w.speed / .72f) * (committed ? .30f : .65f));
+                var runHeight = .054f + w.Clip(left ? 13 : 16) * .465f;
                 float clearance = Mathf.Lerp(raw.y, runHeight, w.running) - sole;
                 float rise = future.y - anchor.y;
                 float floor = anchor.y + Ease(u) * rise;
@@ -509,7 +509,7 @@ public sealed class SidewalkPair
                     float expected = Mathf.Sign(rise) * Ease(u);
                     float excess = Mathf.Clamp(curve - expected, 0, 1.1f);
                     floor = anchor.y + Ease(rise > 0 ? u * 1.95f : (u-.49f) * 1.96f) * rise;
-                    clearance = Mathf.Max(clearance, excess * .052f);
+                    clearance = Mathf.Max(clearance, excess * .038f * Ease(u/.25f));
                     stepLean = lift * .42f * w.pair.Read(step, u, 2);
                 }
                 // Keep rolling about the last touching lug until the toe is
@@ -528,7 +528,7 @@ public sealed class SidewalkPair
             public float Allowance()
             {
                 Vector3 delta = target - thigh.position;
-                float d = a + b - .003f;
+                float d = a + b - Mathf.Lerp(.004f, .012f, w.running);
                 float y = Mathf.Sqrt(Mathf.Max(.001f, d*d - delta.x*delta.x - delta.z*delta.z));
                 return y + delta.y;
             }

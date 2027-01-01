@@ -131,9 +131,12 @@ namespace SpaceDragon.TownDrive.Runtime
                 var h=post-focus; h.y=0;
                 float u=Mathf.Clamp01(Vector3.Dot(h,a)/Mathf.Max(.01f,a.sqrMagnitude));
                 float radial=(h-a*u).magnitude;
-                lift=Mathf.Max(lift,Mathf.SmoothStep(0,1,Mathf.InverseLerp(2.35f,.65f,radial)));
+                lift=Mathf.Max(lift,Mathf.SmoothStep(0,1,Mathf.InverseLerp(3.85f,1.13f,radial)));
             }
-            eye.y+=lift*1.04f;
+            // Keep the shoe-to-lens line above the mailbox flag, including
+            // the return pass from the lower end of the driveway.
+            eye-=delta*(.28f*lift);
+            eye.y+=lift*Mathf.Clamp(range*.532f,1.31f,3.15f);
             Eye(eye,focus,36,dt);
         }
 

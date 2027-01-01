@@ -91,6 +91,7 @@ namespace SpaceDragon.TownDrive.Runtime
                     r.sharedMaterial=mat;
                     r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
                 }
+                yield return CaptureStreetLight();
             }
             var pipeline=UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             Debug.Log($"SIDEWALK {Application.unityVersion} {SystemInfo.graphicsDeviceName} {SystemInfo.graphicsDeviceType} {Screen.width}x{Screen.height} {QualitySettings.names[QualitySettings.GetQualityLevel()]} scale={pipeline?.renderScale} msaa={pipeline?.msaaSampleCount} shadows={pipeline?.shadowDistance}");

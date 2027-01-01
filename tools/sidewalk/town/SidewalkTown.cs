@@ -9,7 +9,7 @@ namespace SpaceDragon.TownDrive.Runtime
 {
     // Private Windows overlay, installed once after GRADE resolves the short-drive lots.
     // Every addition is a renderer. The original obstacles and transforms are untouched.
-    internal sealed class SidewalkTown : IDisposable
+    internal sealed partial class SidewalkTown : IDisposable
     {
         readonly List<Object> owned = new List<Object>();
         readonly List<Action> restore = new List<Action>();
@@ -414,6 +414,7 @@ namespace SpaceDragon.TownDrive.Runtime
             Transform frame=Node("Lot "+index,root.transform,origin,0,Vector3.one).transform;
             frame.rotation=lot.rotation;
             Place(frame,"house"+index,Vector3.zero,0,Vector3.one,.092f);
+            if(index==1) HouseDetails(frame,lot.localScale);
             Place(frame,"yard"+index,Vector3.zero,0,Vector3.one,.293f);
             var rng=new System.Random(229+index);
             float Sample(float a,float b)=>Mathf.Lerp(a,b,(float)rng.NextDouble());

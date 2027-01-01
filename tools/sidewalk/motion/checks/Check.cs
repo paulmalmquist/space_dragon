@@ -205,25 +205,60 @@ static class Check
     }
 
     // Replay the two handovers and both reversals in the pair camera take.
-    static void Passing(int hz, SidewalkChild luke, SidewalkChild lyla)
+    static void Passing(int hz, SidewalkChild luke, SidewalkChild lyla, bool curb = false)
     {
         var pair = new SidewalkPair(luke, lyla, Ground, 1, 36.26886f, 6);
         float dt = 1f/hz;
+        var knees = new[] { luke.Bone("l_shin"), luke.Bone("r_shin"), lyla.Bone("l_shin"), lyla.Bone("r_shin") };
+        var feet = new[] { luke.Bone("l_foot"), luke.Bone("r_foot"), lyla.Bone("l_foot"), lyla.Bone("r_foot") };
+        var before = new Vector3[4];
+        var last = new Vector3[4];
+        float worst = 0, minBend = 180;
         float[] closest = { 5,5,5 };
+        for (int i = 0; i < hz*3/2; i++) pair.Tick(dt, 0, 0, 0, false);
+        pair.ResetMetrics();
         for (int i = 0; i < 30*hz; i++)
         {
             float t=(float)i/hz;
             float w=t<1.3f?0:t<15.3f?1:t<17.3f?0:t<24.6f?-1:t<26?0:t<29.2f?1:0;
             float run=t<7?0:t<9.5f?.5f:t<14.5f?1:t<19?0:t<22.8f?1:t<25?.5f:0;
-            float pass=Mathf.Clamp01(Mathf.Min((pair.Distance-7.2f)/4.7f,(26.1f-pair.Distance)/3.8f));
-            if(pair.Lateral>1.02f)pass=0;
+            bool swap=i==7*hz || i==18*hz;
+            float d=0;
+            if (curb)
+            {
+                w=t<1?0:t<4?1:t<17.5f?0:t<25?1:t<26.4f?0:t<29?-1:0;
+                d=t>=4 && t<10?1:t>=10 && t<17.5f && pair.Lateral>.1f?-1:0;
+                run=t<4?0:t<16?1:t<18?0:t<20?.5f:t<24?1:0;
+                swap=i==2*hz || i==17*hz;
+            }
+            float pass=Mathf.Min(Mathf.InverseLerp(7.2f,11.9f,pair.Distance),
+                Mathf.InverseLerp(26.1f,22.3f,pair.Distance));
+            if(Mathf.Abs(d)>.02f || pair.Lateral>1.02f)pass=0;
             pair.SingleFile=Mathf.MoveTowards(pair.SingleFile,pass,dt*2);
-            float d=w==0?0:Mathf.Clamp((.815f-pair.Lateral)*1.46f,-.55f,.55f)*pass;
-            pair.Tick(dt,w,d,run,i==7*hz||i==18*hz);
+            if(Mathf.Abs(w)>.1f && pass>0)
+                d=Mathf.Clamp((.815f-pair.Lateral)*1.46f,-.55f,.55f)*pass;
+            pair.Tick(dt,w,d,run,swap);
+            for (int j=0; j<4; j++)
+            {
+                var hip=knees[j].parent.position;
+                var knee=knees[j].position;
+                var foot=feet[j].position;
+                var axis=(foot-hip).normalized;
+                var forward=(j<2 ? luke : lyla).Root.rotation * Vector3.forward;
+                Require(Vector3.Dot(knee-hip, forward-axis*Vector3.Dot(forward,axis))>0, "Knee inversion");
+                minBend=Mathf.Min(minBend, Vector3.Angle(knee-hip,foot-knee));
+                // The departure from linear motion varies with sample rate. Compare at matching Hz.
+                if(i>1) worst=Mathf.Max(worst, ((knee-last[j])-(last[j]-before[j])).magnitude*500);
+                before[j]=last[j];
+                last[j]=knee;
+            }
             int k=t<14?0:t<25?1:2;
             float gap=Vector3.Distance(pair.Leader.position,pair.Follower.position);
             closest[k]=Mathf.Min(closest[k],gap);
         }
+        string script = curb ? "Curb" : "Together";
+        Console.WriteLine($"{hz} Hz   {script} min bend {minBend:F2} deg   peak knee midpoint deviation {worst:F2} mm");
+        if (curb) Require(pair.CurbSteps>=4, "Missing curb crossings");
         Console.WriteLine($"{hz} Hz   minimum root gap {closest[0]:F3} / {closest[1]:F3} / {closest[2]:F3} m   slide {pair.WorstSlideMm:F3} mm");
         foreach (var gap in closest) Require(gap >= .50f, "Passing clearance");
         Require(pair.WorstSlideMm < 5, "Slide while passing");
@@ -238,6 +273,8 @@ static class Check
         {
             Passing(hz, new SidewalkChild(Path.Combine(folder, "luke.bin")),
                 new SidewalkChild(Path.Combine(folder, "lyla.bin")));
+            if (hz <= 60) Passing(hz, new SidewalkChild(Path.Combine(folder, "luke.bin")),
+                new SidewalkChild(Path.Combine(folder, "lyla.bin")), true);
             Rehearse(hz, new SidewalkChild(Path.Combine(folder, "luke.bin")),
                 new SidewalkChild(Path.Combine(folder, "lyla.bin")));
         }
