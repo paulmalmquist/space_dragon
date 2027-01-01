@@ -14,11 +14,15 @@ The kitchen clock said ten past.
 
 The clock hung over the stove. It was round, with a crack in the rim, and it had been there since before Luke was born. The computer was new. Paul was working at home that day, which meant he was at the desk in the corner of the bedroom with a headset on, writing code, and he came out to the top of the stairs whenever he got stuck. He'd been out there eleven times since breakfast.
 
-"Groceries, garden center, the girls, then Luke," said Maria, finding her keys. "Do you need anything?"
+"Groceries, garden center, the girls, then Luke," said Maria. "Do you need anything?"
 
 "Not a thing," said Paul.
 
+Her keys weren't on the hook. They were in the toy oven, in the playroom, because that was where Luna put things that mattered. Maria stepped on the toy piano on the way there, and she stepped on it on the way back. *Plink*, it said, both times.
+
 It wasn't a holiday, and it wasn't anybody's birthday. There was one thing written on the calendar, and it was *milk*.
+
+She went past the table, and the big TV, and the bottom of the stairs, and out through the door to the garage, where the bikes were, and the other fridge, and the van. The garage door went up, complaining. It had always done that.
 
 ---
 
@@ -206,31 +210,13 @@ Then Luna dropped her shoe, and needed it back, and nobody thought about it agai
 
 ---
 
-"Five more minutes!" Paul called, from the top of the stairs.
+By the time they turned into their street, the sky was nearly dark, and the porch lights were coming on, one house at a time.
 
-The ice cream was soup. They had it in cups, before dinner, because it wasn't going to wait. Luna said it was the best ice cream juice she'd ever had. Maria carried one cup up the stairs and put it down next to Paul's elbow. He said thank you without looking up.
+"The corner," said Luke, from the back.
 
-She put the flowers in by the front door, and got soil up to her elbows. Across the street, the neighbor was watering her roses, with her back to everybody. Maria picked up the little pot and got as far as the end of the driveway. Then something in the house went *crash*, and Luna's voice said, "It was like that," and Maria set the pot down by the front step.
+Maria slowed down. She always did.
 
-"Tomorrow," she told it.
-
-They had chicken fingers. Lyla had one and a half. They had a bath, and so did the floor. Luke went up to see whether Daddy was done yet, and came down again.
-
-"Five more minutes," he said.
-
-"He said that before," said Luna.
-
-"It's a different five."
-
-Maria put a plate in the fridge for Paul. When she turned around, there were only two of them.
-
-She knew where the other one was. He was on the front step, in his pajamas, next to the rose. He was there every night, at the same time, and she went out and sat down next to him.
-
-"Who've we had?" she said.
-
-"The corner," said Luke. "Then the dog people. Then the man with the truck."
-
-The sky was nearly dark, and the porch lights were coming on, one house at a time. They always came on in the same order, and Luke knew it by heart. The neighbor across the street was last. Luke thought she waited until everybody else had gone, so that she could win.
+"The dog people," said Luke. "The man with the truck." They always came on in the same order, and Luke knew it by heart. The neighbor across the street was last. Luke thought she waited until everybody else had gone, so that she could win.
 
 "Do they have porch lights at the other house?" he said, after a while.
 
@@ -246,23 +232,35 @@ Maria didn't tell him that he would. She thought about it properly, the way you'
 
 "No," she said. "Not the first night."
 
-Luke looked up at her. He'd been all ready for her to say something else.
+Luke looked at her in the mirror. He'd been all ready for her to say something else.
 
-"We'll have to sit out and learn it," she said.
+"We'll have to drive around slowly, and learn it," she said.
 
-"Is there a step?"
+She turned in at the driveway, and stopped, and switched off the van, and for a second nobody moved. Every window in the house was glowing.
 
-"I'll find out." She looked at the street, and the little lights, and the house behind them with every window glowing. "But we're here now."
+"But we're here now," said Maria.
 
-"We're here now," Luke agreed, and leaned his head on her arm, and waited.
+"We're here now," Luke agreed.
 
 Across the street, the last light came on.
 
 "Told you," said Luke.
 
-Maria stood up, and held out her hand, which still had a good deal of garden on it.
+---
 
-"Come on," she said. "Let's go in and keep Daddy's place."
+They went in through the garage, all at the same time, with the milk, and the shoes, and the ice cream, which was soup.
+
+"I carry it MYSELF," said Luna, about the milk.
+
+The neighbor was out watering her roses, with her back to everybody. Maria picked up the little pot, and got as far as the end of the driveway.
+
+Then something in the house went *crash*.
+
+"IT WAS LIKE THAT," said Luna's voice.
+
+Maria looked at the neighbor. She looked at the house. She set the pot down by the front step.
+
+"Tomorrow," she told it, and she went in.
 
 ---
 
@@ -272,17 +270,7 @@ Maria stood up, and held out her hand, which still had a good deal of garden on 
 
 ## What you play
 
-You're Maria until she goes in to keep Daddy's place. Being late is part of the day, so it happens however well you drive. Nothing can be failed, and nothing has to be read.
-
-| Moment | What you do | What comes back later |
-| --- | --- | --- |
-| The kitchen | Look at the clock, then back the van out | The clock Maria takes when they leave home |
-| The grocery | Park, peek under the bread shelf, answer the phone, load the van | Luna's hiding spot and the runaway cart, both in chapter 2. The sock, tonight |
-| The garden center | Pick the flowers, answer the phone | The rose never gets across the street, and tonight something lands in the neighbor's garden |
-| The girls' school | First buckle, with Luna's hand under yours | "*We* do it", when all five close the pod. The light only Lyla sees |
-| Luke's school | Look around for him, then up. His buckle is easy | Luke goes to the top when he can't see from the bottom, which is how he gets his suit |
-| Home | Carry a cup up to Dad, plant the flowers, take the rose down the driveway | Everything Dad sees from the stairs |
-| The front step | Sit down and count the porch lights with Luke | The lights come back on in the same order. "We're here now" |
+You're Maria from New Game until she's home with the kids. Then the crash hands you over to Dad. The whole opening, step by step, is in [the play-through](../../plans/OPENING_PLAYTHROUGH.md).
 
 ## Choices for Paul
 
@@ -291,10 +279,11 @@ You're Maria until she goes in to keep Daddy's place. Being late is part of the 
 
 ## How it fits the rest of the story
 
-- **His already:** Maria's ordinary afternoon, the errands, the school pickup, the buckles, Dad working on the computer and the phone calls, no boxes, everyone gathering once he's done, the move only hinted at, no rocket launch, and the chicken fingers.
-- **New here, so change anything:** what the calls say, the sock, the rose, the porch lights, the computer's noise, the light in the sky and every line.
+- **His already:** Maria's ordinary afternoon, the errands, the school pickup, the buckles, Dad working on the computer and the phone calls, no boxes, everyone gathering once he's done, the move only hinted at, no rocket launch, the chicken fingers, and how it plays from New Game: Maria walks from the kitchen and leaves by the garage, and control passes to Dad once she's home with the kids.
+- **New here, so change anything:** what the calls say, the sock, the keys in the toy oven, the rose, the porch lights, the computer's noise, the light in the sky and every line.
 - **The move is three passing remarks.** The flowers "they're not going to care" about, Lyla's "the new house" and Luke's "the other house". Chapter 1 only says "Nobody talked about that much."
 - **Act I still ends the same way.** The neighbor is the first to say it, in chapter 8: "I heard you're moving." Then Maria, in chapter 9: "We were already leaving."
+- **The front step moved into the van.** Maria and Luke used to sit on the step and watch the porch lights. That came after she was home, and Paul passes control to Dad there, so Luke calls out the lights from the back seat instead. Dinner and the bath are now heard from Dad's desk.
 - **The earlier drafts** had a launch to watch, a promise and a disappointment for Luke. Paul cut the launch on January 1, and the rest hung on it.
 - **One line in chapter 4 would change.** Maria asks Luke "What's the fence?", and after this afternoon she'd know.
 - **Nothing here says who sent the SOS,** and nothing hints at Evenfall.

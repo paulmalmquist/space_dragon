@@ -20,7 +20,11 @@ And at 11:43 AM ET:
 
 > Rocket launch part can go away. I think the mental portrait of a normal day is what I’m after
 
-Routed to the [decision](../docs/decisions/2027-01-01-a-normal-day-and-an-emergency.md), the [prologue](../docs/story/storybook/CH00_BEFORE_THE_HUM.md), [chapter 1](../docs/story/storybook/CH01_THE_HUM.md) and the [Day 1 script](../docs/story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md). Two suit triggers for the girls are drafted, with one alternative each. Nothing is voiced or built.
+And at 11:55 AM ET, how it plays (SD-203):
+
+> Yeah so from “New Game” play, you assume control of Maria. Walking in third person from kitchen to leave from the garage. She then proceeds to run errands including picking up the kids. Upon returning home from picking up the kids, you assume control of dad in front of the computer. You type a few commands and solve some basic computer tasks. He then walks down the stairs… this connects to the rest of what we’ve decided
+
+Routed to the [decision](../docs/decisions/2027-01-01-a-normal-day-and-an-emergency.md), the [prologue](../docs/story/storybook/CH00_BEFORE_THE_HUM.md), [chapter 1](../docs/story/storybook/CH01_THE_HUM.md) and the [Day 1 script](../docs/story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md). The play order is in [the play-through](../docs/plans/OPENING_PLAYTHROUGH.md). Both girls' suit moments stay. Nothing is voiced or built.
 
 ### January 1, 2027 · Dad at home and no boxes (SD-201)
 

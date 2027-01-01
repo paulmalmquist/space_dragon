@@ -2,17 +2,57 @@
 
 *Day 1, the evening*
 
-*(PROPOSED, SD-202, January 1, 2027. Paul directed this scene himself: Dad comes down from coding, takes "somewhat of a mental snapshot of his family", does "something innocuous", and then the SOS arrives and "should read more like an emergency rather than a cute curiosity". He investigates first, Luke slips out to see, and Maria runs out to protect ([decision](../../decisions/2027-01-01-a-normal-day-and-an-emergency.md)). The girls' two suits, Luke's fall and every line are ours. Everything up to "We're here now" is also in the Claude Doc [Before the Hum](https://claude.ai/artifact/DuLUPy6EqKSNymGThGJgpH), which wins where the two differ. The rest of the chapter is the December text, changed only to fit. Why home isn't safe (SD-189) is still only in the [revised Day 1](../scripts/A1-00R_THE_HUM_DAY_1_REVISED.md), beats 13 to 17, and joins this chapter once he keeps it. It follows the [prologue](CH00_BEFORE_THE_HUM.md).)*
+*(PROPOSED, SD-202, January 1, 2027. Paul directed this scene himself: Dad comes down from coding, takes "somewhat of a mental snapshot of his family", does "something innocuous", and then the SOS arrives and "should read more like an emergency rather than a cute curiosity". He investigates first, Luke slips out to see, and Maria runs out to protect ([decision](../../decisions/2027-01-01-a-normal-day-and-an-emergency.md)). Then he set how it plays from New Game, with a few typed commands at Dad's computer (SD-203, [play-through](../../plans/OPENING_PLAYTHROUGH.md)). The girls' two suits, Luke's fall, what Dad types and every line are ours. Everything up to "We're here now" is also in the Claude Doc [Before the Hum](https://claude.ai/artifact/DuLUPy6EqKSNymGThGJgpH), which wins where the two differ. The rest of the chapter is the December text, changed only to fit. Why home isn't safe (SD-189) is still only in the [revised Day 1](../scripts/A1-00R_THE_HUM_DAY_1_REVISED.md), beats 13 to 17, and joins this chapter once he keeps it. It follows the [prologue](CH00_BEFORE_THE_HUM.md).)*
 
-Upstairs, at the desk in the corner of the bedroom, Paul typed the last line, pressed the key, and waited for it to go wrong.
+*Crash*, went something, downstairs.
 
-It worked. It hardly ever did that.
+"IT WAS LIKE THAT!" called Luna's voice.
 
-The little clock in the corner of the screen said five past seven. Then it said four minutes past. Then it said five past again.
+Upstairs, at the desk in the corner of the bedroom, Paul lifted his head. That meant they were home. He'd go down in five minutes. He only had to finish this.
 
-"Huh," said Paul. He turned the computer off. He waited a second, and checked that it was off. Then he took off the headset, which left a line in his hair.
+It was a very long piece of code, and this is how you tried it out. You typed *go*, and you pressed the big key, and five little lights came on along the bottom of the screen, smallest to biggest, and each one had its own note. If they went in order, you'd done it right.
 
-There was a cup by his elbow with something pink in it, and it took him a minute to work out that it had been ice cream. He drank it anyway, because somebody had carried it all the way up the stairs for him, and he didn't know how long ago. He had been coming down in five minutes for about an hour and a half.
+Paul typed *go*.
+
+One. Two. Four. Three. Five.
+
+"Nope," said Paul. He picked up the four, and put it down again after the three. One, two, three, four, five.
+
+"Five more minutes!" he shouted, down the stairs. Nobody had asked.
+
+Somebody put a cup down next to his elbow. "Thank you," said Paul, to the screen. By the time he looked around, there was only the cup.
+
+The next part didn't work at all. It's nearly always something small. He went down the lines, one after another, past a hundred that were fine, and there it was. It was a bracket, which is a curved sort of mark that comes in two halves, like a buckle, and somebody had left this one open. It had been Paul.
+
+"There you are," he said, and typed the other half. *Click.* Every line underneath it jumped into place.
+
+Outside the window, it got dark. Somebody was having a bath, and it sounded as though the floor was having one too.
+
+"Are you done yet?" said Luke, from the door.
+
+"Five more minutes, bud."
+
+"You said that before."
+
+"This is a different five," said Paul, to the screen.
+
+Luke thought about that, and went away.
+
+Paul typed *go*. One, two, three, four, five. It worked. All of it worked. It hardly ever did that.
+
+Then a sixth light came on.
+
+Paul hadn't made a sixth light.
+
+"That's not mine," he said.
+
+It blinked at him. Above it, the line he was on began to fill up by itself, with nobody touching the keys. It wasn't words. It was one small shape, over and over, a circle with a line curving back into it. He held down the key that rubs things out, and it went away. He let go, and it came back. And there was that noise again, very faint, going up and down, like somebody humming in another house.
+
+"Huh," said Paul.
+
+He typed *off*. The shape went, and the lights went, and he checked that it was off. Then he took off the headset, which left a line in his hair.
+
+The cup had something pink in it, and it took him a minute to work out that it had been ice cream. He drank it anyway, because somebody had carried it all the way up the stairs for him, and he hadn't even looked up. He had been coming down in five minutes for about an hour and a half.
 
 He went down the stairs fast, and halfway down, he stopped.
 
@@ -86,7 +126,7 @@ You couldn't understand one word. You didn't need to. It was the way you'd call 
 
 "It *is* off," said Paul.
 
-On the screen, the snail came apart into little squares. Behind it was a sky that was the wrong color, with something bright falling down through it, and then a shape: a small circle, with a line curving back into it. The calling got higher, and louder, and then all of it stopped, every speaker at once, in the middle of a word.
+On the screen, the snail came apart into little squares. Behind it was a sky that was the wrong color, with something bright falling down through it, and then the shape from upstairs, the small circle, with the line curving back into it. The calling got higher, and louder, and then all of it stopped, every speaker at once, in the middle of a word.
 
 One low note went on in the dark. It was perfectly steady, and it didn't sound like anybody at all.
 
@@ -140,7 +180,7 @@ A long black stripe ran all the way down the lawn, still smoking. It had come th
 
 Paul walked down the yard. He kept the light moving, so they could see it from the house.
 
-He had been ready to find somebody. There wasn't anybody. Under the fence there was only a *thing*, about the size of a big cooler, smooth and round, with light in its seams. The light went up and down, up and down, much too fast, the way your ribs go when you've been running. On its side was the shape from the TV, the small circle, with the line curving back into it.
+He had been ready to find somebody. There wasn't anybody. Under the fence there was only a *thing*, about the size of a big cooler, smooth and round, with light in its seams. The light went up and down, up and down, much too fast, the way your ribs go when you've been running. On its side was the shape again, the small circle, with the line curving back into it.
 
 It called. Then it stopped, as if it was listening to see whether anyone would come. Then it called again, and that one was smaller.
 
@@ -378,7 +418,7 @@ Lyla looked at it the way she looked at everything: completely. Her visor shimme
 
 *Ding.*
 
-The picture steadied. And the card that would one day be at the front of the biggest Family Archive anyone ever kept appeared in the corner of Lyla's visor: a picture of the shape from the TV, and a recording of the hum.
+The picture steadied. And the card that would one day be at the front of the biggest Family Archive anyone ever kept appeared in the corner of Lyla's visor: a picture of the shape, and a recording of the hum.
 
 Then it showed them something new. Above the half-dragon, a map spread out in the air: streets, houses, a canal, the long straight roads. Glowing shapes were scattered across it, the same shape, here and there and over there.
 
@@ -450,11 +490,11 @@ Nobody was awake. Nobody heard.
 
 ## Play it
 
-**The landing, moment by moment (SD-202).** You start as Dad. At each suit you become that person for one action, and the same button does all of it: the one that opens the fridge is the one that lifts the fence.
+**The landing, moment by moment (SD-202, SD-203).** The whole opening from New Game is in [the play-through](../../plans/OPENING_PLAYTHROUGH.md). Here you start as Dad. At each suit you become that person for one action, and the same button does all of it: the one that opens the fridge is the one that lifts the fence.
 
 | Moment | You are | What you do | Room to breathe |
 | --- | --- | --- | --- |
-| The desk | Dad | Turn the computer off, drink the cup | Yes. Nothing starts until he gets up |
+| The desk | Dad | Three small computer jobs, typed ([how](../../plans/OPENING_PLAYTHROUGH.md#dads-three-computer-jobs)) | Yes, between jobs, while the evening goes on downstairs |
 | The stairs | Dad | Walk down, stop, look at each of them | **The longest one.** Each person you look at does their small thing, and it lasts as long as you like |
 | The TV room | Dad | Sit down, wander, talk to anybody, open the fridge | Yes. The SOS waits until the fridge is open |
 | The call and the boom | Dad | Get everybody down | One held breath of silence, straight after |
@@ -474,7 +514,7 @@ Nothing can be lost: the thing in the yard goes around again if you wait, and ev
 | **Party** | The prologue is the one scene where all five act at home. Dad leads, and each of them leads their own suit. |
 | **Where** | Upstairs at the desk, down the stairs into the TV room, the kitchen, then the backyard at night and the sky over the street. The stairs look down on the sofa, as they do in [the house layout](../../plans/HOUSE_LAYOUT.md). |
 | **Companion puzzle** | ***We* do it.** One piece goes back where it belongs, and it takes all five: Lyla sees where, Luke reaches, Maria holds off the fire, Luna holds it still, Paul knits it shut. It's the whole of Act I in one small job. It replaces the five glowing spots of **Five Together**. Afterward, **Lyla's Scan** steadies the picture and opens the map. |
-| **Learning stop** | Counting the porch lights in the prologue, with Luke. It's participation only and never recorded. |
+| **Learning stop** | Counting the porch lights in the prologue, with Luke, and Dad's five lights, smallest to biggest. They're participation only and never recorded. |
 | **Combat** | None. It's an emergency, and nobody is an enemy: the thing in the yard is hurt and frightened. |
 | **New powers** | All five suits, Earth form (machine), and **flight, each suit its own way** (SD-127): Paul's rocket-fast thrusters, Maria's floating bubble, Luke's swinging, Luna's bouncy bursts and Lyla's light-wings. Paul's **Repulsor Grip** and **Knit Repair**; Maria's **Family Shield**, **Healing Pulse** and **Soothe**; Luke's **Spider Climb**, **Tether** and **Safety Catch**; Luna's **Splat**, **Unstick** and **Slip 'n Slide**; Lyla's **Scan**, **Record** and **Holo Replay**. |
 | **Hidden clue** | The note that keeps humming after the screen goes dark. It's already in the house ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
@@ -485,9 +525,9 @@ Nothing can be lost: the thing in the yard goes around again if you wait, and ev
 
 ## The girls' suits
 
-Paul asked for triggers for the girls. These are PROPOSED.
+Paul asked for triggers for the girls. Shown the left-hand column on January 1, he answered "Yeah so from 'New Game' play..." and went on to the rest. We read that as a yes to both; he hasn't said it in so many words.
 
-| | In the story now | The other way |
+| | In the story | The gentler way, not used |
 | --- | --- | --- |
 | **Luna** | She gets between the danger and her mom, all by herself, and stomps. The puddle turns to goo and stops it. It's "I do it MYSELF", used for somebody else | She hears that it's crying and walks up to hug it. The goo comes out as a soft pink cushion, and it stops because she's kind to it. Gentler, and less of an emergency |
 | **Lyla** | She's the only one standing still. Everybody is looking at the fire, and she sees the piece that fell off. Her visor drops and shows where it goes. She's been saying "It's open" since the sofa | She answers it. In the middle of the shouting she hums the call back, and it slows down to listen, and the visor drops to catch the tune. Quieter, but the little passenger does nearly the same in [chapter 2](CH02_THE_PASSENGER.md) |

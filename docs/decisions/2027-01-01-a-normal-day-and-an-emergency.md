@@ -1,7 +1,7 @@
 # Decision: a normal day, a picture from the stairs, and an SOS that's an emergency
 
 **Date:** January 1, 2027 (America/New_York)  
-**Tracking:** SD-202 · [Inbox](../../ideas/INBOX.md#january-1-2027--a-normal-day-and-an-emergency-sd-202) · [Prologue](../story/storybook/CH00_BEFORE_THE_HUM.md) · [Chapter 1](../story/storybook/CH01_THE_HUM.md) · [Script](../story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md)  
+**Tracking:** SD-202, SD-203 · [Inbox](../../ideas/INBOX.md#january-1-2027--a-normal-day-and-an-emergency-sd-202) · [Prologue](../story/storybook/CH00_BEFORE_THE_HUM.md) · [Chapter 1](../story/storybook/CH01_THE_HUM.md) · [Script](../story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md)  
 **Authority:** CONFIRMED for Paul's words below. The girls' suits, Luke's fall, the thing getting loose, the missing piece, the snail and every line are PROPOSED.
 
 ## What Paul said (CONFIRMED)
@@ -14,9 +14,15 @@ And at 11:43 AM ET:
 
 > Rocket launch part can go away. I think the mental portrait of a normal day is what I’m after
 
+And at 11:55 AM ET, shown the scene and asked whether Luna's and Lyla's moments work (SD-203):
+
+> Yeah so from “New Game” play, you assume control of Maria. Walking in third person from kitchen to leave from the garage. She then proceeds to run errands including picking up the kids. Upon returning home from picking up the kids, you assume control of dad in front of the computer. You type a few commands and solve some basic computer tasks. He then walks down the stairs… this connects to the rest of what we’ve decided
+
+We read the "Yeah" as keeping both girls' moments. He didn't say so in so many words. The order of play is his; what Dad types, the three jobs and the handover on the crash are PROPOSED ([play-through](../plans/OPENING_PLAYTHROUGH.md)).
+
 ## What changed in the story text
 
-- **The prologue is an ordinary afternoon.** The launch, the promise to watch it and Luke's disappointment are gone. What's left is a sock in the coffee, flowers, buckles, a boy up a tree, ice cream soup and porch lights. The drama comes from the contrast.
+- **The prologue is an ordinary afternoon.** The launch, the promise to watch it and Luke's disappointment are gone. What's left is a sock in the coffee, flowers, buckles, a boy up a tree, ice cream soup and porch lights. Maria leaves by the garage, and the crash when she gets home hands you to Dad. The porch lights are seen from the van, and dinner and the bath are heard from his desk. The drama comes from the contrast.
 - **You play Dad from his desk to the fence.** The computer is upstairs. On the stairs he looks at his family, and the day he missed is all over them: soil, one sock, a leaf. That's the picture.
 - **The fridge is the tutorial press,** and the SOS waits for it. The same press lifts the fence.
 - **The SOS is a call for help that nobody can mistake.** Every light goes out, and every speaker in the house carries a voice that's running out. Then the boom, fire, and the voice again, small, in their yard. No jokes until everybody is safe.
@@ -27,7 +33,9 @@ And at 11:43 AM ET:
 
 ## The girls' suits, and the other way for each
 
-| | Drafted | Alternative |
+Both drafted ones stay, on Paul's "Yeah".
+
+| | Kept | Not used |
 | --- | --- | --- |
 | **Luna** | Gets in front of Mama by herself and stomps; the puddle turns to goo and stops it | Hears that it's crying, walks up and hugs it; the goo is a soft cushion |
 | **Lyla** | The only one standing still; sees the missing piece, and her visor shows where it goes | Hums the call back, and it slows down to listen |
@@ -58,6 +66,5 @@ Nothing below is changed. The code waits until Paul has read the story.
 
 ## Still open
 
-- **The girls' two suits:** keep the drafted ones, or take the other way.
-- Whether you play one turn as each person, as drafted, or stay Dad throughout.
+- Whether you play one turn as each person for their suit, as drafted, or stay Dad throughout.
 - Why home isn't safe (beats 13 to 17) joins chapter 1 once Paul keeps it.

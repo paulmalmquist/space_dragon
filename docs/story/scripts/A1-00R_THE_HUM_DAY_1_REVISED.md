@@ -49,9 +49,13 @@ The words for beats 1 to 11 are [chapter 1's](../storybook/CH01_THE_HUM.md). Wha
 
 ## 1 · The desk
 
-**[CINE]** Night outside the bedroom window. Code on the screen. One desk lamp. **[SFX]** Under the computer's fan, something faint that isn't the fan.
+**[CINE]** *Crash.* The same one Maria just heard, from upstairs. Control passes to Dad. Dusk outside the bedroom window, going dark as the jobs get done.
 
-**[PLAY]** Turn the computer off. **[PLAY, optional]** Drink the cup. The clock in the corner of the screen slips back a minute and forward again. Nothing starts until he stands up.
+**[PLAY]** Three computer jobs, typed: put five lights in order (*go*), close an open bracket, and turn off something he didn't write (*off*). Any key types what Dad means, so nobody has to read or spell. How they work is in [the play-through](../../plans/OPENING_PLAYTHROUGH.md#dads-three-computer-jobs).
+
+**[SFX]** Downstairs, all through it: dinner, a bath, somebody laughing. A cup arrives by his elbow. Luke comes to the door. **[PLAY, optional]** Turn around.
+
+In the third job, the symbol types itself across his screen, and the hum is there, very faint. **[PLAY, optional]** Drink the cup. Nothing starts until he stands up.
 
 ## 2 · The stairs
 
