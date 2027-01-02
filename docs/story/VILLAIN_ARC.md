@@ -281,7 +281,9 @@ He opens his jaws. The Heartnote flies free, up and out into every lane at once,
 >
 > LANEMOTHER: "Now they will."
 
-The travelers will call it **the Lodestar**: the fixed star you steer by to find your way home. His held note is a guide at last instead of a cage. **[MUSIC]** His drone resolves into one high, pure, sustained tone: the same held note, finally beautiful.
+The travelers will call it **the Lodestar**: the fixed star you steer by to find your way home. His light is a guide at last instead of a cage. ~~**[MUSIC]** His drone resolves into one high, pure, sustained tone: the same held note, finally beautiful.~~
+
+**Revised January 1, 2027 ([SD-211](../decisions/2027-01-01-the-held-note-ends.md)).** Paul: "Music is beautiful because it ends just like life. It creates and resolves dissonance, evokes emotion. Just a note for how morrow will recognize that keeping things in a mechanical stasis doesn’t work for meaning and fulfillment" Then, on whether the note should end: "Let it end but have it play along with his brothers and the family’s" CONFIRMED: the held note ends, and before it does it plays along with his brother's (the dragon's) and the family's. **[MUSIC] (PROPOSED):** his flat note clashes with the family's and the dragon's short themes, then bends into tune and plays with them, the first resolution he has ever caused. Every part ends together on one shared silence, and in that silence the villain understands. The Lodestar is a light with no endless sound.
 
 At the final landing, the Lanemother says one more thing to Paul and Maria, parent to parent:
 

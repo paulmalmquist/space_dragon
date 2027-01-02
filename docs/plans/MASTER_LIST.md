@@ -143,6 +143,7 @@ Every row below points to one of these by its tag.
 | **P38** | "Mid game ability that can unlock is the twins switching places automatically … we can flesh out more twin telepathy abilities too" (January 1, 2027), then "Keep all three" to Hand-off, Echo and Borrow | SD-206, [team-ups](../story/TEAM_UPS.md#the-twins-link-sd-141), [G18](#g18--the-twins-link) |
 | **P39** | "If the suit runs out of health, it automatically teleports you back to the dragon to avoid “death” scenes" (January 1, 2027), then "Everyone goes back" | SD-207, [the decision](../decisions/2027-01-01-the-suit-brings-you-home.md), [SU-07](#g12--mommys-block-and-supplies) |
 | **P40** | "In prologue we need to establish everyone’s personality better. Luna creative and messy. Lyla daddy’s girl (will eventually have a light saber herself) and pays attention, Luke is athletic and detail oriented along with inquisitive" (January 1, 2027) | SD-208, [family arcs](../story/FAMILY_ARCS.md#who-the-kids-are-sd-208), [LY-08](#g11--lylas-scan-across-her-chapters) |
+| **P41** | "Music is beautiful because it ends just like life. It creates and resolves dissonance, evokes emotion. Just a note for how morrow will recognize that keeping things in a mechanical stasis doesn’t work for meaning and fulfillment" and "Let it end but have it play along with his brothers and the family’s" (January 1, 2027) | SD-211, [the decision](../decisions/2027-01-01-the-held-note-ends.md), [G15](#g15--the-finale-morrow) |
 
 ### The confirmed vision and story
 
@@ -662,6 +663,8 @@ Still Paul's to answer, not new here: whether to replace the five older Sonniss 
 Left for the inbox and ledger's writers, so two sessions don't take the same number: Paul's two December 27 asks above need an inbox entry with their date and the next unused SD number (SD-158 when this was written, check again), pointing here.
 
 ## Change log
+
+**January 1, 2027 · The held note ends (P41).** Paul: music is beautiful because it ends; the villain's note ends, after playing along with his brother's and the family's. The villain's arc, the finale and the music doc revised; the planted themes, the shared silence and a silent Lodestar are PROPOSED; other places still to revise are listed in [the decision](../decisions/2027-01-01-the-held-note-ends.md).
 
 **January 1, 2027 · Who the kids are, and Lyla's blade (P40).** Paul: Luna creative and messy; Lyla a daddy's girl who pays attention and will eventually have a blade of light; Luke athletic, detail-oriented and inquisitive. Added LY-08 and a gap row at 6; traits in the family arcs; name, timing and rules for the blade PROPOSED ([decision](../decisions/2027-01-01-lylas-blade-and-the-kids-traits.md)).
 

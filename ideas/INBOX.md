@@ -2434,3 +2434,15 @@ Paul, the space-dragon channel, 2:37 PM ET:
 > In prologue we need to establish everyone’s personality better. Luna creative and messy. Lyla daddy’s girl (will eventually have a light saber herself) and pays attention, Luke is athletic and detail oriented along with inquisitive
 
 SD-208 · CONFIRMED (the three kids' traits in his words; Lyla eventually gets a blade of light like Dad's) · Its name (the Glint), when and how she earns it, machines only, and how the traits fit the arcs PROPOSED · [Decision](../docs/decisions/2027-01-01-lylas-blade-and-the-kids-traits.md) · [Family arcs](../docs/story/FAMILY_ARCS.md#who-the-kids-are-sd-208) · Master list LY-08. The prologue itself is another thread's draft.
+
+## January 1, 2027 · The held note ends (SD-211)
+
+Paul, his main chat, 10:26 PM ET, passed on word for word:
+
+> Music is beautiful because it ends just like life. It creates and resolves dissonance, evokes emotion. Just a note for how morrow will recognize that keeping things in a mechanical stasis doesn’t work for meaning and fulfillment
+
+Asked whether the villain's note should end, at 10:27 PM ET:
+
+> Let it end but have it play along with his brothers and the family’s
+
+SD-211 · CONFIRMED (the note ends, after playing along with his brother's, read as the dragon's, and the family's) · Planted themes, the clash and resolve, one shared silence, a silent Lodestar PROPOSED · [Decision](../docs/decisions/2027-01-01-the-held-note-ends.md) · Master list P41.
