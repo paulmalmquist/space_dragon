@@ -65,6 +65,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | January 1 | PENDULUM · [HUM-04 and HUM-14](MASTER_LIST.md#g1--chapter-one-the-hum). In The Hum, the girls walk with their arms down, hands lie still and feet rest on edges. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 | January 1 | MOONRISE · [PG-07](MASTER_LIST.md#g6--lukes-playground). Luke's Playground starts with the brighter night. The old one: `-playgroundOldLooks night` | Windows x64 (Playground) | Waiting |
 | January 1 | SENTRY · [DF-07](../reports/2027-01-01-oscar-contact-cues/README.md). Follow edge arrows to off-screen enemies in both Oscar views. Double arrows mark contacts behind the camera. | Windows x64 (Dogfight route) | Waiting |
+| January 2 | FLIGHTLINE · [Cockpit missile ripples](../reports/2027-01-02-oscar-cockpit-ripple/README.md). The next tag is visible and a shot waits for a clear lock in the current frame. | Windows x64 (Dogfight cockpit) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 

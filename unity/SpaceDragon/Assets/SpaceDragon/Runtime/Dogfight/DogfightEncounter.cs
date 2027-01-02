@@ -344,7 +344,13 @@ namespace SpaceDragon.Dogfight
             int slices=Mathf.Max(1,Mathf.CeilToInt(dt/(1f/60)));float step=dt/slices;
             for(int i=0;i<slices;i++) Simulate(step,input,fire);
             if(Dead||comeback.Active){MoveCamera(dt,false);return;}
-            if(dt>0){if(pendingMissile)LaunchMissile();if(pendingBreath)FireBreath();pendingMissile=pendingBreath=false;}
+            if (dt > 0)
+            {
+                if (pendingMissile) LaunchMissile();
+                else if (cockpitTargets.Remaining > 0) LaunchMissile(cockpitFollowUp: true);
+                if (pendingBreath) FireBreath();
+                pendingMissile = pendingBreath = false;
+            }
             UpdatePresentation(dt); MoveCamera(dt,false);
             DrawOscar(dt);
         }
@@ -449,6 +455,7 @@ namespace SpaceDragon.Dogfight
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
             if(fixtureHitDelay>=0) {fixtureHitDelay-=dt;if(fixtureHitDelay<0) SpawnFixtureHit(fixtureHitSystem);}
 #endif
+            CullCockpitRipple((AimWorld - Muzzle).normalized);
             LockCandidate candidate=CabinActive ? default : FindTarget();Tactics.TickLock(candidate);
             bool wasRepairing=Tactics.IsRepairing;int completed=Tactics.RepairsCompleted;DragonSystem repaired=Tactics.RepairSystem;int locks=Tactics.LocksConfirmed;
             Tactics.Tick(dt);
@@ -590,14 +597,36 @@ namespace SpaceDragon.Dogfight
                 if(end||b.Life<=0){Destroy(b.Visual.gameObject);bolts.RemoveAt(i);}
             }
         }
-        void LaunchMissile()
+        void LaunchMissile(bool cockpitFollowUp = false)
         {
-            if(Dead||comeback.Active||Paused)return;
-            launchAttempts++;if(missiles.Count>=12){rejectedLaunches++;Message("Launcher busy — no charge spent");return;}
-            EnemyView enemy=enemies.Find(e=>e.Id==Tactics.LockedTargetId&&!e.Dead);
-            LockCandidate current=FindTarget();Tactics.TickLock(current);
-            if(!Tactics.TryLaunch(enemy!=null&&current.Id==enemy.Id)){rejectedLaunches++;Message(Tactics.LastNotice);return;}
-            AddMissile(Muzzle,(enemy.Position-Muzzle).normalized,enemy.Id,false);StartCockpitRipple(enemy);sound.PlayLaunch();Rumble(RumbleState.Cue.MissileLaunch);Message("Missile away");
+            if (Dead || comeback.Active || Paused) return;
+            if (missiles.Count >= 12)
+            {
+                if (cockpitFollowUp) { CancelCockpitRipple(); return; }
+                launchAttempts++;
+                rejectedLaunches++;
+                Message("Launcher busy — no charge spent");
+                return;
+            }
+
+            EnemyView enemy = enemies.Find(e => e.Id == Tactics.LockedTargetId && !e.Dead);
+            LockCandidate current = FindTarget();
+            if (cockpitFollowUp && (enemy == null ||
+                !cockpitTargets.CanFollowUp(Tactics, enemy.CombatId, current))) return;
+
+            launchAttempts++;
+            Tactics.TickLock(current);
+            if (!Tactics.TryLaunch(enemy != null && current.Id == enemy.Id))
+            {
+                rejectedLaunches++;
+                Message(Tactics.LastNotice);
+                return;
+            }
+            AddMissile(Muzzle, (enemy.Position - Muzzle).normalized, enemy.Id, false);
+            StartCockpitRipple(enemy);
+            sound.PlayLaunch();
+            Rumble(RumbleState.Cue.MissileLaunch);
+            Message("Missile away");
         }
         void AddMissile(Vector3 position,Vector3 direction,string target,bool hostile)
         {

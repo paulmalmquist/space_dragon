@@ -69,18 +69,59 @@ namespace SpaceDragon.Dogfight.Tests
             targets.Launched(0, weapons);
             Assert.That(targets.Remaining, Is.EqualTo(1), "only one charge remains");
             Assert.That(targets.Next, Is.EqualTo(1));
-            Assert.That(targets.CanFollowUp(weapons, "b"), Is.False);
+            Assert.That(targets.CanFollowUp(weapons, 1, new LockCandidate("b")), Is.False);
             weapons.TickLock(new LockCandidate("b"));
             weapons.Tick(weapons.AcquireSeconds * .5f);
-            Assert.That(targets.CanFollowUp(weapons, "b"), Is.False);
+            Assert.That(targets.CanFollowUp(weapons, 1, new LockCandidate("b")), Is.False);
             weapons.Tick(weapons.AcquireSeconds * .5f);
-            Assert.That(targets.CanFollowUp(weapons, "b"), Is.True);
+            Assert.That(targets.CanFollowUp(weapons, 1, new LockCandidate("b")), Is.True);
             Assert.That(weapons.TryLaunch(true), Is.True);
             targets.Launched(1, weapons);
             Assert.That(targets.Remaining, Is.Zero);
             Assert.That(weapons.MissileCharges, Is.Zero);
             weapons.Tick(weapons.RechargeSeconds);
-            Assert.That(targets.CanFollowUp(weapons, "b"), Is.False);
+            Assert.That(targets.CanFollowUp(weapons, 1, new LockCandidate("b")), Is.False);
+        }
+
+        [Test] public void AQueuedShotNeedsTheCurrentAimEvenWhileTheHudStillShowsLock()
+        {
+            TagThree();
+            var weapons = new TacticalState(tuning);
+            weapons.TickLock(new LockCandidate("a"));
+            weapons.Tick(weapons.AcquireSeconds);
+            Assert.That(weapons.TryLaunch(true), Is.True);
+            targets.Launched(0, weapons);
+            var priorAim = new LockCandidate("b");
+            weapons.TickLock(priorAim);
+            weapons.Tick(weapons.AcquireSeconds);
+            Assert.That(targets.CanFollowUp(weapons, 1, priorAim), Is.True);
+
+            // A quick turn or obstruction invalidates this frame's shot even
+            // when the charge from the preceding frame is still displayed.
+            weapons.TickLock(default);
+            weapons.Tick(.001f);
+            Assert.That(weapons.HasConfirmedLock, Is.True);
+            Assert.That(targets.CanFollowUp(weapons, 1, default), Is.False);
+            Assert.That(targets.CanFollowUp(weapons, 1, new LockCandidate("c")), Is.False);
+            Assert.That(weapons.MissileCharges, Is.EqualTo(1));
+        }
+
+        [Test] public void AQueuedShotCannotUseTheLockFromASkippedContact()
+        {
+            TagThree();
+            var weapons = new TacticalState(tuning);
+            targets.Launched(0, weapons);
+            var formerPick = new LockCandidate("b");
+            weapons.TickLock(formerPick);
+            weapons.Tick(weapons.AcquireSeconds);
+
+            targets.Skip();
+            Assert.That(targets.Next, Is.EqualTo(2));
+            Assert.That(targets.CanFollowUp(weapons, 1, formerPick), Is.False);
+            var current = new LockCandidate("c");
+            weapons.TickLock(current);
+            weapons.Tick(weapons.AcquireSeconds);
+            Assert.That(targets.CanFollowUp(weapons, 2, current), Is.True);
         }
 
         [Test] public void SwappingViewsKeepsCardsButNeverQueuesAFutureShot()
@@ -106,7 +147,7 @@ namespace SpaceDragon.Dogfight.Tests
             weapons.Tick(weapons.AcquireSeconds);
             weapons.ApplyDamage(DragonSystem.Hull, 20);
             Assert.That(weapons.TryStartRepair(DragonSystem.Hull), Is.True);
-            Assert.That(targets.CanFollowUp(weapons, "c"), Is.False);
+            Assert.That(targets.CanFollowUp(weapons, 2, new LockCandidate("c")), Is.False);
             targets.Step(live, 0, 0, false, 20);
             Assert.That(targets.Remaining, Is.Zero);
             Assert.That(weapons.MissileCharges, Is.EqualTo(2));

@@ -90,9 +90,9 @@ namespace SpaceDragon.Dogfight
 
         public void Skip() { if (Remaining > 0) pending.RemoveAt(0); }
 
-        public bool CanFollowUp(TacticalState weapons, string targetId) =>
-            Remaining > 0 && weapons.CanFireMissiles && weapons.HasConfirmedLock &&
-            weapons.LockedTargetId == targetId;
+        public bool CanFollowUp(TacticalState weapons, int contact, LockCandidate current) =>
+            Remaining > 0 && contact == Next && weapons.CanFireMissiles && weapons.HasConfirmedLock &&
+            current.IsValid && current.Id == weapons.LockedTargetId;
 
         // Prefer one unacquired tag inside the ordinary dwell circle. Never
         // relax its error, visibility or range. Retain the other observations

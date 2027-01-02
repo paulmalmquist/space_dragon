@@ -173,7 +173,8 @@ namespace SpaceDragon.Dogfight
             float x = 1078;
             Text(new Rect(x,753,138,24),"MISSILES   "+t.MissileCharges,Cyan,label);
             string fire = t.IsRepairing ? "REPAIR" : t.MissileCharges == 0 ? "RELOAD" :
-                encounter.CockpitRippleRemaining>0 ? "RIPPLE" : t.HasConfirmedLock ? (UsingController?"SQUARE":"ENTER") : "SEEK";
+                encounter.CockpitRippleNextTag > 0 ? "NEXT " + encounter.CockpitRippleNextTag :
+                t.HasConfirmedLock ? (UsingController?"SQUARE":"ENTER") : "SEEK";
             Text(new Rect(1218,753,82,24),fire,t.HasConfirmedLock?Mint:Legend,center);
             Bar(new Rect(x,781,220,4),t.LockProgress,t.HasConfirmedLock?Mint:Cyan);
             Text(new Rect(x,793,130,23),PrimaryLabel,Cyan,label);

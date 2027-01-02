@@ -20,6 +20,7 @@ namespace SpaceDragon.Dogfight
         public EnemyView CockpitPick => cockpitTargets.Active ? CockpitContact(cockpitTargets.Pick) : null;
         public string CockpitPickId => CockpitPick?.Id ?? "";
         public int CockpitRippleRemaining => cockpitTargets.Remaining;
+        internal int CockpitRippleNextTag => CockpitTagNumber(CockpitContact(cockpitTargets.Next));
         public int CockpitTagCount => CockpitTags.Count;
         public IReadOnlyList<EnemyView> CockpitTags
         {
@@ -93,7 +94,6 @@ namespace SpaceDragon.Dogfight
             int preferred = -1;
             float best = float.PositiveInfinity;
             var origin = Muzzle;
-            var direction = AimWorld == Vector3.zero ? Flight.Forward : (AimWorld - origin).normalized;
             foreach (var enemy in enemies)
             {
                 if (enemy.Dead) continue;
@@ -103,22 +103,20 @@ namespace SpaceDragon.Dogfight
                 if (distance < best) { best = distance; preferred = enemy.CombatId; }
             }
             cockpitTargets.Step(cockpitLive, preferred, cycle, tag, dt);
+        }
+
+        void CullCockpitRipple(Vector3 direction)
+        {
             if (cockpitTargets.Remaining == 0) return;
-            if (Paused || FollowingMember || !Tactics.CanFireMissiles || missiles.Count >= 12)
+            if (RepairSelectorOpen || !Tactics.CanFireMissiles || missiles.Count >= 12)
             {
                 CancelCockpitRipple();
                 return;
             }
             // Recheck geometry even during lock grace. A miss does not hold a
             // future shot in reserve for a target that returns minutes later.
-            while (cockpitTargets.Remaining > 0)
-            {
-                var next = CockpitContact(cockpitTargets.Next);
-                if (!CockpitInCone(next, direction)) { cockpitTargets.Skip(); continue; }
-                if (!pendingMissile && dt > 0 && cockpitTargets.CanFollowUp(Tactics, next.Id))
-                    LaunchMissile();
-                break;
-            }
+            while (cockpitTargets.Remaining > 0 && !CockpitInCone(CockpitContact(cockpitTargets.Next), direction))
+                cockpitTargets.Skip();
         }
 
         bool CockpitInCone(EnemyView enemy, Vector3 direction)
