@@ -58,11 +58,21 @@ Every family member has an instrument **voice**. Every action their suit perform
 | **Family / home** | Acoustic guitar and piano, warm | Opens the game in the living room. It's the "home recording" at the Act II low point, and after Act II it includes the Heartnote. |
 | **SOS** | Starts as a broken music box | Grows one instrument per install (§2.5). |
 | **The neighbor** | A comic swamp march: banjo, accordion, washboard, oompah tuba | Louder and sillier with each scheme. **When she hands over the Bridge it slows into a gentle waltz.** In the Act II climax it plays softly alongside the Hush's drone. Her change of heart is told in music. |
-| **Morrow, the Long Note** | The Heartnote itself, bent very slightly flat and held so long it's become a drone under everything. First heard as the hum in the living-room static. | It *is* the Quiet. When he speaks, it shapes into a voice. It breaks at the Heartnote, returns enormous and furious in the Last Hold, and resolves, when he becomes the Lodestar, into one high, pure, sustained tone: the same held note, finally beautiful. It plays softly under every night scene on Viera after that. See the [villain arc](VILLAIN_ARC.md). |
+| **Morrow, the Long Note** | The Heartnote itself, bent very slightly flat and held so long it's become a drone under everything. First heard as the hum in the living-room static. | It *is* the Quiet. When he speaks, it shapes into a voice. It breaks at the Heartnote, returns enormous and furious in the Last Hold, and at the end **plays along with his brother's and the family's themes, then ends** (SD-211, CONFIRMED: "Let it end but have it play along with his brothers and the family’s"). PROPOSED: it clashes with their themes, bends into tune, and every part ends on one shared silence. The Lodestar is a silent light; no tone plays under Viera's nights. Was: one high, pure, sustained tone, the same held note, finally beautiful. See the [villain arc](VILLAIN_ARC.md). |
 | **The Hush** | A very low, breathy drone, felt more than heard (optional controller rumble) | Ends as a warm sustained pad under the restored song: the "rest." |
 | **The Caller** | A lone, hoarse whistle singing the SOS | Gains backing instruments as worlds wake. |
 | **The Quiet** | A muffling filter over everything, with Morrow's held note underneath | Pulls back as color returns. |
 | **The family's powers** | Each instrument voice morphs into synth ([SD-100](../decisions/2026-10-30-powers-to-synth.md)) | A new song: sounds the old song never had, which Morrow can't hold. |
+
+### 2.3a Why the villain's note has to end (SD-211)
+
+**CONFIRMED,** Paul, January 1, 2027:
+
+> Music is beautiful because it ends just like life. It creates and resolves dissonance, evokes emotion. Just a note for how morrow will recognize that keeping things in a mechanical stasis doesn’t work for meaning and fulfillment
+
+> Let it end but have it play along with his brothers and the family’s
+
+Music makes dissonance and resolves it, and then it ends. A held note does neither, so the villain's note is the stasis itself. At the end it plays along with his brother's and the family's, then ends. **PROPOSED:** each family member and the dragon gets a short theme of a few notes in their voice (§2.2), planted early so players know them here; his flat note clashes with them, bends into tune, and all the parts end together on one shared silence, the moment he understands. [The decision](../decisions/2027-01-01-the-held-note-ends.md).
 
 ### 2.4 Adaptive music states
 
@@ -196,7 +206,7 @@ Moved from the Act II beat map on October 30, 2026; scene IDs follow [Act III](a
 | A3-07 Shelter | Protective action | 4 | Building | — |
 | A3-08 The Heartnote | Catharsis | 5 emotionally, 1 to play | The full SOS, then the Heartnote, then a rest, then every world's part. Then real silence as Morrow opens his eyes. | Your Own Note |
 | A3-09 Your Own Note | Joy, wonder | 2–3 | Each instrument blooms, then Five Powers resolves | — |
-| A3-10 The Last Hold | Epic battle, then grief and grace | 5 | The completed answer and the family's synth voices against his note; then only the Old Song; his note resolving into the Lodestar's tone moves to the end of the secret act (SD-173) | Formation home |
+| A3-10 The Last Hold | Epic battle, then grief and grace | 5 | The completed answer and the family's synth voices against his note; then only the Old Song; his note playing along with the dragon's and the family's, then ending on one shared silence, moves to the end of the secret act (SD-173, SD-211) | Formation home |
 | A3-11 Formation home and the final landing | Joy, then home and warmth | 3 → 1 | The full song with rests, then the family theme with the Heartnote | — |
 
 ---

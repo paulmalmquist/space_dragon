@@ -2401,3 +2401,48 @@ December 29, 8:45 PM ET, with a clip of the room:
 
 SD-190 · CONFIRMED (the room order in his note; fix the rooms to match the real house, iteratively) · Room sizes and the upstairs read from the clips PROPOSED · [House layout](../docs/plans/HOUSE_LAYOUT.md) · [Prompt 29](../docs/plans/astra/29-house-rooms-on-the-lenovo.md) · Routed: `src/game/home/blueprint.ts`, `ContactPlan.json`, the offline house film, master list FC-10. Next: the Lenovo walks the rebuilt plan; The Hum's one-floor stage gets the same order in its own pass; the three downstairs clips still in Drive.
 
+## January 1, 2027 · The twins switch places automatically, and three more link powers (SD-206)
+
+Paul, the space-dragon channel, 1:14 PM ET:
+
+> Mid game ability that can unlock is the twins switching places automatically … we can flesh out more twin telepathy abilities too
+
+Offered Hand-off, Echo and Borrow, he answered at 1:17 PM ET:
+
+> Keep all three
+
+SD-206 · CONFIRMED (automatic place-switching as a mid-game unlock; Hand-off, Echo and Borrow, in that order, Borrow saved for a big late fight) · What "automatically" triggers on, the numbers and the unlock worlds PROPOSED · [Team-ups](../docs/story/TEAM_UPS.md#the-twins-link-sd-141) · [Master list G18](../docs/plans/MASTER_LIST.md#g18--the-twins-link). SD-205 is left for the prologue thread's next record.
+
+## January 1, 2027 · An empty suit brings you back to the dragon (SD-207)
+
+Paul, the space-dragon channel, 1:53 PM ET:
+
+> If the suit runs out of health, it automatically teleports you back to the dragon to avoid “death” scenes
+
+SD-207 · CONFIRMED (no death scenes: an empty suit teleports its wearer to the dragon) · How it looks, the refill and the return, Maria's items, home before the dragon PROPOSED · Who goes back OPEN · [Decision](../docs/decisions/2027-01-01-the-suit-brings-you-home.md) · [Combat system](../docs/gameplay/COMBAT_SYSTEM.md#the-suit-brings-you-home-sd-207) · Master list SU-07.
+
+Asked whether only the person who ran out goes back, Paul answered at 2:35 PM ET:
+
+> Everyone goes back
+
+SD-207 update · CONFIRMED: when one person's suit runs out, the whole party on the mission goes back to the dragon together. The dogfight pilot and the finale stay PROPOSED in [the decision](../docs/decisions/2027-01-01-the-suit-brings-you-home.md).
+
+## January 1, 2027 · Who the kids are, and Lyla's blade of light (SD-208)
+
+Paul, the space-dragon channel, 2:37 PM ET:
+
+> In prologue we need to establish everyone’s personality better. Luna creative and messy. Lyla daddy’s girl (will eventually have a light saber herself) and pays attention, Luke is athletic and detail oriented along with inquisitive
+
+SD-208 · CONFIRMED (the three kids' traits in his words; Lyla eventually gets a blade of light like Dad's) · Its name (the Glint), when and how she earns it, machines only, and how the traits fit the arcs PROPOSED · [Decision](../docs/decisions/2027-01-01-lylas-blade-and-the-kids-traits.md) · [Family arcs](../docs/story/FAMILY_ARCS.md#who-the-kids-are-sd-208) · Master list LY-08. The prologue itself is another thread's draft.
+
+## January 1, 2027 · The held note ends (SD-211)
+
+Paul, his main chat, 10:26 PM ET, passed on word for word:
+
+> Music is beautiful because it ends just like life. It creates and resolves dissonance, evokes emotion. Just a note for how morrow will recognize that keeping things in a mechanical stasis doesn’t work for meaning and fulfillment
+
+Asked whether the villain's note should end, at 10:27 PM ET:
+
+> Let it end but have it play along with his brothers and the family’s
+
+SD-211 · CONFIRMED (the note ends, after playing along with his brother's, read as the dragon's, and the family's) · Planted themes, the clash and resolve, one shared silence, a silent Lodestar PROPOSED · [Decision](../docs/decisions/2027-01-01-the-held-note-ends.md) · Master list P41.
